@@ -35,7 +35,6 @@ public class WikiViewerMain
 
        //αρχικοποίηση gson builder και παράμετροι
         GsonBuilder builder = new GsonBuilder()
-                    .excludeFieldsWithoutExposeAnnotation()
                     .disableHtmlEscaping();
         Gson gson = builder.create();
         

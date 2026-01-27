@@ -1,6 +1,5 @@
 package WikiViewerMain;
 
-import com.google.gson.annotations.Expose;
 
 /**
  * To class Article περιέχει όλα τα πεδία
@@ -24,13 +23,10 @@ public class Article
         "timestamp": "2024-03-15T10:00:00Z"
        }
     */
-    //όπως και στην Αrticles, κάνουμε expose μόνο τα πεδία
+    //όπως και στην Αrticles, δηλώνουμε  μόνο τα πεδία
     //που μας ενδιαφέρουν στον gson builder: title, snippet & timestamp
-    @Expose
     private String title;
-    @Expose
     private String snippet;
-    @Expose
     private String timestamp;
     
     public String getTitle()

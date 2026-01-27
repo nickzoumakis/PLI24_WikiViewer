@@ -2,7 +2,6 @@ package WikiViewerMain;
 
 import java.util.List;
 import java.util.ArrayList;
-import com.google.gson.annotations.Expose;
 
 /**
  * class Articles: αποτελείται από επιμέρους αντικείμενα
@@ -13,10 +12,9 @@ import com.google.gson.annotations.Expose;
 
 public class Articles 
 {
-    //expose annotation στο πεδίο search
+    //περιλαμβάνουμε μόνο το πεδίο search
     //που περιέχει τα αποτελέσματα των άρθρων
     //(τα υπόλοιπα θα αγνοηθούν από το gson builder)
-    @Expose (deserialize = true)
     
     //δομή πεδίου search στο json:
     /*"search":[ 
