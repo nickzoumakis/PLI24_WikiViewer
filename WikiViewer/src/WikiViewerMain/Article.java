@@ -1,6 +1,11 @@
 package WikiViewerMain;
 
-
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.joda.time.DateTime;
+import org.joda.time.format.DateTimeFormatter;
+import org.joda.time.format.DateTimeFormat;
+import org.joda.time.format.ISODateTimeFormat;
 /**
  * To class Article περιέχει όλα τα πεδία
  * του κάθε array element του search, δηλαδή
@@ -29,6 +34,37 @@ public class Article
     private String snippet;
     private String timestamp;
     
+    //μέθοδος που εκτελεί τη μορφοποίηση των αποτελεσμάτων
+    //σε πιο εύκολα αναγνώσιμη μορφή
+    public void parseData()
+    {
+        this.removeHTML();
+        this.parseDateTime();
+    }
+    
+    //αφαιρεί τα html tags από το κείμενο του snippet
+    //και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
+    //το καθαρό κείμενο όταν καλειται το getter
+    private void removeHTML()
+    {
+        Document snip = Jsoup.parse(this.snippet);
+        this.snippet = snip.text();
+    }
+    
+    //μορφοποιεί το timestamp μέσω της jodatime βιβλιοθήκης
+    //από ISO 8601 σε dd/MM/yyyy - HH:mm
+    private void parseDateTime()
+    {
+        DateTimeFormatter parser = ISODateTimeFormat.dateTimeParser();
+        
+        DateTime dt = parser.parseDateTime(this.timestamp);
+        
+        //επιλογή φορματ εμφάνισης του timestamp
+        DateTimeFormatter formatter = DateTimeFormat.forPattern("dd/MM/yyyy - HH:mm");
+       
+        this.timestamp = formatter.print(dt);
+    }
+    //getter methods
     public String getTitle()
     {
         return this.title;
@@ -37,5 +73,10 @@ public class Article
     public String getSnippet()
     {
         return this.snippet;
+    }
+    
+    public String getTimeStamp()
+    {
+        return this.timestamp;
     }
 }
