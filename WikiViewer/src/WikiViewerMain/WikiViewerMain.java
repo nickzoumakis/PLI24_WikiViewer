@@ -45,7 +45,7 @@ public class WikiViewerMain
         Articles articles = gson.fromJson(queryResults, Articles.class);
         List <Article>  results = articles.getArticles();
         
-        //iteration στη λίστα άρθρων, εμφάνιση τίτλου
+        //iteration στη λίστα άρθρων, εμφάνιση στοιχείων
         int i = 0;
         for (Article a: results)
         {
