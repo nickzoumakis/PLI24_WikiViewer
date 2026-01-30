@@ -5,7 +5,8 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Προσωρινά χρησιμοποιείται για δοκιμή των κλάσεων και μεθόδων
+ * Προσωρινά χρησιμοποιείται για δοκιμή 
+ * των κλάσεων και μεθόδων του κάθε package
  */
 public class WikiViewerMain 
 {
@@ -14,9 +15,12 @@ public class WikiViewerMain
         //όρος αναζήτησης
         String searchTerm = "Hellenic Train";
         
-        //διαμόρφωση του url απάντησης
+        //δημιουργία του request URL
         WikiViewerAPI api = new WikiViewerAPI(searchTerm);
+        //λήψη του json response από Wikipedia API
         String jsonResponse = api.getWikiResponse();
+        //deserialize των σχετικών στοιχείων του json response
+        //σε αντικείμενα Article
         jsonDeserializer deserializer = new jsonDeserializer();
         deserializer.parseData(jsonResponse);
         List <Article> results = deserializer.getArticles();
