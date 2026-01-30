@@ -1,4 +1,4 @@
-package WikiViewerMain;
+package API;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -7,7 +7,6 @@ import java.util.ArrayList;
  * class Articles: αποτελείται από επιμέρους αντικείμενα
  * Article (με σχέση συναρμολόγησης - aggregation) σε λίστα.
  * Υλοποιεί την αποθήκευση των περιεχομένων του πεδίου search
- * @author nickz
  */
 
 public class Articles 
@@ -26,7 +25,11 @@ public class Articles
     
     private List <Article> search = new ArrayList <>();
     
-    public List getArticles()
+    /**
+     * 
+     * @return List Articles με μη διαμορφωμένα πεδία
+     */
+    public List _getArticles()
     {
         return this.search;
     }

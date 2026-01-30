@@ -1,4 +1,4 @@
-package WikiViewerMain;
+package API;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -6,16 +6,14 @@ import org.joda.time.DateTime;
 import org.joda.time.format.DateTimeFormatter;
 import org.joda.time.format.DateTimeFormat;
 import org.joda.time.format.ISODateTimeFormat;
+
 /**
- * To class Article περιέχει όλα τα πεδία
+ * Περιέχει όλα τα πεδία
  * του κάθε array element του search, δηλαδή
  * τα στοιχεία των άρθρων που επέστρεψε η αναζήτηση
  */
 public class Article 
 {
-    //TODO: HTML tag removal από snippet
-    //TODO: getters για ό,τι χρειαστεί η WikiViewer
-    
     //πεδία ανα άρθρο στο json (παράδειγμα):
     /*
        {
@@ -34,26 +32,23 @@ public class Article
     private String snippet;
     private String timestamp;
     
-    //μέθοδος που εκτελεί τη μορφοποίηση των αποτελεσμάτων
-    //σε πιο εύκολα αναγνώσιμη μορφή
-    public void parseData()
-    {
-        this.removeHTML();
-        this.parseDateTime();
-    }
     
-    //αφαιρεί τα html tags από το κείμενο του snippet
-    //και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
-    //το καθαρό κείμενο όταν καλειται το getter
-    private void removeHTML()
+    /**
+    * Αφαιρεί τα html tags από το κείμενο του snippet
+    * και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
+    * το καθαρό κείμενο όταν καλειται το getter
+    */
+    public void removeHTML()
     {
         Document snip = Jsoup.parse(this.snippet);
         this.snippet = snip.text();
     }
     
-    //μορφοποιεί το timestamp μέσω της jodatime βιβλιοθήκης
-    //από ISO 8601 σε dd/MM/yyyy - HH:mm
-    private void parseDateTime()
+    /**
+     * μορφοποιεί το timestamp μέσω της jodatime βιβλιοθήκης
+     * από ISO 8601 σε dd/MM/yyyy - HH:mm
+     */
+    public void parseDateTime()
     {
         DateTimeFormatter parser = ISODateTimeFormat.dateTimeParser();
         
@@ -64,6 +59,7 @@ public class Article
        
         this.timestamp = formatter.print(dt);
     }
+    
     //getter methods
     public String getTitle()
     {

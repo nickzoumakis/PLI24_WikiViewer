@@ -1,0 +1,61 @@
+package API;
+
+import java.util.List;
+import com.google.gson.GsonBuilder;
+import com.google.gson.Gson;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+/**
+ * Μεταφέρει τα δεδομένα από το response json στα πεδία αντικειμένων Article
+ * και τα διαμορφώνει ώστε να είναι περισσότερο φιλικά προς ανάγνωση
+ * @author nickz
+ */
+public class jsonDeserializer 
+{
+    //λίστα που θα φιλοξενήσει τα τελικά διαμορφωμένα article objects
+    private List <Article>  results;
+    
+    /**
+     * 
+     * @param json: η απάντηση του Wikipedia API σε string
+     */
+    public void parseData(String json)
+    {
+        //χρήση JsonParser για απομόνωση του πεδίου "query" από το json
+        JsonElement jsonTree = JsonParser.parseString(json);
+        JsonObject jsonObject = jsonTree.getAsJsonObject();
+        JsonElement queryResults = jsonObject.get("query");
+
+       /*
+        * αρχικοποίηση gson builder και παράμετροι:
+        * method disableHtmlEscaping επιστρέφει το string χωρίς
+        * unicode χαρακτήρες στα HTML tags->έτοιμο για επεξεργασία
+        * από Jsoup
+        */
+        GsonBuilder builder = new GsonBuilder().disableHtmlEscaping();
+        Gson gson = builder.create();
+        
+        //δημιουργία Java object Articles(ArrayList από Article objects) από json
+        Articles articles = gson.fromJson(queryResults, Articles.class);
+        
+        //κλήση της λίστας μη διαμορφωμένων Articles
+        this.results = articles._getArticles();
+        //loop διαμόρφωσης των πεδίων snippet&Time stamp σε user friendly μορφή
+        for (Article a: this.results)
+        {
+            a.removeHTML();
+            a.parseDateTime();
+        }
+    }
+    
+    /**
+     * 
+     * @return List Articles με διαμορφωμένα πεδία
+     */
+    public List getArticles()
+    {
+        return this.results;
+    }
+}
