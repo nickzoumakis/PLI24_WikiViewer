@@ -19,8 +19,8 @@ public class WikiViewerMain
         WikiViewerAPI api = new WikiViewerAPI(searchTerm);
         //λήψη του json response από Wikipedia API
         String jsonResponse = api.getWikiResponse();
-        //deserialize των σχετικών στοιχείων του json response
-        //σε αντικείμενα Article
+        /*deserialize των σχετικών στοιχείων του json response
+        σε αντικείμενα Article*/
         jsonDeserializer deserializer = new jsonDeserializer();
         deserializer.parseData(jsonResponse);
         List <Article> results = deserializer.getArticles();

@@ -26,13 +26,11 @@ public class Article
         "timestamp": "2024-03-15T10:00:00Z"
        }
     */
-    //όπως και στην Αrticles, δηλώνουμε  μόνο τα πεδία
-    //που μας ενδιαφέρουν στον gson builder: title, snippet & timestamp
+    /*όπως και στην Αrticles, δηλώνουμε  μόνο τα πεδία
+      που μας ενδιαφέρουν για τον gson builder: title, snippet & timestamp*/
     private String title;
     private String snippet;
-    private String timestamp;
-    
-    
+    private String timestamp;    
     /**
     * Αφαιρεί τα html tags από το κείμενο του snippet
     * και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
@@ -45,7 +43,7 @@ public class Article
     }
     
     /**
-     * μορφοποιεί το timestamp μέσω της jodatime βιβλιοθήκης
+     * Mορφοποιεί το timestamp μέσω της jodatime βιβλιοθήκης
      * από ISO 8601 σε dd/MM/yyyy - HH:mm
      */
     public void parseDateTime()

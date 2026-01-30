@@ -10,7 +10,6 @@ import com.google.gson.JsonObject;
 /**
  * Μεταφέρει τα δεδομένα από το response json στα πεδία αντικειμένων Article
  * και τα διαμορφώνει ώστε να είναι περισσότερο φιλικά προς ανάγνωση
- * @author nickz
  */
 public class jsonDeserializer 
 {
@@ -49,7 +48,6 @@ public class jsonDeserializer
             a.parseDateTime();
         }
     }
-    
     /**
      * 
      * @return List Articles με διαμορφωμένα πεδία
