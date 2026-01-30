@@ -20,7 +20,7 @@ public class WikiViewerMain
         //όρος αναζήτησης
         String searchTerm = "Ελλάδα";
         
-        //διαμόρφωση του url απάντησης(TODO: να γίνει με StringBuilder??)
+        //διαμόρφωση του url απάντησης
         String urlToGet =
                 "https://el.wikipedia.org/w/api.php?action=query&list=search&srsearch=" 
                 + searchTerm + 
@@ -35,6 +35,9 @@ public class WikiViewerMain
 
        //αρχικοποίηση gson builder και παράμετροι
         GsonBuilder builder = new GsonBuilder()
+                //method disableHtmlEscaping επιστρέφει το string χωρίς
+                //unicode χαρακτήρες στα HTML tags->έτοιμο για επεξεργασία
+                //από Jsoup
                     .disableHtmlEscaping();
         Gson gson = builder.create();
         
@@ -43,9 +46,15 @@ public class WikiViewerMain
         List <Article>  results = articles.getArticles();
         
         //iteration στη λίστα άρθρων, εμφάνιση τίτλου
+        int i = 0;
         for (Article a: results)
         {
-            System.out.printf("%s%n", a.getTitle());
+            a.parseData();
+            System.out.printf("%d. Τίτλος: %s, Απόσπασμα: %s, Ημερομηνία Καταχώρησης: %s%n",
+                    ++i,
+                    a.getTitle(),
+                    a.getSnippet(),
+                    a.getTimeStamp());
         }
     }  
 }
