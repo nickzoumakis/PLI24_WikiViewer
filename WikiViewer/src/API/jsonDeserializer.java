@@ -1,5 +1,6 @@
 package API;
 
+import Exceptions.NoResultsException;
 import java.util.List;
 import com.google.gson.GsonBuilder;
 import com.google.gson.Gson;
@@ -11,7 +12,7 @@ import com.google.gson.JsonObject;
  * Μεταφέρει τα δεδομένα από το response json στα πεδία αντικειμένων Article
  * και τα διαμορφώνει ώστε να είναι περισσότερο φιλικά προς ανάγνωση
  */
-public class jsonDeserializer 
+public class jsonDeserializer
 {
     //λίστα που θα φιλοξενήσει τα τελικά διαμορφωμένα article objects
     private List <Article>  results;
@@ -19,8 +20,9 @@ public class jsonDeserializer
     /**
      * 
      * @param json: η απάντηση του Wikipedia API σε string
+     * @throws NoResultsException όταν δεν υπάρχουν αποτελέσματα αναζήτησης
      */
-    public void parseData(String json)
+    public void parseData(String json) throws NoResultsException
     {
         //χρήση JsonParser για απομόνωση του πεδίου "query" από το json
         JsonElement jsonTree = JsonParser.parseString(json);
@@ -41,6 +43,11 @@ public class jsonDeserializer
         
         //κλήση της λίστας μη διαμορφωμένων Articles
         this.results = articles._getArticles();
+        //έλεγχος αν δεν υπάρχουν αποτελέσματα ( η λίστα είναι άδεια)
+        if (this.results == null | this.results.isEmpty())
+        {
+            throw new NoResultsException("No search results");
+        }
         //loop διαμόρφωσης των πεδίων snippet&Time stamp σε user friendly μορφή
         for (Article a: this.results)
         {

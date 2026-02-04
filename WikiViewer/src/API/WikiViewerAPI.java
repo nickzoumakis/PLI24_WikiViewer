@@ -1,6 +1,7 @@
 package API;
 
 import java.io.IOException;
+import Exceptions.NetworkException;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -16,9 +17,14 @@ public class WikiViewerAPI
     /**
      * Constructor class με όρισμα
      * @param searchTerm ο όρος αναζήτησης του χρήστη
+     * @throws IOException εάν ληφθεί κενός (null) όρος αναζήτησης
      */
-    public WikiViewerAPI(String searchTerm)
+    public WikiViewerAPI(String searchTerm) throws IOException
     {
+        if (searchTerm.isEmpty())
+        {
+            throw new IOException("Empty input string");
+        }
         this.urlToGet = 
                 "https://el.wikipedia.org/w/api.php?action=query&list=search&srsearch=" 
                 + searchTerm + 
@@ -28,9 +34,9 @@ public class WikiViewerAPI
     /**
      * Στέλνει αίτημα στο Wikipedia API και λαμβάνει response
      * @return response body ως String
-     * @throws IOException εάν το αίτημα δεν είναι επιτυχές
+     * @throws NetworkException εάν το αίτημα δεν είναι επιτυχές
      */
-    public String getWikiResponse() throws IOException
+    public String getWikiResponse() throws NetworkException
     {
         OkHttpClient client = new OkHttpClient();
 
@@ -39,14 +45,18 @@ public class WikiViewerAPI
             .url(this.urlToGet)
             .header("User-Agent", "MyJavaWikiApp/1.0 (nickzoumakis@gmail.com)") 
             .build();
-        // επιστρορφή της απάντησης
-        try (Response response = client.newCall(request).execute()) 
+        // επιστρορφή της απάντησης με έλεγχο σφάλματος σε κάθε επίπεδο
+        try(Response response = client.newCall(request).execute())
         {
             if (!response.isSuccessful())
             {
-                throw new IOException("Σφάλμα " + response);
+                throw new NetworkException("No response from API");
             }
             return response.body().string();
+        }
+        catch (IOException e)
+        {
+            throw new NetworkException("Network Error: " + e.getMessage());
         }
     }
 }

@@ -1,5 +1,6 @@
 package WikiViewerMain;
 
+import Exceptions.*;
 import API.*;
 import java.io.IOException;
 import java.util.List;
@@ -7,10 +8,11 @@ import java.util.List;
 /**
  * Προσωρινά χρησιμοποιείται για δοκιμή 
  * των κλάσεων και μεθόδων του κάθε package
+ * TODO: χειρισμός thrown exceptions
  */
 public class WikiViewerMain 
 {
-    public static void main(String[] args) throws IOException 
+    public static void main(String[] args) throws IOException, NetworkException, NoResultsException 
     {
         //όρος αναζήτησης
         String searchTerm = "Hellenic Train";
