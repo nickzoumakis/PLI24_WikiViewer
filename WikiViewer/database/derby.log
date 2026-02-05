@@ -1,0 +1,14 @@
+Thu Feb 05 16:49:45 EET 2026 : Apache Derby Network Server - 10.17.1.0 - (1913217) started and ready to accept connections on port 1527
+----------------------------------------------------------------
+Thu Feb 05 17:18:54 EET 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): instance a816c00e-019c-2e47-d37c-ffffc811852a 
+on database directory C:\Users\User\Desktop\EAP\PLH24\Εργασίες\Εργασία 3\githubproject\PLI24_WikiViewer\WikiViewer\database\WikiDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@11a4022a 
+Loaded from file:/C:/Program%20Files/Java/db-derby-10.17.1.0-bin/lib/derby.jar
+java.vendor=Azul Systems, Inc.
+java.runtime.version=24.0.2+12
+user.dir=C:\Program Files\Java\db-derby-10.17.1.0-bin
+os.name=Windows 10
+os.arch=amd64
+os.version=10.0
+derby.system.home=C:\Users\User\Desktop\EAP\PLH24\Εργασίες\Εργασία 3\githubproject\PLI24_WikiViewer\WikiViewer\database
+Database Class Loader started - derby.database.classpath=''
