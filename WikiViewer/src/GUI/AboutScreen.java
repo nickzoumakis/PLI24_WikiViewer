@@ -9,11 +9,13 @@ package GUI;
  * @author USER
  */
 public class AboutScreen extends javax.swing.JPanel {
-
+    private final MainWindow mainWindow;
+    
     /**
      * Creates new form AboutScreen
      */
-    public AboutScreen() {
+    public AboutScreen(MainWindow mainWindow) {
+        this.mainWindow = mainWindow;
         initComponents();
     }
 

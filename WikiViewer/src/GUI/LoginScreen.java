@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package GUI;
 
@@ -8,16 +8,15 @@ package GUI;
  *
  * @author USER
  */
-public class LoginScreen extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginScreen.class.getName());
+public class LoginScreen extends javax.swing.JPanel {
 
+    private final MainWindow mainWindow;
     /**
      * Creates new form LoginScreen
      */
-    public LoginScreen() {
+    public LoginScreen(MainWindow main) {
+        this.mainWindow = main;
         initComponents();
-        this.setLocationRelativeTo(null);
     }
 
     /**
@@ -30,36 +29,52 @@ public class LoginScreen extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        panelLogin = new javax.swing.JPanel();
-        lblUsername = new javax.swing.JLabel();
+        loginFrame = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
+        lblUsername = new javax.swing.JLabel();
         txtUsername = new javax.swing.JTextField();
         lblPassword = new javax.swing.JLabel();
-        btnLogin = new javax.swing.JButton();
-        btnReset = new javax.swing.JButton();
         txtPassword = new javax.swing.JPasswordField();
+        btnReset = new javax.swing.JButton();
+        btnLogin = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setAlwaysOnTop(true);
-        setMaximumSize(new java.awt.Dimension(800, 1200));
-        setPreferredSize(new java.awt.Dimension(400, 600));
-        getContentPane().setLayout(new java.awt.GridBagLayout());
+        setMaximumSize(null);
+        setMinimumSize(null);
+        setLayout(new java.awt.GridBagLayout());
 
-        panelLogin.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        panelLogin.setMaximumSize(new java.awt.Dimension(800, 800));
-        panelLogin.setMinimumSize(new java.awt.Dimension(300, 300));
-        panelLogin.setPreferredSize(new java.awt.Dimension(300, 300));
+        loginFrame.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 5));
+        loginFrame.setMaximumSize(new java.awt.Dimension(350, 250));
+        loginFrame.setMinimumSize(new java.awt.Dimension(350, 250));
+        loginFrame.setPreferredSize(new java.awt.Dimension(350, 250));
+        loginFrame.setLayout(new java.awt.GridBagLayout());
 
-        lblUsername.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
-        lblUsername.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblUsername.setText("Welcome to WikiViewer");
-        lblUsername.setAlignmentX(0.5F);
+        lblTitle.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setText("Welcome to WikiViewer");
+        lblTitle.setAlignmentX(0.5F);
+        lblTitle.setMaximumSize(new java.awt.Dimension(300, 40));
+        lblTitle.setMinimumSize(new java.awt.Dimension(300, 40));
+        lblTitle.setPreferredSize(new java.awt.Dimension(300, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
+        loginFrame.add(lblTitle, gridBagConstraints);
 
-        lblTitle.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
-        lblTitle.setText("Username:");
-        lblTitle.setMaximumSize(new java.awt.Dimension(120, 25));
-        lblTitle.setMinimumSize(new java.awt.Dimension(60, 25));
-        lblTitle.setPreferredSize(new java.awt.Dimension(60, 25));
+        lblUsername.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        lblUsername.setText("Username:");
+        lblUsername.setMaximumSize(new java.awt.Dimension(120, 25));
+        lblUsername.setMinimumSize(new java.awt.Dimension(60, 25));
+        lblUsername.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 15, 5, 10);
+        loginFrame.add(lblUsername, gridBagConstraints);
 
         txtUsername.setText("demo");
         txtUsername.setToolTipText("Demo Username: demo");
@@ -72,30 +87,27 @@ public class LoginScreen extends javax.swing.JFrame {
                 txtUsernameKeyPressed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 15);
+        loginFrame.add(txtUsername, gridBagConstraints);
 
         lblPassword.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
         lblPassword.setText("Password:");
         lblPassword.setMaximumSize(new java.awt.Dimension(120, 25));
         lblPassword.setMinimumSize(new java.awt.Dimension(60, 25));
         lblPassword.setOpaque(true);
-        lblPassword.setPreferredSize(new java.awt.Dimension(60, 25));
-
-        btnLogin.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
-        btnLogin.setText("Login");
-        btnLogin.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnLoginActionPerformed(evt);
-            }
-        });
-
-        btnReset.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
-        btnReset.setText("Reset");
-        btnReset.setAlignmentX(0.5F);
-        btnReset.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnResetActionPerformed(evt);
-            }
-        });
+        lblPassword.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 15, 5, 10);
+        loginFrame.add(lblPassword, gridBagConstraints);
 
         txtPassword.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
         txtPassword.setText("demo");
@@ -105,85 +117,76 @@ public class LoginScreen extends javax.swing.JFrame {
                 txtPasswordKeyPressed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 15);
+        loginFrame.add(txtPassword, gridBagConstraints);
 
-        javax.swing.GroupLayout panelLoginLayout = new javax.swing.GroupLayout(panelLogin);
-        panelLogin.setLayout(panelLoginLayout);
-        panelLoginLayout.setHorizontalGroup(
-            panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelLoginLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(lblUsername)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLoginLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelLoginLayout.createSequentialGroup()
-                        .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelLoginLayout.createSequentialGroup()
-                                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, panelLoginLayout.createSequentialGroup()
-                                .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(panelLoginLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(36, 36, 36))
-        );
+        btnReset.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        btnReset.setText("Reset");
+        btnReset.setAlignmentX(0.5F);
+        btnReset.setMaximumSize(new java.awt.Dimension(75, 30));
+        btnReset.setMinimumSize(new java.awt.Dimension(75, 30));
+        btnReset.setPreferredSize(new java.awt.Dimension(75, 30));
+        btnReset.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnResetActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 5);
+        loginFrame.add(btnReset, gridBagConstraints);
 
-        panelLoginLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {lblPassword, lblTitle});
-
-        panelLoginLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {txtPassword, txtUsername});
-
-        panelLoginLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {btnLogin, btnReset});
-
-        panelLoginLayout.setVerticalGroup(
-            panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelLoginLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblUsername)
-                .addGap(18, 18, 18)
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitle, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtUsername, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(panelLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnLogin)
-                    .addComponent(btnReset, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(128, Short.MAX_VALUE))
-        );
-
-        panelLoginLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {lblPassword, lblTitle, txtPassword, txtUsername});
-
-        panelLoginLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {btnLogin, btnReset});
+        btnLogin.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        btnLogin.setText("Login");
+        btnLogin.setMaximumSize(new java.awt.Dimension(75, 30));
+        btnLogin.setMinimumSize(new java.awt.Dimension(75, 30));
+        btnLogin.setPreferredSize(new java.awt.Dimension(75, 30));
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(15, 5, 15, 15);
+        loginFrame.add(btnLogin, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        getContentPane().add(panelLogin, gridBagConstraints);
-
-        pack();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        add(loginFrame, gridBagConstraints);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        // TODO add your handling code here:
-        this.loginCheck();
-    }//GEN-LAST:event_btnLoginActionPerformed
+    private void txtUsernameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtUsernameKeyPressed
+        if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
+            txtPassword.requestFocus();
+        }
+    }
+       
+    private void loginCheck() {
+        String username = txtUsername.getText();
+        String password = new String(txtPassword.getPassword());
 
-    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
-        txtUsername.setText("");
-        txtPassword.setText("");
-        
-        txtUsername.requestFocus();
-    }//GEN-LAST:event_btnResetActionPerformed
+        if ("demo".equals(username) && "demo".equals(password)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
+            if (mainWindow != null) {
+                mainWindow.showMain();
+            }
+        }
+        else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Invalid credentials", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_txtUsernameKeyPressed
 
     private void txtPasswordKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPasswordKeyPressed
         if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
@@ -191,48 +194,25 @@ public class LoginScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtPasswordKeyPressed
 
-    private void txtUsernameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtUsernameKeyPressed
-        if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
-            txtPassword.requestFocus();
-        }
-    }//GEN-LAST:event_txtUsernameKeyPressed
+    private void btnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResetActionPerformed
+        txtUsername.setText("");
+        txtPassword.setText("");
+        txtUsername.requestFocus();
+    }//GEN-LAST:event_btnResetActionPerformed
 
-    private void loginCheck() {
-        String username = txtUsername.getText();
-        var lst_password = txtPassword.getPassword();
-        String password = String.valueOf(lst_password);
-        
-        if ("demo".equals(username) && "demo".equals(password)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
-        }
-        else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Invalid credentials", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the flatlaf look and feel */
-        try {
-            // Εδώ ορίζουμε το dark Theme
-            com.formdev.flatlaf.FlatDarkLaf.setup();
-            }
-        catch (Exception ex) {
-            System.err.println("Failed to initialize flatlaf design.");
-            }
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        // TODO add your handling code here:
+        this.loginCheck();
+    }//GEN-LAST:event_btnLoginActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new LoginScreen().setVisible(true));
-    }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
     private javax.swing.JButton btnReset;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JLabel lblUsername;
-    private javax.swing.JPanel panelLogin;
+    private javax.swing.JPanel loginFrame;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
