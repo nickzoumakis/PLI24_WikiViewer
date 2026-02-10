@@ -141,9 +141,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
      */
     private void executeSearch(String searchTerm)
     {
-        //παράληψη συμβόλων και ειδικών χαρακτήρων
-        String regex = "[^a-zA-zα-ωάέήίόύώΆΈΉΊΌΎΏΑ-Ω0-9\\s]";
-        searchTerm = searchTerm.replaceAll(regex, "");
+        if (searchTerm.matches(".*[^α-ωΑ-ΩάέήίόύώΆΈΉΊΌΎΏ0-9 ].*"))
+        {
+            searchTerm = "";
+        }
         try
         {
             this.WikiSearch(searchTerm);
