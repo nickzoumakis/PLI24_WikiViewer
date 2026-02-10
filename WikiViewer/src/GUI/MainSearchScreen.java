@@ -141,6 +141,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
      */
     private void executeSearch(String searchTerm)
     {
+        //παράληψη συμβόλων και ειδικών χαρακτήρων
+        String regex = "[^a-zA-zα-ωάέήίόύώΆΈΉΊΌΎΏΑ-Ω0-9\\s]";
+        searchTerm = searchTerm.replaceAll(regex, "");
         try
         {
             this.WikiSearch(searchTerm);
@@ -149,7 +152,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             JOptionPane.showMessageDialog(
                     mainWindow, 
-                    "Κενός όρος αναζήτησης",
+                    "Μη έγκυρος όρος αναζήτησης",
                     e.toString(),
                     JOptionPane.ERROR_MESSAGE);
         }
