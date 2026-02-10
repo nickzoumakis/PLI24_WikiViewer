@@ -4,6 +4,11 @@
  */
 package GUI;
 
+import API.*;
+import Exceptions.*;
+import java.io.IOException;
+import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 /**
  *
@@ -18,8 +23,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
      */
     public MainSearchScreen(MainWindow mainWindow) {
         this.mainWindow = mainWindow;
-        initComponents();
-    }
+        initComponents(); 
+   }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -45,8 +50,18 @@ public class MainSearchScreen extends javax.swing.JPanel {
 
         txtSearch.setColumns(20);
         txtSearch.setToolTipText("πεδίο αναζήτησης");
+        txtSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSearchActionPerformed(evt);
+            }
+        });
 
         btnSearch.setText("Search");
+        btnSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSearchActionPerformed(evt);
+            }
+        });
 
         btnSave.setText("Save");
 
@@ -97,7 +112,93 @@ public class MainSearchScreen extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Μέθοδοι που ανταποκρίνονται στην εκτέλεση αναζήτησης
+     * είτε με πάτημα του κουμπιού Search είτε με Enter
+     * απευθείας στο πεδίο αναζήτησης
+     * @param evt 
+     */
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
+        String searchTerm = this.txtSearch.getText();
+        //κλήση της μεθόδου αναζήτησης executeSearch
+        this.executeSearch(searchTerm);
+    }//GEN-LAST:event_btnSearchActionPerformed
 
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
+        String searchTerm = this.txtSearch.getText();
+        //κλήση της μεθόδου αναζήτησης executeSearch
+        this.executeSearch(searchTerm);
+    }//GEN-LAST:event_txtSearchActionPerformed
+
+    /**
+     * Εκτέλεση της αναζήτησης και χειρισμός των exceptions
+     * με κατάλληλο error message
+     * @param searchTerm 
+     */
+    private void executeSearch(String searchTerm)
+    {
+        try
+        {
+            this.WikiSearch(searchTerm);
+        }
+        catch (IOException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Κενός όρος αναζήτησης",
+                    e.toString(),
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        catch (NetworkException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Σφάλμα Δικτύου",
+                    e.toString(), 
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        catch (NoResultsException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow,  
+                    "Δε βρέθηκαν αποτελέσματα",
+                    e.toString(),
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    /**
+     * 
+     * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
+     * @throws IOException
+     * @throws NetworkException
+     * @throws NoResultsException 
+     */
+    private void WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException 
+    {
+        //δημιουργία του request URL
+        WikiViewerAPI api = new WikiViewerAPI(searchTerm);
+        //λήψη του json response από Wikipedia API
+        String jsonResponse = api.getWikiResponse();
+        /*deserialize των σχετικών στοιχείων του json response
+        σε αντικείμενα Article*/
+        jsonDeserializer deserializer = new jsonDeserializer();
+        deserializer.parseData(jsonResponse);
+        List <Article> results = deserializer.getArticles();
+        //iteration στη λίστα άρθρων, εμφάνιση στοιχείων
+        int i = 0;
+        for (Article a: results)
+        {
+            System.out.printf("%d. Τίτλος: %s, Απόσπασμα: %s, Ημερομηνία Καταχώρησης: %s%n",
+                    ++i,
+                    a.getTitle(),
+                    a.getSnippet(),
+                    a.getTimeStamp());
+        }
+    }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
