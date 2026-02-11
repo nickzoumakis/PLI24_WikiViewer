@@ -55,6 +55,8 @@ public class MainWindow extends javax.swing.JFrame {
         cardsPanel.setLayout(new java.awt.CardLayout());
         contentPanel.add(cardsPanel, java.awt.BorderLayout.CENTER);
 
+        getContentPane().add(contentPanel, java.awt.BorderLayout.CENTER);
+
         statusBar.setMinimumSize(new java.awt.Dimension(177, 30));
         statusBar.setName("statusBar"); // NOI18N
         statusBar.setPreferredSize(new java.awt.Dimension(0, 25));
@@ -67,6 +69,8 @@ public class MainWindow extends javax.swing.JFrame {
 
         lblDate.setText("Ημερομηνία");
         statusBar.add(lblDate);
+
+        getContentPane().add(statusBar, java.awt.BorderLayout.SOUTH);
 
         menuBar.setMinimumSize(new java.awt.Dimension(111, 30));
         menuBar.setName("menuBar"); // NOI18N
@@ -95,26 +99,6 @@ public class MainWindow extends javax.swing.JFrame {
         menuBar.add(jMenu3);
 
         setJMenuBar(menuBar);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(statusBar, javax.swing.GroupLayout.DEFAULT_SIZE, 394, Short.MAX_VALUE)
-                    .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(contentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 222, Short.MAX_VALUE)
-                .addGap(11, 11, 11)
-                .addComponent(statusBar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
