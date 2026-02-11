@@ -120,18 +120,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
      */
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         // TODO add your handling code here:
-        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
-        String searchTerm = this.txtSearch.getText();
         //κλήση της μεθόδου αναζήτησης executeSearch
-        this.executeSearch(searchTerm);
+        this.executeSearch();
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
         // TODO add your handling code here:
-        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
-        String searchTerm = this.txtSearch.getText();
         //κλήση της μεθόδου αναζήτησης executeSearch
-        this.executeSearch(searchTerm);
+        this.executeSearch();
     }//GEN-LAST:event_txtSearchActionPerformed
 
     /**
@@ -139,9 +135,12 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * με κατάλληλο error message
      * @param searchTerm 
      */
-    private void executeSearch(String searchTerm)
+    private void executeSearch()
     {
-        if (searchTerm.matches(".*[^α-ωΑ-ΩάέήίόύώΆΈΉΊΌΎΏ0-9 ].*"))
+            //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
+        String searchTerm = this.txtSearch.getText();
+        //κλήση της μεθόδου αναζήτησης executeSearch
+        if (searchTerm.matches(".*[^α-ωΑ-ΩϊϋάέήίόύώΆΈΉΊΌΎΏ0-9 ].*"))
         {
             searchTerm = "";
         }
