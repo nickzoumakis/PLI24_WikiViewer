@@ -178,7 +178,7 @@ public class LoginScreen extends javax.swing.JPanel {
         String password = new String(txtPassword.getPassword());
 
         if ("demo".equals(username) && "demo".equals(password)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
+//            javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
             if (mainWindow != null) {
                 mainWindow.showMain();
             }
