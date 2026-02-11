@@ -9,6 +9,7 @@ import Exceptions.*;
 import java.io.IOException;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.DefaultListModel;
 import javax.swing.JPanel;
 /**
  *
@@ -17,6 +18,7 @@ import javax.swing.JPanel;
 public class MainSearchScreen extends javax.swing.JPanel {
     
     private final MainWindow mainWindow;
+    private List <Article> results;
 
     /**
      * Creates new form MainSearchScreen
@@ -40,7 +42,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         btnSearch = new javax.swing.JButton();
         btnSave = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        jList1 = new javax.swing.JList<>();
 
         setMinimumSize(new java.awt.Dimension(1024, 768));
         setName(""); // NOI18N
@@ -68,13 +70,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         jScrollPane1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jScrollPane1.setFont(new java.awt.Font("sansserif", 0, 14)); // NOI18N
 
-        jTextArea1.setEditable(false);
-        jTextArea1.setColumns(20);
-        jTextArea1.setLineWrap(true);
-        jTextArea1.setRows(5);
-        jTextArea1.setMinimumSize(new java.awt.Dimension(800, 600));
-        jTextArea1.setPreferredSize(new java.awt.Dimension(1024, 768));
-        jScrollPane1.setViewportView(jTextArea1);
+        jScrollPane1.setViewportView(jList1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -137,7 +133,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
      */
     private void executeSearch()
     {
-            //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
+        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
         String searchTerm = this.txtSearch.getText();
         //κλήση της μεθόδου αναζήτησης executeSearch
         if (searchTerm.matches(".*[^α-ωΑ-ΩϊϋάέήίόύώΆΈΉΊΌΎΏ0-9 ].*"))
@@ -146,7 +142,17 @@ public class MainSearchScreen extends javax.swing.JPanel {
         }
         try
         {
-            this.WikiSearch(searchTerm);
+            //εκχώρηση των αποτελεσμάτων στην results
+            this.results = this.WikiSearch(searchTerm);
+            //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
+            DefaultListModel<String> model = new DefaultListModel<>();
+            //δυναμική ανάθεση του model στην Jlist
+            jList1.setModel(model);
+            //επαύξηση του model με τους τίτλου, η Jlist ενημερώνεται αυτόματα
+            for (Article a: results)
+            {
+                model.addElement(a.getTitle());
+            }
         }
         catch (IOException e)
         {
@@ -178,9 +184,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
      * @throws IOException
      * @throws NetworkException
-     * @throws NoResultsException 
+     * @throws NoResultsException
+     * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
      */
-    private void WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException 
+    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException 
     {
         //δημιουργία του request URL
         WikiViewerAPI api = new WikiViewerAPI(searchTerm);
@@ -201,12 +208,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     a.getSnippet(),
                     a.getTimeStamp());
         }
+        return results;
     }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JList<String> jList1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
