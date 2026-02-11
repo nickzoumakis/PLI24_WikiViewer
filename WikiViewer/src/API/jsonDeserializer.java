@@ -22,6 +22,7 @@ public class jsonDeserializer
      * 
      * @param json: η απάντηση του Wikipedia API σε string
      * @throws NoResultsException όταν δεν υπάρχουν αποτελέσματα αναζήτησης
+     * @throws JsonParseException σε περίπτωση malformed Json
      */
     public void parseData(String json) throws NoResultsException, JsonParseException
     {
