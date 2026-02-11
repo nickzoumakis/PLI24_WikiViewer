@@ -1,6 +1,7 @@
 package API;
 
 import Exceptions.NoResultsException;
+import com.google.gson.JsonParseException;
 import java.util.List;
 import com.google.gson.GsonBuilder;
 import com.google.gson.Gson;
@@ -22,7 +23,7 @@ public class jsonDeserializer
      * @param json: η απάντηση του Wikipedia API σε string
      * @throws NoResultsException όταν δεν υπάρχουν αποτελέσματα αναζήτησης
      */
-    public void parseData(String json) throws NoResultsException
+    public void parseData(String json) throws NoResultsException, JsonParseException
     {
         //χρήση JsonParser για απομόνωση του πεδίου "query" από το json
         JsonElement jsonTree = JsonParser.parseString(json);

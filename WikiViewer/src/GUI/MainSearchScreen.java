@@ -7,6 +7,7 @@ package GUI;
 import API.*;
 import Exceptions.*;
 import java.io.IOException;
+import com.google.gson.JsonParseException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
@@ -136,10 +137,6 @@ public class MainSearchScreen extends javax.swing.JPanel {
         //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
         String searchTerm = this.txtSearch.getText();
         //κλήση της μεθόδου αναζήτησης executeSearch
-        if (searchTerm.matches(".*[^α-ωΑ-ΩϊϋάέήίόύώΆΈΉΊΌΎΏ0-9 ].*"))
-        {
-            searchTerm = "";
-        }
         try
         {
             //εκχώρηση των αποτελεσμάτων στην results
@@ -187,7 +184,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @throws NoResultsException
      * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
      */
-    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException 
+    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException, JsonParseException
     {
         //δημιουργία του request URL
         WikiViewerAPI api = new WikiViewerAPI(searchTerm);
@@ -196,7 +193,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
         /*deserialize των σχετικών στοιχείων του json response
         σε αντικείμενα Article*/
         jsonDeserializer deserializer = new jsonDeserializer();
-        deserializer.parseData(jsonResponse);
+        try
+        {
+            deserializer.parseData(jsonResponse);
+        }
+        catch (JsonParseException e)
+        {
+            throw new NoResultsException("Malformed Json");
+        }
         List <Article> results = deserializer.getArticles();
         //iteration στη λίστα άρθρων, εμφάνιση στοιχείων
         int i = 0;
