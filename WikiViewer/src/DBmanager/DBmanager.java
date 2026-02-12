@@ -67,6 +67,17 @@ public class DBmanager {
         saveObject(sh);
     }
     
+    public void saveApiArticle(API.Article apiArt) {
+    // Δημιουργία αντικείμενο βάσης
+    database.Article dbArt = new database.Article();
+    
+    dbArt.setTitle(apiArt.getTitle());
+    dbArt.setSnippet(apiArt.getSnippet());
+    dbArt.setArticleTimestamp(apiArt.getTimeStamp());
+    
+    saveObject(dbArt);
+    }
+    
     /**
      * Επιστρέφει στατιστικά αναζήτησης.
      * @return λίστα πινάκων με πρώτο [0] = λέξη (String), και δεύτερο [1] = μετρητής αναζητήσεων
