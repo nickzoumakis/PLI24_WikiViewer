@@ -57,14 +57,13 @@ public class MainSearchScreen extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanelHeader = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
         btnSave = new javax.swing.JButton();
-        jSplitPane1 = new javax.swing.JSplitPane();
+        jSplitPaneMain = new javax.swing.JSplitPane();
         jScrollPane1 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -74,51 +73,58 @@ public class MainSearchScreen extends javax.swing.JPanel {
         setName(""); // NOI18N
         setLayout(new java.awt.BorderLayout());
 
-        jPanel1.setPreferredSize(new java.awt.Dimension(0, 30));
+        jPanelHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 1, 10));
+        jPanelHeader.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
 
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitle.setText("Search Wikipedia");
-        jPanel1.add(lblTitle);
+        lblTitle.setPreferredSize(new java.awt.Dimension(100, 25));
+        jPanelHeader.add(lblTitle);
 
         txtSearch.setColumns(30);
         txtSearch.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtSearch.setToolTipText("πεδίο αναζήτησης");
+        txtSearch.setPreferredSize(new java.awt.Dimension(400, 25));
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(txtSearch);
+        jPanelHeader.add(txtSearch);
 
         btnSearch.setText("Search");
+        btnSearch.setPreferredSize(new java.awt.Dimension(90, 25));
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSearchActionPerformed(evt);
             }
         });
-        jPanel1.add(btnSearch);
+        jPanelHeader.add(btnSearch);
 
-        btnSave.setText("Save");
-        jPanel1.add(btnSave);
+        btnSave.setText("Save to DB");
+        btnSave.setPreferredSize(new java.awt.Dimension(90, 25));
+        jPanelHeader.add(btnSave);
 
-        add(jPanel1, java.awt.BorderLayout.NORTH);
+        add(jPanelHeader, java.awt.BorderLayout.NORTH);
 
-        jSplitPane1.setResizeWeight(0.3);
+        jSplitPaneMain.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        jSplitPaneMain.setResizeWeight(0.3);
+        jSplitPaneMain.setPreferredSize(new java.awt.Dimension(450, 120));
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jScrollPane1.setFont(new java.awt.Font("sansserif", 0, 14)); // NOI18N
 
         jScrollPane1.setViewportView(jList1);
 
-        jSplitPane1.setLeftComponent(jScrollPane1);
+        jSplitPaneMain.setLeftComponent(jScrollPane1);
 
         txtContent.setColumns(20);
         txtContent.setRows(5);
         jScrollPane2.setViewportView(txtContent);
 
-        jSplitPane1.setRightComponent(jScrollPane2);
+        jSplitPaneMain.setRightComponent(jScrollPane2);
 
-        add(jSplitPane1, java.awt.BorderLayout.CENTER);
+        add(jSplitPaneMain, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -188,6 +194,12 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     JOptionPane.INFORMATION_MESSAGE);
         }
     }
+    
+    public void ClearTxtSearch() {
+        txtSearch.setText("");
+        txtSearch.requestFocus();
+    }
+        
     /**
      * 
      * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
@@ -232,10 +244,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
     private javax.swing.JList<String> jList1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanelHeader;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JSplitPane jSplitPane1;
+    private javax.swing.JSplitPane jSplitPaneMain;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtContent;
     private javax.swing.JTextField txtSearch;

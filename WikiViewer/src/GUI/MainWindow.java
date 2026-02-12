@@ -4,6 +4,8 @@
  */
 package GUI;
 
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 /**
  *
  * @author USER
@@ -39,11 +41,22 @@ public class MainWindow extends javax.swing.JFrame {
         lblStatus = new javax.swing.JLabel();
         lblDate = new javax.swing.JLabel();
         menuBar = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenu2 = new javax.swing.JMenu();
-        jMenu3 = new javax.swing.JMenu();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        jMenuFile = new javax.swing.JMenu();
+        MenuSaveDB = new javax.swing.JMenuItem();
+        MenuExportPdf = new javax.swing.JMenuItem();
+        MenuExit = new javax.swing.JMenuItem();
+        jMenuEdit = new javax.swing.JMenu();
+        EditCopy = new javax.swing.JMenuItem();
+        EditClearSearch = new javax.swing.JMenuItem();
+        EditSelectAll = new javax.swing.JMenuItem();
+        jMenuView = new javax.swing.JMenu();
+        ViewTheme = new javax.swing.JMenu();
+        ViewThemeDark = new javax.swing.JCheckBoxMenuItem();
+        ViewThemeLight = new javax.swing.JCheckBoxMenuItem();
+        ViewRefresh = new javax.swing.JMenuItem();
+        jMenuHelp = new javax.swing.JMenu();
+        HelpDocumentation = new javax.swing.JMenuItem();
+        HelpAbout = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("WikiSearch");
@@ -76,27 +89,80 @@ public class MainWindow extends javax.swing.JFrame {
         menuBar.setName("menuBar"); // NOI18N
         menuBar.setPreferredSize(new java.awt.Dimension(111, 30));
 
-        jMenu1.setText("File");
+        jMenuFile.setText("File");
 
-        jMenuItem1.setText("Exit");
-        jMenuItem1.addActionListener(new java.awt.event.ActionListener() {
+        MenuSaveDB.setText("Save to DB");
+        jMenuFile.add(MenuSaveDB);
+
+        MenuExportPdf.setText("Export to PDF");
+        jMenuFile.add(MenuExportPdf);
+
+        MenuExit.setText("Exit");
+        MenuExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItem1ActionPerformed(evt);
+                MenuExitActionPerformed(evt);
             }
         });
-        jMenu1.add(jMenuItem1);
+        jMenuFile.add(MenuExit);
 
-        menuBar.add(jMenu1);
+        menuBar.add(jMenuFile);
 
-        jMenu2.setText("Edit");
-        menuBar.add(jMenu2);
+        jMenuEdit.setText("Edit");
 
-        jMenu3.setText("Help");
+        EditCopy.setText("Copy");
+        jMenuEdit.add(EditCopy);
 
-        jMenuItem2.setText("About");
-        jMenu3.add(jMenuItem2);
+        EditClearSearch.setText("Clear Search");
+        EditClearSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditClearSearchActionPerformed(evt);
+            }
+        });
+        jMenuEdit.add(EditClearSearch);
 
-        menuBar.add(jMenu3);
+        EditSelectAll.setText("Select All");
+        jMenuEdit.add(EditSelectAll);
+
+        menuBar.add(jMenuEdit);
+
+        jMenuView.setText("View");
+
+        ViewTheme.setText("Select Theme");
+
+        ViewThemeDark.setSelected(true);
+        ViewThemeDark.setText("Dark Mode");
+        ViewThemeDark.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ViewThemeDarkActionPerformed(evt);
+            }
+        });
+        ViewTheme.add(ViewThemeDark);
+
+        ViewThemeLight.setSelected(true);
+        ViewThemeLight.setText("Light Mode");
+        ViewThemeLight.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ViewThemeLightActionPerformed(evt);
+            }
+        });
+        ViewTheme.add(ViewThemeLight);
+
+        jMenuView.add(ViewTheme);
+
+        ViewRefresh.setText("Refresh");
+        jMenuView.add(ViewRefresh);
+
+        menuBar.add(jMenuView);
+
+        jMenuHelp.setText("Help");
+
+        HelpDocumentation.setText("Documentation");
+        jMenuHelp.add(HelpDocumentation);
+
+        HelpAbout.setText("About");
+        jMenuHelp.add(HelpAbout);
+
+        menuBar.add(jMenuHelp);
 
         setJMenuBar(menuBar);
 
@@ -105,12 +171,14 @@ public class MainWindow extends javax.swing.JFrame {
 
     private static final String CARD_LOGIN = "login";
     private static final String CARD_MAIN  = "main";
+    private MainSearchScreen MainSearchScreen;
     
     private void initCards() {
         // Βάζουμε την LoginScreen ως πρώτη κάρτα
         cardsPanel.removeAll();
         cardsPanel.add(new LoginScreen(this), CARD_LOGIN);
         cardsPanel.add(new MainSearchScreen(this), CARD_MAIN);
+        this.MainSearchScreen = new MainSearchScreen(this);
         cardsPanel.revalidate();
         cardsPanel.repaint();
     }
@@ -132,6 +200,8 @@ public class MainWindow extends javax.swing.JFrame {
         // Εμφάνισε menu + status
         setJMenuBar(menuBar);
         menuBar.setVisible(true);
+        ViewThemeDark.setSelected(true);
+        ViewThemeLight.setSelected(false);
         statusBar.setVisible(true);
 
         // Δείξε την κύρια κάρτα
@@ -141,10 +211,43 @@ public class MainWindow extends javax.swing.JFrame {
         revalidate();
         repaint();
     }
+    
+    public void ChangeTheme(boolean isDark){
+        try {
+            if (isDark) {
+                FlatDarkLaf.setup();
+            }
+            else {
+                FlatLightLaf.setup();
+            }
+            com.formdev.flatlaf.FlatLaf.updateUI();
+        }
+        catch (Exception ex) {
+            System.err.println("Failed to look and feel: " + ex);
+        }
+    }
+    
+    
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+    private void MenuExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExitActionPerformed
         dispose();
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    }//GEN-LAST:event_MenuExitActionPerformed
+
+    private void ViewThemeDarkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewThemeDarkActionPerformed
+        ViewThemeDark.setSelected(true);
+        ChangeTheme(true);
+        ViewThemeLight.setSelected(false);
+    }//GEN-LAST:event_ViewThemeDarkActionPerformed
+
+    private void ViewThemeLightActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewThemeLightActionPerformed
+        ViewThemeLight.setSelected(true);
+        ChangeTheme(false);
+        ViewThemeDark.setSelected(false);
+    }//GEN-LAST:event_ViewThemeLightActionPerformed
+
+    private void EditClearSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditClearSearchActionPerformed
+        MainSearchScreen.ClearTxtSearch();
+    }//GEN-LAST:event_EditClearSearchActionPerformed
 
     /**
      * @param args the command line arguments
@@ -164,13 +267,24 @@ public class MainWindow extends javax.swing.JFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem EditClearSearch;
+    private javax.swing.JMenuItem EditCopy;
+    private javax.swing.JMenuItem EditSelectAll;
+    private javax.swing.JMenuItem HelpAbout;
+    private javax.swing.JMenuItem HelpDocumentation;
+    private javax.swing.JMenuItem MenuExit;
+    private javax.swing.JMenuItem MenuExportPdf;
+    private javax.swing.JMenuItem MenuSaveDB;
+    private javax.swing.JMenuItem ViewRefresh;
+    private javax.swing.JMenu ViewTheme;
+    private javax.swing.JCheckBoxMenuItem ViewThemeDark;
+    private javax.swing.JCheckBoxMenuItem ViewThemeLight;
     private javax.swing.JPanel cardsPanel;
     private javax.swing.JPanel contentPanel;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
+    private javax.swing.JMenu jMenuEdit;
+    private javax.swing.JMenu jMenuFile;
+    private javax.swing.JMenu jMenuHelp;
+    private javax.swing.JMenu jMenuView;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblUser;
