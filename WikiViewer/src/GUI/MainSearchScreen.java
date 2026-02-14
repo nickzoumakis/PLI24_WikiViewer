@@ -146,15 +146,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }//GEN-LAST:event_txtSearchActionPerformed
 
     /**
-     * Εκτέλεση της αναζήτησης και χειρισμός των exceptions
+     * Κλήση της WikiSearch και χειρισμός των exceptions
      * με κατάλληλο error message
-     * @param searchTerm 
      */
     private void executeSearch()
     {
         //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
         String searchTerm = this.txtSearch.getText();
-        //κλήση της μεθόδου αναζήτησης executeSearch
+        //κλήση της μεθόδου αναζήτησης WikiSearch
         try
         {
             //εκχώρηση των αποτελεσμάτων στην results
@@ -201,7 +200,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }
         
     /**
-     * 
+     * Εκτελεί την αναζήτηση μέσω του API
      * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
      * @throws IOException
      * @throws NetworkException
@@ -226,8 +225,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
             throw new NoResultsException("Malformed Json");
         }
         List <Article> results = deserializer.getArticles();
-        //iteration στη λίστα άρθρων, εμφάνιση στοιχείων
-        int i = 0;
+        //iteration στη λίστα άρθρων, εμφάνιση στοιχείων, για debugging
+        /*int i = 0;
         for (Article a: results)
         {
             System.out.printf("%d. Τίτλος: %s, Απόσπασμα: %s, Ημερομηνία Καταχώρησης: %s%n",
@@ -235,7 +234,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     a.getTitle(),
                     a.getSnippet(),
                     a.getTimeStamp());
-        }
+        }*/
         return results;
     }
     
