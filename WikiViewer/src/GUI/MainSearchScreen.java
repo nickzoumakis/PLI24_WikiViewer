@@ -22,7 +22,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
     
     private final MainWindow mainWindow;
     private List <Article> results;
-    //private DBmanager db;
+    private DBmanager db;
     /**
      * Creates new form MainSearchScreen
      */
@@ -245,6 +245,19 @@ public class MainSearchScreen extends javax.swing.JPanel {
         return results;
     }
     
+    /**
+     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList -> 
+     * να γίνει κλήση της από κουμπί save
+     */
+    private void addArticle()
+    {
+        int index = jList1.getSelectedIndex();
+        //προσθήκη μόνο αν είναι κάτι επιλεγμένο
+        if (index != -1)
+        {
+            db.saveApiArticle(this.results.get(index));
+        }
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
