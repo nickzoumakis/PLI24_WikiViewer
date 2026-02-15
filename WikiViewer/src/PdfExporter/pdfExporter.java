@@ -86,8 +86,7 @@ public class pdfExporter
         {
             table.addHeaderCell(new Cell().add(new Paragraph(columnTitles[i]).setFont(this.greekFontBold)));
         }
-        //για κάθε Object της λίστας οι στήλες του πίνακα
-        //εμπλουτίζονται με τα απαραίτητα στοιχεία
+        //για κάθε index του κάθε Object[] της λίστας δημιουργούνται κελιά
         dbList.stream()
                 .limit(10)
                 .forEach(o ->
