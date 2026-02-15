@@ -88,6 +88,17 @@ public class DBmanager {
         Query q = em.createQuery(jpql);
         return q.getResultList();
     }
+    
+    /**
+     * Επιστρέφει το πλήθος των άρθρων ανά κατηγορία.
+     * @return λίστα πινάκων με στοιχείο[0] = Κατηγορία και στοιχείο[1] = πλήθος άρθρων
+     */
+    public List<Object[]> getCategoryStatistics() {
+        // Ομαδοποίηση ανά κατηγορία και καταμέτρηση με περισσότερα πρώτα (DESC)
+        String jpql = "SELECT a.categoryID, COUNT(a) FROM Article a GROUP BY a.categoryID.name ORDER BY COUNT(a) DESC";                      
+        Query q = em.createQuery(jpql);
+        return q.getResultList();
+    }
 
     // Κλείσιμο σύνδεσης με τον τερματισμό
     public void close() {
