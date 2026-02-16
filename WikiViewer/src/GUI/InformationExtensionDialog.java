@@ -120,6 +120,11 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // ενημέρωση της μεταβλητής αποθήκευσης
         this.isSave = true;
+        //έλεγχος των πεδίων
+        if (!validateInputs()) 
+        {
+            return; // παύση ροής εκτέλεσης
+        }
         //αποδέσμευση παραθύρου από το προσκήνιο
         this.setVisible(false);
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -141,46 +146,12 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     {
         //έλεγχος του μήκους (varchar 255)
         String category = this.jTextField1.getText();
-        if (category.length() > 255)
-        {
-            JOptionPane.showMessageDialog(
-                    this, 
-                    "Category must be less than 255 characters long",
-                    "Error", 
-                    JOptionPane.ERROR_MESSAGE);
-        }
         return category;
     }
     
-    public String getRating() throws NumberFormatException
+    public String getRating()
     {
-        //έλεγχος του τύπου (int)
         String sRating = this.jTextField2.getText();
-        if (!sRating.isEmpty())
-        {
-            //έλεγχος του τύπου (int)
-            int rating;
-            try
-            {
-               rating = Integer.parseInt(sRating);
-               if (rating > 5 || rating < 1)
-               {
-                   JOptionPane.showMessageDialog(
-                        this, 
-                        "Rating must be between 1 and 5",
-                        "Error", 
-                        JOptionPane.ERROR_MESSAGE);
-               }
-            }
-            catch (NumberFormatException e)
-            {
-               JOptionPane.showMessageDialog(
-                        this, 
-                        "Rating must be an integer",
-                        "Error", 
-                        JOptionPane.ERROR_MESSAGE); 
-            }
-        }
         return sRating;
     }
     
@@ -188,16 +159,48 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     {
         //έλεγχος του μήκους (varchar 2000)
         String comments = this.jTextField1.getText();
-        if (comments.length() > 2000)
-        {
-            JOptionPane.showMessageDialog(
-                    this, 
-                    "Category must be less than 2000 characters long",
-                    "Error", 
-                    JOptionPane.ERROR_MESSAGE);
-        }
         return comments;
     }
+    
+    private boolean validateInputs() 
+    {
+        // Έλεγχος Category
+        if (jTextField1.getText().length() > 255) 
+        {
+            showError("Category must be less than 255 characters long");
+            return false;
+        }
+
+    // Έλεγχος Rating
+    String sRating = jTextField2.getText().trim();
+    if (!sRating.isEmpty()) {
+        try {
+            int rating = Integer.parseInt(sRating);
+            if (rating > 5 || rating < 1) {
+                showError("Rating must be between 1 and 5");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showError("Rating must be an integer");
+            return false;
+        }
+    }
+
+    // Έλεγχος Comments 
+    if (jTextArea1.getText().length() > 2000) 
+    {
+        showError("Comments must be less than 2000 characters long");
+        return false;
+    }
+
+    return true; 
+}
+
+private void showError(String msg) 
+{
+    JOptionPane.showMessageDialog(this, msg, "Validation Error", JOptionPane.ERROR_MESSAGE);
+}
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
