@@ -57,34 +57,43 @@ public class MainSearchScreen extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         jPanelHeader = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
-        btnSave = new javax.swing.JButton();
         jSplitPaneMain = new javax.swing.JSplitPane();
         jScrollPane1 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtContent = new javax.swing.JTextArea();
+        jPanel1 = new javax.swing.JPanel();
+        btnSave = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
 
+        setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setMinimumSize(new java.awt.Dimension(400, 300));
-        setName(""); // NOI18N
         setLayout(new java.awt.BorderLayout());
 
-        jPanelHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 1, 10));
-        jPanelHeader.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 10));
+        jPanelHeader.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 15, 5, 5));
+        jPanelHeader.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jPanelHeader.setName(""); // NOI18N
+        jPanelHeader.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblTitle.setText("Search Wikipedia");
         lblTitle.setPreferredSize(new java.awt.Dimension(100, 25));
         jPanelHeader.add(lblTitle);
 
         txtSearch.setColumns(30);
+        txtSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtSearch.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         txtSearch.setToolTipText("πεδίο αναζήτησης");
-        txtSearch.setPreferredSize(new java.awt.Dimension(400, 25));
+        txtSearch.setMargin(new java.awt.Insets(5, 5, 5, 5));
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSearchActionPerformed(evt);
@@ -92,6 +101,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         });
         jPanelHeader.add(txtSearch);
 
+        btnSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnSearch.setText("Search");
         btnSearch.setPreferredSize(new java.awt.Dimension(90, 25));
         btnSearch.addActionListener(new java.awt.event.ActionListener() {
@@ -101,30 +111,94 @@ public class MainSearchScreen extends javax.swing.JPanel {
         });
         jPanelHeader.add(btnSearch);
 
-        btnSave.setText("Save to DB");
-        btnSave.setPreferredSize(new java.awt.Dimension(90, 25));
-        jPanelHeader.add(btnSave);
-
         add(jPanelHeader, java.awt.BorderLayout.NORTH);
 
-        jSplitPaneMain.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        jSplitPaneMain.setResizeWeight(0.3);
-        jSplitPaneMain.setPreferredSize(new java.awt.Dimension(450, 120));
+        jSplitPaneMain.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        jSplitPaneMain.setResizeWeight(0.5);
+        jSplitPaneMain.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jScrollPane1.setFont(new java.awt.Font("sansserif", 0, 14)); // NOI18N
+        jScrollPane1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
+        jList1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jScrollPane1.setViewportView(jList1);
 
         jSplitPaneMain.setLeftComponent(jScrollPane1);
 
         txtContent.setColumns(20);
+        txtContent.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtContent.setRows(5);
         jScrollPane2.setViewportView(txtContent);
 
         jSplitPaneMain.setRightComponent(jScrollPane2);
 
         add(jSplitPaneMain, java.awt.BorderLayout.CENTER);
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 0));
+        jPanel1.setLayout(new java.awt.GridBagLayout());
+
+        btnSave.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnSave.setText("Save to DB");
+        btnSave.setEnabled(false);
+        btnSave.setMaximumSize(new java.awt.Dimension(130, 30));
+        btnSave.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnSave.setPreferredSize(new java.awt.Dimension(125, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
+        jPanel1.add(btnSave, gridBagConstraints);
+
+        jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jButton1.setText("Restore From DB");
+        jButton1.setMaximumSize(new java.awt.Dimension(130, 30));
+        jButton1.setMinimumSize(new java.awt.Dimension(100, 25));
+        jButton1.setPreferredSize(new java.awt.Dimension(125, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
+        jPanel1.add(jButton1, gridBagConstraints);
+
+        jButton2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jButton2.setText("Statistics");
+        jButton2.setMaximumSize(new java.awt.Dimension(130, 30));
+        jButton2.setMinimumSize(new java.awt.Dimension(100, 25));
+        jButton2.setPreferredSize(new java.awt.Dimension(125, 25));
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
+        jPanel1.add(jButton2, gridBagConstraints);
+
+        jButton3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jButton3.setText("Export to PDF");
+        jButton3.setEnabled(false);
+        jButton3.setMaximumSize(new java.awt.Dimension(130, 30));
+        jButton3.setMinimumSize(new java.awt.Dimension(100, 25));
+        jButton3.setPreferredSize(new java.awt.Dimension(125, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTH;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
+        jPanel1.add(jButton3, gridBagConstraints);
+
+        add(jPanel1, java.awt.BorderLayout.EAST);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -144,6 +218,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
         //κλήση της μεθόδου αναζήτησης executeSearch
         this.executeSearch();
     }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * Κλήση της WikiSearch και χειρισμός των exceptions
@@ -242,7 +320,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JList<String> jList1;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanelHeader;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
