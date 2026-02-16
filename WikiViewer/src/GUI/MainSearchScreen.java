@@ -6,11 +6,13 @@ package GUI;
 
 import API.*;
 import Exceptions.*;
+import PdfExporter.pdfExporter;
 import java.io.IOException;
 import com.google.gson.JsonParseException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
+import DBmanager.*;
 import javax.swing.JPanel;
 /**
  *
@@ -20,11 +22,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
     
     private final MainWindow mainWindow;
     private List <Article> results;
-
+    private DBmanager db;
     /**
      * Creates new form MainSearchScreen
      */
     public MainSearchScreen(MainWindow mainWindow) {
+        //αρχικοποίηση database manager
+        //this.db = new DBmanager();
+        
         this.mainWindow = mainWindow;
         initComponents();
         // Προσθήκη ρυθμίσεων για το TextArea
@@ -231,6 +236,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
     {
         //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
         String searchTerm = this.txtSearch.getText();
+        //ενημέρωση της database με τον όρο της αναζήτησης
+        //this.db.addSearchToHistory(searchTerm);
         //κλήση της μεθόδου αναζήτησης WikiSearch
         try
         {
@@ -316,6 +323,19 @@ public class MainSearchScreen extends javax.swing.JPanel {
         return results;
     }
     
+    /**
+     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList -> 
+     * να γίνει κλήση της από κουμπί save
+     */
+    private void addArticle()
+    {
+        int index = jList1.getSelectedIndex();
+        //προσθήκη μόνο αν είναι κάτι επιλεγμένο
+        if (index != -1)
+        {
+            db.saveApiArticle(this.results.get(index));
+        }
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
