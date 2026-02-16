@@ -248,6 +248,11 @@ public class MainWindow extends javax.swing.JFrame {
 
         HelpAbout.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         HelpAbout.setText("About");
+        HelpAbout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpAboutActionPerformed(evt);
+            }
+        });
         jMenuHelp.add(HelpAbout);
 
         menuBar.add(jMenuHelp);
@@ -319,6 +324,20 @@ public class MainWindow extends javax.swing.JFrame {
         }
     }
     
+    public void setStatusMessage(String message){
+        statusGeneralMsg.setText(message);
+        
+        // Δημιουργία Timer που εκτελείται μία φορά μετά από 3000ms
+        javax.swing.Timer timer = new javax.swing.Timer(3000, new java.awt.event.ActionListener() {
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+            statusGeneralMsg.setText(""); // Καθαρισμός μηνύματος
+            }
+        });
+    
+        timer.setRepeats(false); // Θέλουμε να τρέξει μόνο μία φορά
+        timer.start();
+    }
     
 
     private void MenuExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExitActionPerformed
@@ -344,6 +363,13 @@ public class MainWindow extends javax.swing.JFrame {
     private void statusBarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_statusBarMouseClicked
         // TODO add your handling code here:
     }//GEN-LAST:event_statusBarMouseClicked
+
+    private void HelpAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpAboutActionPerformed
+        //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
+        AboutScreen about = new AboutScreen(this, true);
+        about.setLocationRelativeTo(this);
+        about.setVisible(true);
+    }//GEN-LAST:event_HelpAboutActionPerformed
 
     /**
      * @param args the command line arguments

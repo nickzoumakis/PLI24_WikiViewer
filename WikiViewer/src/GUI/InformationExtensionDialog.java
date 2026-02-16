@@ -28,43 +28,106 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        btnRatingGroup = new javax.swing.ButtonGroup();
+        lblCategory = new javax.swing.JLabel();
+        lblRating = new javax.swing.JLabel();
+        lblComments = new javax.swing.JLabel();
+        txtFieldCategory = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        jTxtAreaComments = new javax.swing.JTextArea();
+        btnSave = new javax.swing.JButton();
+        btnCancel = new javax.swing.JButton();
+        jRadioBtn0 = new javax.swing.JRadioButton();
+        jRadioBtn1 = new javax.swing.JRadioButton();
+        jRadioBtn2 = new javax.swing.JRadioButton();
+        jRadioBtn3 = new javax.swing.JRadioButton();
+        jRadioBtn4 = new javax.swing.JRadioButton();
+        jRadioBtn5 = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Additional Information Dialog");
-        setBounds(new java.awt.Rectangle(20, 20, 5, 0));
+        setBounds(new java.awt.Rectangle(0, 0, 0, 0));
+        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        setResizable(false);
 
-        jLabel1.setText("Category:");
+        lblCategory.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblCategory.setText("Category:");
+        lblCategory.setPreferredSize(new java.awt.Dimension(52, 25));
 
-        jLabel2.setText("Rating (1 - 5):");
+        lblRating.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblRating.setText("Rating (1 - 5):");
+        lblRating.setPreferredSize(new java.awt.Dimension(75, 25));
 
-        jLabel3.setText("Comments:");
+        lblComments.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblComments.setText("Comments:");
+        lblComments.setPreferredSize(new java.awt.Dimension(60, 25));
 
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
+        txtFieldCategory.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtFieldCategory.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtFieldCategory.setPreferredSize(new java.awt.Dimension(70, 25));
 
-        jButton1.setText("Save");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        jTxtAreaComments.setColumns(20);
+        jTxtAreaComments.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jTxtAreaComments.setRows(5);
+        jScrollPane1.setViewportView(jTxtAreaComments);
+
+        btnSave.setText("Save");
+        btnSave.setPreferredSize(new java.awt.Dimension(70, 25));
+        btnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                btnSaveActionPerformed(evt);
             }
         });
 
-        jButton2.setText("Cancel");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnCancel.setText("Cancel");
+        btnCancel.setPreferredSize(new java.awt.Dimension(70, 25));
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                btnCancelActionPerformed(evt);
             }
         });
+
+        btnRatingGroup.add(jRadioBtn0);
+        jRadioBtn0.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn0.setText("0");
+        jRadioBtn0.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn0.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn0.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnRatingGroup.add(jRadioBtn1);
+        jRadioBtn1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn1.setText("1");
+        jRadioBtn1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn1.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnRatingGroup.add(jRadioBtn2);
+        jRadioBtn2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn2.setText("2");
+        jRadioBtn2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn2.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn2.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnRatingGroup.add(jRadioBtn3);
+        jRadioBtn3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn3.setText("3");
+        jRadioBtn3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn3.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn3.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnRatingGroup.add(jRadioBtn4);
+        jRadioBtn4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn4.setText("4");
+        jRadioBtn4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn4.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn4.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+
+        btnRatingGroup.add(jRadioBtn5);
+        jRadioBtn5.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jRadioBtn5.setText("5");
+        jRadioBtn5.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jRadioBtn5.setPreferredSize(new java.awt.Dimension(20, 40));
+        jRadioBtn5.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -73,51 +136,68 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(38, 38, 38)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 341, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(62, 62, 62)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50))
+                        .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(194, 194, 194))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblComments, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(109, 109, 109)
+                                .addComponent(txtFieldCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(lblRating, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(28, 28, 28)
+                                .addComponent(jRadioBtn0, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jRadioBtn1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jRadioBtn2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jRadioBtn3, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jRadioBtn4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jRadioBtn5, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtFieldCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(29, 29, 29)
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jRadioBtn0, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jRadioBtn1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jRadioBtn2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jRadioBtn3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jRadioBtn4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jRadioBtn5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblRating, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
+                .addComponent(lblComments, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(8, 8, 8)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
     // κουμπί Save
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         // ενημέρωση της μεταβλητής αποθήκευσης
         this.isSave = true;
         //έλεγχος των πεδίων
@@ -127,13 +207,13 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         }
         //αποδέσμευση παραθύρου από το προσκήνιο
         this.setVisible(false);
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnSaveActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         this.isSave = false;
         //αποδέσμευση παραθύρου από το προσκήνιο
         this.setVisible(false);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnCancelActionPerformed
     
 
     public boolean performedSave()
@@ -145,49 +225,54 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     public String getCategory()
     {
         //έλεγχος του μήκους (varchar 255)
-        String category = this.jTextField1.getText();
+        String category = this.txtFieldCategory.getText();
         return category;
     }
     
     public String getRating()
     {
-        String sRating = this.jTextField2.getText();
+        String sRating = null;
+        if (this.jRadioBtn0.isSelected()){
+            sRating = this.jRadioBtn0.getText();
+                       
+        }
+        if (this.jRadioBtn1.isSelected()){
+            sRating = this.jRadioBtn1.getText();
+        }
+        if (this.jRadioBtn2.isSelected()){
+            sRating = this.jRadioBtn2.getText();
+        }
+        if (this.jRadioBtn3.isSelected()){
+            sRating = this.jRadioBtn3.getText();
+        }
+        if (this.jRadioBtn4.isSelected()){
+            sRating = this.jRadioBtn4.getText();
+        }
+        if (this.jRadioBtn5.isSelected()){
+            sRating = this.jRadioBtn5.getText();
+        }
+        
         return sRating;
     }
     
     public String getComments()
     {
         //έλεγχος του μήκους (varchar 2000)
-        String comments = this.jTextField1.getText();
+        String comments = this.jTxtAreaComments.getText();
         return comments;
     }
     
     private boolean validateInputs() 
     {
         // Έλεγχος Category
-        if (jTextField1.getText().length() > 255) 
+        if (txtFieldCategory.getText().length() > 255) 
         {
             showError("Category must be less than 255 characters long");
             return false;
         }
 
-    // Έλεγχος Rating
-    String sRating = jTextField2.getText().trim();
-    if (!sRating.isEmpty()) {
-        try {
-            int rating = Integer.parseInt(sRating);
-            if (rating > 5 || rating < 1) {
-                showError("Rating must be between 1 and 5");
-                return false;
-            }
-        } catch (NumberFormatException e) {
-            showError("Rating must be an integer");
-            return false;
-        }
-    }
-
     // Έλεγχος Comments 
-    if (jTextArea1.getText().length() > 2000) 
+    if (jTxtAreaComments.getText().length() > 2000) 
     {
         showError("Comments must be less than 2000 characters long");
         return false;
@@ -203,14 +288,20 @@ private void showError(String msg)
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JButton btnCancel;
+    private javax.swing.ButtonGroup btnRatingGroup;
+    private javax.swing.JButton btnSave;
+    private javax.swing.JRadioButton jRadioBtn0;
+    private javax.swing.JRadioButton jRadioBtn1;
+    private javax.swing.JRadioButton jRadioBtn2;
+    private javax.swing.JRadioButton jRadioBtn3;
+    private javax.swing.JRadioButton jRadioBtn4;
+    private javax.swing.JRadioButton jRadioBtn5;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextArea jTxtAreaComments;
+    private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblComments;
+    private javax.swing.JLabel lblRating;
+    private javax.swing.JTextField txtFieldCategory;
     // End of variables declaration//GEN-END:variables
 }

@@ -77,9 +77,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         txtContent = new javax.swing.JTextArea();
         jPanel1 = new javax.swing.JPanel();
         btnSave = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnRestore = new javax.swing.JButton();
+        btnStatistics = new javax.swing.JButton();
+        btnExportPdf = new javax.swing.JButton();
 
         setBorder(javax.swing.BorderFactory.createEtchedBorder());
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -163,27 +163,27 @@ public class MainSearchScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
         jPanel1.add(btnSave, gridBagConstraints);
 
-        jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jButton1.setText("Restore From DB");
-        jButton1.setMaximumSize(new java.awt.Dimension(130, 30));
-        jButton1.setMinimumSize(new java.awt.Dimension(100, 25));
-        jButton1.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnRestore.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnRestore.setText("Restore From DB");
+        btnRestore.setMaximumSize(new java.awt.Dimension(130, 30));
+        btnRestore.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnRestore.setPreferredSize(new java.awt.Dimension(125, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.ipadx = 5;
         gridBagConstraints.ipady = 5;
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
-        jPanel1.add(jButton1, gridBagConstraints);
+        jPanel1.add(btnRestore, gridBagConstraints);
 
-        jButton2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jButton2.setText("Statistics");
-        jButton2.setMaximumSize(new java.awt.Dimension(130, 30));
-        jButton2.setMinimumSize(new java.awt.Dimension(100, 25));
-        jButton2.setPreferredSize(new java.awt.Dimension(125, 25));
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        btnStatistics.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnStatistics.setText("Statistics");
+        btnStatistics.setMaximumSize(new java.awt.Dimension(130, 30));
+        btnStatistics.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnStatistics.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnStatistics.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                btnStatisticsActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -192,14 +192,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
         gridBagConstraints.ipadx = 5;
         gridBagConstraints.ipady = 5;
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
-        jPanel1.add(jButton2, gridBagConstraints);
+        jPanel1.add(btnStatistics, gridBagConstraints);
 
-        jButton3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jButton3.setText("Export to PDF");
-        jButton3.setEnabled(false);
-        jButton3.setMaximumSize(new java.awt.Dimension(130, 30));
-        jButton3.setMinimumSize(new java.awt.Dimension(100, 25));
-        jButton3.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnExportPdf.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        btnExportPdf.setText("Export to PDF");
+        btnExportPdf.setEnabled(false);
+        btnExportPdf.setMaximumSize(new java.awt.Dimension(130, 30));
+        btnExportPdf.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnExportPdf.setPreferredSize(new java.awt.Dimension(125, 25));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -208,7 +208,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTH;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 5);
-        jPanel1.add(jButton3, gridBagConstraints);
+        jPanel1.add(btnExportPdf, gridBagConstraints);
 
         add(jPanel1, java.awt.BorderLayout.EAST);
     }// </editor-fold>//GEN-END:initComponents
@@ -231,9 +231,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         this.executeSearch();
     }//GEN-LAST:event_txtSearchActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnStatisticsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStatisticsActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnStatisticsActionPerformed
 
     /**
      * Με πάτημα του κουμπιού btnSave εμφανίζεται το 
@@ -373,11 +373,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnExportPdf;
+    private javax.swing.JButton btnRestore;
     private javax.swing.JButton btnSave;
     private javax.swing.JButton btnSearch;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnStatistics;
     private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanelHeader;
