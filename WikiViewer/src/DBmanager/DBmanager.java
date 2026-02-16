@@ -80,26 +80,63 @@ public class DBmanager {
     
     /**
      * Επιστρέφει στατιστικά αναζήτησης.
-     * @return λίστα πινάκων με πρώτο [0] = λέξη (String), και δεύτερο [1] = μετρητής αναζητήσεων
+     * @return λίστα πινάκων [0]=λέξη, [1]=πλήθος, [2]=ποσοστό
      */
     public List<Object[]> getSearchStatistics() {
+        Long totalSearches = (Long) em.createQuery("SELECT COUNT(s) FROM SearchHistory s").getSingleResult();
+        
+        if (totalSearches == null || totalSearches == 0) {
+            return new java.util.ArrayList<>();
+        }
+
         // Ομαδοποίηση ανά λέξη και καταμέτρηση με δημοφιλέστερα πρώτα (count DESC)
         String jpql = "SELECT s.keyword, COUNT(s) FROM SearchHistory s GROUP BY s.keyword ORDER BY COUNT(s) DESC";
-        Query q = em.createQuery(jpql);
-        return q.getResultList();
-    }
-    
-    /**
-     * Επιστρέφει το πλήθος των άρθρων ανά κατηγορία.
-     * @return λίστα πινάκων με στοιχείο[0] = Κατηγορία και στοιχείο[1] = πλήθος άρθρων
-     */
-    public List<Object[]> getCategoryStatistics() {
-        // Ομαδοποίηση ανά κατηγορία και καταμέτρηση με περισσότερα πρώτα (DESC)
-        String jpql = "SELECT a.categoryID, COUNT(a) FROM Article a GROUP BY a.categoryID.name ORDER BY COUNT(a) DESC";                      
-        Query q = em.createQuery(jpql);
-        return q.getResultList();
+        List<Object[]> results = em.createQuery(jpql).getResultList();
+        
+        // Υπολογισμος ποσοστού
+        List<Object[]> finalResults = new java.util.ArrayList<>();
+        for (Object[] row : results) {
+            String keyword = (String) row[0];
+            Long count = (Long) row[1];
+            double percentage = (count.doubleValue() / totalSearches) * 100.0;
+            String percentStr = String.format("%.1f%%", percentage);
+            
+            // πρόσθεση στοιχείων στη λίστα
+            finalResults.add(new Object[]{keyword, count, percentStr});
+        }
+        
+        return finalResults;
     }
 
+    /**
+     * Επιστρέφει το πλήθος των άρθρων ανά κατηγορία.
+     * @return λίστα πινάκων με στοιχείο[0] = Κατηγορία [1] = πλήθος άρθρων και [2]=ποσοστό
+     */
+    public List<Object[]> getCategoryStatistics() {
+        // 1. Βρες το ΣΥΝΟΛΟ των άρθρων
+        Long totalArticles = (Long) em.createQuery("SELECT COUNT(a) FROM Article a").getSingleResult();
+        
+        if (totalArticles == null || totalArticles == 0) {
+            return new java.util.ArrayList<>();
+        }
+
+        // Ομαδοποίηση ανά κατηγορία και καταμέτρηση με περισσότερα πρώτα (DESC)
+        String jpql = "SELECT c.name, COUNT(a) FROM Article a JOIN a.categoryID c GROUP BY c.name ORDER BY COUNT(a) DESC";
+        List<Object[]> results = em.createQuery(jpql).getResultList();
+        
+        // υπολογισμός ποσοστού
+        List<Object[]> finalResults = new java.util.ArrayList<>();
+        for (Object[] row : results) {
+            String catName = (String) row[0];
+            Long count = (Long) row[1];        
+            double percentage = (count.doubleValue() / totalArticles) * 100.0;
+            String percentStr = String.format("%.1f%%", percentage);
+            // προσθήκη στοιχείνω στην λίστα
+            finalResults.add(new Object[]{catName, count, percentStr});
+        }
+        
+        return finalResults;
+    }
     // Κλείσιμο σύνδεσης με τον τερματισμό
     public void close() {
         em.close();
