@@ -67,15 +67,53 @@ public class DBmanager {
         saveObject(sh);
     }
     
-    public void saveApiArticle(API.Article apiArt) {
-    // Δημιουργία αντικείμενο βάσης
-    database.Article dbArt = new database.Article();
-    
-    dbArt.setTitle(apiArt.getTitle());
-    dbArt.setSnippet(apiArt.getSnippet());
-    dbArt.setArticleTimestamp(apiArt.getTimeStamp());
-    
-    saveObject(dbArt);
+    /**
+     * Αποθηκεύει ένα άρθρο μαζί με Κατηγορία, Σχόλια και Βαθμολογία.
+     *  @param apiArt Το άρθρο που ήρθε από το API
+     * @param categoryName Το όνομα της κατηγορίας
+     * @param comments Τα σχόλια του χρήστη
+     * @param rating Η βαθμολογία του χρήστη
+     */
+    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, int rating) {
+        try {
+
+            em.getTransaction().begin();
+            database.Category category;
+            
+            // Αναζήτηση αν υπάρχει ήδη η κατηγορία
+            try {
+                Query q = em.createQuery("SELECT c FROM Category c WHERE c.name = :name", database.Category.class);
+                q.setParameter("name", categoryName);
+                category = (database.Category) q.getSingleResult();
+            } catch (Exception e) {
+                // Αν δεν υπάρχει τη δημιουργούμε
+                category = new database.Category();
+                category.setName(categoryName);
+                em.persist(category);
+            }
+
+            // Δημιουργία αντικειμένου άρθρου
+            database.Article dbArt = new database.Article();
+            dbArt.setTitle(apiArt.getTitle());
+            dbArt.setSnippet(apiArt.getSnippet());
+            dbArt.setArticleTimestamp(apiArt.getTimeStamp());
+            
+            // Προσθήκη των έξτρα στοιχείων
+            dbArt.setUserComments(comments);
+            dbArt.setRating(rating);
+            dbArt.setCategoryId(category);
+
+            em.persist(dbArt);
+            // Ολοκλήρωση των αλλαγών
+            em.getTransaction().commit();           
+            System.out.println("Επιτυχής αποθήκευση άρθρου και κατηγορίας!");
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback(); //ακύρωση αλλαγών αν εμφανιστεί σφάλμα
+            }
+            e.printStackTrace();// Εμφάνιση του λάθους στην κονσόλα
+        }
     }
     
     /**
