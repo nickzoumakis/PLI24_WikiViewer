@@ -76,10 +76,23 @@ public class DBmanager {
      */
     public void saveApiArticle(API.Article apiArt, String categoryName, String comments, int rating) {
         try {
-
             em.getTransaction().begin();
-            database.Category category;
+
+            // Έλεγχος αν υπάρχει ήδη το άρθρο στη βάση
+            Query checkQuery = em.createQuery("SELECT a FROM Article a WHERE a.title = :title", database.Article.class);
+            checkQuery.setParameter("title", apiArt.getTitle());
             
+            List<database.Article> existingArticles = checkQuery.getResultList();
+            
+            if (!existingArticles.isEmpty()) {
+                System.out.println("Το άρθρο '" + apiArt.getTitle() + "' υπάρχει ήδη στη βάση!");
+                // ακύρωση αφού δεν θα κάνουμε τίποτα
+                em.getTransaction().rollback(); 
+                //έξοδος απο μεθοδο
+                return;
+            }
+            
+            database.Category category;           
             // Αναζήτηση αν υπάρχει ήδη η κατηγορία
             try {
                 Query q = em.createQuery("SELECT c FROM Category c WHERE c.name = :name", database.Category.class);
