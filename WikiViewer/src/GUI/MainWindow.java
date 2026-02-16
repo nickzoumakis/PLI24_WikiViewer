@@ -18,6 +18,9 @@ public class MainWindow extends javax.swing.JFrame {
      * Creates new form MainWindow
      */
     public MainWindow() {
+        // Απενεργοποίηση της ενσωμάτωσης του Menu Bar στον τίτλο
+        javax.swing.UIManager.put("TitlePane.menuBarEmbedded", false);
+        
         initComponents();
         this.setLocationRelativeTo(null);
         
@@ -33,16 +36,20 @@ public class MainWindow extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         contentPanel = new javax.swing.JPanel();
         cardsPanel = new javax.swing.JPanel();
         statusBar = new javax.swing.JPanel();
         lblUser = new javax.swing.JLabel();
-        lblStatus = new javax.swing.JLabel();
-        lblDate = new javax.swing.JLabel();
+        StatusLblUsername = new javax.swing.JTextField();
+        jSeparator1 = new javax.swing.JSeparator();
+        statusGeneralMsg = new javax.swing.JTextField();
         menuBar = new javax.swing.JMenuBar();
         jMenuFile = new javax.swing.JMenu();
         MenuSaveDB = new javax.swing.JMenuItem();
+        MenuRestoreDB = new javax.swing.JMenuItem();
+        MenuStatistics = new javax.swing.JMenuItem();
         MenuExportPdf = new javax.swing.JMenuItem();
         MenuExit = new javax.swing.JMenuItem();
         jMenuEdit = new javax.swing.JMenu();
@@ -59,44 +66,113 @@ public class MainWindow extends javax.swing.JFrame {
         HelpAbout = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("WikiSearch");
+        setTitle("WikiViewer Ver1.0");
         setMinimumSize(new java.awt.Dimension(800, 600));
+        setName("mainFrame"); // NOI18N
         setPreferredSize(new java.awt.Dimension(1024, 768));
 
+        contentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        contentPanel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         contentPanel.setLayout(new java.awt.BorderLayout());
 
+        cardsPanel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cardsPanel.setLayout(new java.awt.CardLayout());
         contentPanel.add(cardsPanel, java.awt.BorderLayout.CENTER);
 
         getContentPane().add(contentPanel, java.awt.BorderLayout.CENTER);
 
-        statusBar.setMinimumSize(new java.awt.Dimension(177, 30));
+        statusBar.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 15, 5, 15), javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED)));
+        statusBar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         statusBar.setName("statusBar"); // NOI18N
-        statusBar.setPreferredSize(new java.awt.Dimension(0, 25));
+        statusBar.setPreferredSize(new java.awt.Dimension(10, 30));
+        statusBar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                statusBarMouseClicked(evt);
+            }
+        });
+        java.awt.GridBagLayout statusBarLayout = new java.awt.GridBagLayout();
+        statusBarLayout.columnWidths = new int[] {0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0};
+        statusBarLayout.rowHeights = new int[] {0};
+        statusBar.setLayout(statusBarLayout);
 
-        lblUser.setText("User: Guest");
-        statusBar.add(lblUser);
+        lblUser.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblUser.setText("User: ");
+        lblUser.setMaximumSize(new java.awt.Dimension(32, 30));
+        lblUser.setMinimumSize(new java.awt.Dimension(32, 30));
+        lblUser.setPreferredSize(new java.awt.Dimension(32, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 1, 5, 1);
+        statusBar.add(lblUser, gridBagConstraints);
 
-        lblStatus.setText("Status");
-        statusBar.add(lblStatus);
+        StatusLblUsername.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        StatusLblUsername.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        StatusLblUsername.setBorder(null);
+        StatusLblUsername.setFocusable(false);
+        StatusLblUsername.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        StatusLblUsername.setMinimumSize(new java.awt.Dimension(60, 30));
+        StatusLblUsername.setName(""); // NOI18N
+        StatusLblUsername.setPreferredSize(new java.awt.Dimension(60, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 1, 2, 1);
+        statusBar.add(StatusLblUsername, gridBagConstraints);
 
-        lblDate.setText("Ημερομηνία");
-        statusBar.add(lblDate);
+        jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        jSeparator1.setMinimumSize(new java.awt.Dimension(2, 20));
+        jSeparator1.setPreferredSize(new java.awt.Dimension(2, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 2, 0, 2);
+        statusBar.add(jSeparator1, gridBagConstraints);
+
+        statusGeneralMsg.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        statusGeneralMsg.setBorder(null);
+        statusGeneralMsg.setFocusable(false);
+        statusGeneralMsg.setMargin(new java.awt.Insets(2, 2, 2, 2));
+        statusGeneralMsg.setMinimumSize(new java.awt.Dimension(64, 30));
+        statusGeneralMsg.setPreferredSize(new java.awt.Dimension(60, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(2, 1, 2, 1);
+        statusBar.add(statusGeneralMsg, gridBagConstraints);
 
         getContentPane().add(statusBar, java.awt.BorderLayout.SOUTH);
 
+        menuBar.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 15, 5, 15));
+        menuBar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         menuBar.setMinimumSize(new java.awt.Dimension(111, 30));
         menuBar.setName("menuBar"); // NOI18N
-        menuBar.setPreferredSize(new java.awt.Dimension(111, 30));
+        menuBar.setPreferredSize(new java.awt.Dimension(0, 30));
 
         jMenuFile.setText("File");
+        jMenuFile.setToolTipText("");
+        jMenuFile.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
+        MenuSaveDB.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuSaveDB.setText("Save to DB");
         jMenuFile.add(MenuSaveDB);
 
+        MenuRestoreDB.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        MenuRestoreDB.setText("Restore From DB");
+        jMenuFile.add(MenuRestoreDB);
+
+        MenuStatistics.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        MenuStatistics.setText("Statistics");
+        MenuStatistics.setToolTipText("");
+        jMenuFile.add(MenuStatistics);
+
+        MenuExportPdf.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuExportPdf.setText("Export to PDF");
         jMenuFile.add(MenuExportPdf);
 
+        MenuExit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuExit.setText("Exit");
         MenuExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -108,10 +184,13 @@ public class MainWindow extends javax.swing.JFrame {
         menuBar.add(jMenuFile);
 
         jMenuEdit.setText("Edit");
+        jMenuEdit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
+        EditCopy.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         EditCopy.setText("Copy");
         jMenuEdit.add(EditCopy);
 
+        EditClearSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         EditClearSearch.setText("Clear Search");
         EditClearSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -120,15 +199,19 @@ public class MainWindow extends javax.swing.JFrame {
         });
         jMenuEdit.add(EditClearSearch);
 
+        EditSelectAll.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         EditSelectAll.setText("Select All");
         jMenuEdit.add(EditSelectAll);
 
         menuBar.add(jMenuEdit);
 
         jMenuView.setText("View");
+        jMenuView.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
         ViewTheme.setText("Select Theme");
+        ViewTheme.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
+        ViewThemeDark.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         ViewThemeDark.setSelected(true);
         ViewThemeDark.setText("Dark Mode");
         ViewThemeDark.addActionListener(new java.awt.event.ActionListener() {
@@ -138,6 +221,7 @@ public class MainWindow extends javax.swing.JFrame {
         });
         ViewTheme.add(ViewThemeDark);
 
+        ViewThemeLight.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         ViewThemeLight.setSelected(true);
         ViewThemeLight.setText("Light Mode");
         ViewThemeLight.addActionListener(new java.awt.event.ActionListener() {
@@ -149,16 +233,20 @@ public class MainWindow extends javax.swing.JFrame {
 
         jMenuView.add(ViewTheme);
 
+        ViewRefresh.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         ViewRefresh.setText("Refresh");
         jMenuView.add(ViewRefresh);
 
         menuBar.add(jMenuView);
 
         jMenuHelp.setText("Help");
+        jMenuHelp.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
+        HelpDocumentation.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         HelpDocumentation.setText("Documentation");
         jMenuHelp.add(HelpDocumentation);
 
+        HelpAbout.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         HelpAbout.setText("About");
         jMenuHelp.add(HelpAbout);
 
@@ -176,9 +264,9 @@ public class MainWindow extends javax.swing.JFrame {
     private void initCards() {
         // Βάζουμε την LoginScreen ως πρώτη κάρτα
         cardsPanel.removeAll();
-        cardsPanel.add(new LoginScreen(this), CARD_LOGIN);
-        cardsPanel.add(new MainSearchScreen(this), CARD_MAIN);
+        cardsPanel.add(new LoginScreen(this), CARD_LOGIN);        
         this.MainSearchScreen = new MainSearchScreen(this);
+        cardsPanel.add(new MainSearchScreen(this), CARD_MAIN);
         cardsPanel.revalidate();
         cardsPanel.repaint();
     }
@@ -196,14 +284,14 @@ public class MainWindow extends javax.swing.JFrame {
         repaint();
     }
     
-    public void showMain() {
+    public void showMain(String username) {
         // Εμφάνισε menu + status
         setJMenuBar(menuBar);
         menuBar.setVisible(true);
         ViewThemeDark.setSelected(true);
         ViewThemeLight.setSelected(false);
         statusBar.setVisible(true);
-
+        StatusLblUsername.setText(username);
         // Δείξε την κύρια κάρτα
         java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
         cl.show(cardsPanel, CARD_MAIN);
@@ -216,11 +304,15 @@ public class MainWindow extends javax.swing.JFrame {
         try {
             if (isDark) {
                 FlatDarkLaf.setup();
+                ViewThemeDark.setSelected(true);
+                ViewThemeLight.setSelected(false);
             }
             else {
                 FlatLightLaf.setup();
             }
             com.formdev.flatlaf.FlatLaf.updateUI();
+            ViewThemeDark.setSelected(false);
+            ViewThemeLight.setSelected(true);
         }
         catch (Exception ex) {
             System.err.println("Failed to look and feel: " + ex);
@@ -249,6 +341,10 @@ public class MainWindow extends javax.swing.JFrame {
         MainSearchScreen.ClearTxtSearch();
     }//GEN-LAST:event_EditClearSearchActionPerformed
 
+    private void statusBarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_statusBarMouseClicked
+        // TODO add your handling code here:
+    }//GEN-LAST:event_statusBarMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -274,7 +370,10 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JMenuItem HelpDocumentation;
     private javax.swing.JMenuItem MenuExit;
     private javax.swing.JMenuItem MenuExportPdf;
+    private javax.swing.JMenuItem MenuRestoreDB;
     private javax.swing.JMenuItem MenuSaveDB;
+    private javax.swing.JMenuItem MenuStatistics;
+    private javax.swing.JTextField StatusLblUsername;
     private javax.swing.JMenuItem ViewRefresh;
     private javax.swing.JMenu ViewTheme;
     private javax.swing.JCheckBoxMenuItem ViewThemeDark;
@@ -285,10 +384,10 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JMenu jMenuFile;
     private javax.swing.JMenu jMenuHelp;
     private javax.swing.JMenu jMenuView;
-    private javax.swing.JLabel lblDate;
-    private javax.swing.JLabel lblStatus;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JLabel lblUser;
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JPanel statusBar;
+    private javax.swing.JTextField statusGeneralMsg;
     // End of variables declaration//GEN-END:variables
 }

@@ -38,17 +38,17 @@ public class LoginScreen extends javax.swing.JPanel {
         btnReset = new javax.swing.JButton();
         btnLogin = new javax.swing.JButton();
 
-        setMaximumSize(null);
-        setMinimumSize(null);
+        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setLayout(new java.awt.GridBagLayout());
 
         loginFrame.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 5));
+        loginFrame.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         loginFrame.setMaximumSize(new java.awt.Dimension(350, 250));
         loginFrame.setMinimumSize(new java.awt.Dimension(350, 250));
         loginFrame.setPreferredSize(new java.awt.Dimension(350, 250));
         loginFrame.setLayout(new java.awt.GridBagLayout());
 
-        lblTitle.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
+        lblTitle.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitle.setText("Welcome to WikiViewer");
         lblTitle.setAlignmentX(0.5F);
@@ -64,7 +64,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 15);
         loginFrame.add(lblTitle, gridBagConstraints);
 
-        lblUsername.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        lblUsername.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblUsername.setText("Username:");
         lblUsername.setMaximumSize(new java.awt.Dimension(120, 25));
         lblUsername.setMinimumSize(new java.awt.Dimension(60, 25));
@@ -76,6 +76,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 15, 5, 10);
         loginFrame.add(lblUsername, gridBagConstraints);
 
+        txtUsername.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtUsername.setText("demo");
         txtUsername.setToolTipText("Demo Username: demo");
         txtUsername.setMaximumSize(new java.awt.Dimension(120, 25));
@@ -96,7 +97,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 15);
         loginFrame.add(txtUsername, gridBagConstraints);
 
-        lblPassword.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        lblPassword.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblPassword.setText("Password:");
         lblPassword.setMaximumSize(new java.awt.Dimension(120, 25));
         lblPassword.setMinimumSize(new java.awt.Dimension(60, 25));
@@ -109,7 +110,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 15, 5, 10);
         loginFrame.add(lblPassword, gridBagConstraints);
 
-        txtPassword.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        txtPassword.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         txtPassword.setText("demo");
         txtPassword.setToolTipText("Demo Password: demo");
         txtPassword.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -126,7 +127,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 15);
         loginFrame.add(txtPassword, gridBagConstraints);
 
-        btnReset.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        btnReset.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnReset.setText("Reset");
         btnReset.setAlignmentX(0.5F);
         btnReset.setMaximumSize(new java.awt.Dimension(75, 30));
@@ -144,7 +145,7 @@ public class LoginScreen extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(15, 15, 15, 5);
         loginFrame.add(btnReset, gridBagConstraints);
 
-        btnLogin.setFont(new java.awt.Font("sansserif", 0, 16)); // NOI18N
+        btnLogin.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         btnLogin.setText("Login");
         btnLogin.setMaximumSize(new java.awt.Dimension(75, 30));
         btnLogin.setMinimumSize(new java.awt.Dimension(75, 30));
@@ -180,14 +181,14 @@ public class LoginScreen extends javax.swing.JPanel {
         if ("demo".equals(username) && "demo".equals(password)) {
 //            javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
             if (mainWindow != null) {
-                mainWindow.showMain();
+                mainWindow.showMain(username);
             }
         }
         else {
             javax.swing.JOptionPane.showMessageDialog(this, "Invalid credentials", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_txtUsernameKeyPressed
-
+    
     private void txtPasswordKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPasswordKeyPressed
         if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
             this.loginCheck();
