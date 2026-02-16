@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Mon Feb 16 17:19:50 EET 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-019c-6709-5421-0000016faf70 
+on database directory C:\Users\nickz\Documents\NetBeansProjects\PLI24_WikiViewer\WikiViewer\WikiDB with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@11a4022a 
+Loaded from file:/C:/Program%20Files/Java/JavaDB/db-derby-10.14.2.0-bin/lib/derby.jar
+java.vendor=Azul Systems, Inc.
+java.runtime.version=24.0.2+12
+user.dir=C:\Users\nickz\Documents\NetBeansProjects\PLI24_WikiViewer\WikiViewer
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

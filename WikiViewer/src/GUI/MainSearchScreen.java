@@ -22,13 +22,13 @@ public class MainSearchScreen extends javax.swing.JPanel {
     
     private final MainWindow mainWindow;
     private List <Article> results;
-    //private DBmanager db;
+    private DBmanager db;
     /**
      * Creates new form MainSearchScreen
      */
     public MainSearchScreen(MainWindow mainWindow) {
         //αρχικοποίηση database manager
-        //this.db = new DBmanager();
+        this.db = new DBmanager();
         
         this.mainWindow = mainWindow;
         initComponents();
@@ -43,6 +43,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
                 if (!evt.getValueIsAdjusting()) { // Εκτέλεση μόνο όταν τελειώσει η επιλογή
                     int index = jList1.getSelectedIndex();
                     if (index != -1 && results != null) {
+                        //ενεργοποίηση του πλήκτρου αποθήκευσης
+                        btnSave.setEnabled(true);
                         // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
                         String snippet = results.get(index).getSnippet();
                         // Καθαρισμός των HTML tags (π.χ. <span class="searchmatch">)
@@ -148,6 +150,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
         btnSave.setMaximumSize(new java.awt.Dimension(130, 30));
         btnSave.setMinimumSize(new java.awt.Dimension(100, 25));
         btnSave.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnSave.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSaveActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -229,6 +236,33 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
+     * Με πάτημα του κουμπιού btnSave εμφανίζεται το 
+     * παράθυρο επέκτασης πληροφοριών άρθρου από το χρήστη
+     * @param evt 
+     */
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        // TODO add your handling code here:
+        //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
+        InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
+        extensionDialog.setLocationRelativeTo(this);
+        extensionDialog.setVisible(true);
+        //αν ο χρήστης πάτησε το πλήκτρο Save, αποθηκεύονται
+        //το άρθρο και οι πληροφορίες που εισήγαγε στη ΒΔ
+        if (extensionDialog.performedSave())
+        {
+            this.saveArticle(extensionDialog.getCategory(), 
+                    extensionDialog.getRating(), 
+                    extensionDialog.getComments());
+        }
+        
+        //καθαρίζεται η επιλογή από την JList
+        //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
+        this.resetSelection();
+        // αποδέσμευση του παραθύρου από τη μνήμη
+        extensionDialog.dispose();
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    /**
      * Κλήση της WikiSearch και χειρισμός των exceptions
      * με κατάλληλο error message
      */
@@ -237,7 +271,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
         String searchTerm = this.txtSearch.getText();
         //ενημέρωση της database με τον όρο της αναζήτησης
-        //this.db.addSearchToHistory(searchTerm);
+        this.db.addSearchToHistory(searchTerm);
         //κλήση της μεθόδου αναζήτησης WikiSearch
         try
         {
@@ -257,7 +291,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             JOptionPane.showMessageDialog(
                     mainWindow, 
-                    "Μη έγκυρος όρος αναζήτησης",
+                    "Invalid search term",
                     e.toString(),
                     JOptionPane.ERROR_MESSAGE);
         }
@@ -265,7 +299,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             JOptionPane.showMessageDialog(
                     mainWindow, 
-                    "Σφάλμα Δικτύου",
+                    "Network Error",
                     e.toString(), 
                     JOptionPane.ERROR_MESSAGE);
         }
@@ -273,12 +307,21 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             JOptionPane.showMessageDialog(
                     mainWindow,  
-                    "Δε βρέθηκαν αποτελέσματα",
+                    "No results found",
                     e.toString(),
                     JOptionPane.INFORMATION_MESSAGE);
         }
     }
     
+    /**
+     * απενεργοποιεί το save button και κάνει ε
+     * κκαθάριση της επιλογής άρθρου
+     */
+    public void resetSelection()
+    {
+        this.btnSave.setEnabled(false);
+        this.jList1.clearSelection();
+    }
     public void ClearTxtSearch() {
         txtSearch.setText("");
         txtSearch.requestFocus();
@@ -310,16 +353,6 @@ public class MainSearchScreen extends javax.swing.JPanel {
             throw new NoResultsException("Malformed Json");
         }
         List <Article> results = deserializer.getArticles();
-        //iteration στη λίστα άρθρων, εμφάνιση στοιχείων, για debugging
-        /*int i = 0;
-        for (Article a: results)
-        {
-            System.out.printf("%d. Τίτλος: %s, Απόσπασμα: %s, Ημερομηνία Καταχώρησης: %s%n",
-                    ++i,
-                    a.getTitle(),
-                    a.getSnippet(),
-                    a.getTimeStamp());
-        }*/
         return results;
     }
     
@@ -327,16 +360,17 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList -> 
      * να γίνει κλήση της από κουμπί save
      */
-    /*
-    private void saveArticle()
+    
+    private void saveArticle(String category, String rating, String comments)
     {
         int index = jList1.getSelectedIndex();
         //προσθήκη μόνο αν είναι κάτι επιλεγμένο
+        /*
         if (index != -1)
         {
-            db.saveApiArticle(this.results.get(index));
-        }
-    }*/
+            this.db.saveApiArticle(this.results.get(index), category, rating, comments);
+        }*/
+    }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSave;
