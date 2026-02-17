@@ -358,8 +358,12 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }
     
     /**
-     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList -> 
-     * να γίνει κλήση της από κουμπί save
+     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList μαζί με
+     * επιπλέον παραμέτρους που έχει ορίσει ο χρήστης (προαιρετικά)
+     * στο InformationExtensionDialog
+     * @param category
+     * @param comments
+     * @param rating 
      */
     
     private void saveArticle(String category, String comments, String rating)
