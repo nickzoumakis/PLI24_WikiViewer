@@ -251,8 +251,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         if (extensionDialog.performedSave())
         {
             this.saveArticle(extensionDialog.getCategory(), 
-                    extensionDialog.getRating(), 
-                    extensionDialog.getComments());
+                    extensionDialog.getComments(),
+                    extensionDialog.getRating()
+                    );
         }
         
         //καθαρίζεται η επιλογή από την JList
@@ -361,15 +362,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * να γίνει κλήση της από κουμπί save
      */
     
-    private void saveArticle(String category, String rating, String comments)
+    private void saveArticle(String category, String comments, String rating)
     {
         int index = jList1.getSelectedIndex();
         //προσθήκη μόνο αν είναι κάτι επιλεγμένο
-        /*
         if (index != -1)
         {
-            this.db.saveApiArticle(this.results.get(index), category, rating, comments);
-        }*/
+            this.db.saveApiArticle(this.results.get(index), category, comments, Integer.parseInt(rating));
+        }
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
