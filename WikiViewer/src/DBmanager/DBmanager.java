@@ -202,7 +202,7 @@ public class DBmanager {
         }
 
         // Ομαδοποίηση ανά κατηγορία και καταμέτρηση με περισσότερα πρώτα (DESC)
-        String jpql = "SELECT c.name, COUNT(a) FROM Article a JOIN a.categoryID c GROUP BY c.name ORDER BY COUNT(a) DESC";
+        String jpql = "SELECT c.name, COUNT(a) FROM Article a JOIN a.categoryId c GROUP BY c.name ORDER BY COUNT(a) DESC";
         List<Object[]> results = em.createQuery(jpql).getResultList();
         
         // υπολογισμός ποσοστού
