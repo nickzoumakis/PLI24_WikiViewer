@@ -104,7 +104,7 @@ public class DBmanager {
      * @param comments Τα σχόλια του χρήστη
      * @param rating Η βαθμολογία του χρήστη
      */
-    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, int rating) {
+    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating) {
         try {
             em.getTransaction().begin();
 

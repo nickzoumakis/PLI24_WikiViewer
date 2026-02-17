@@ -229,30 +229,18 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         return category;
     }
     
-    public String getRating()
+    public Integer getRating()
     {
-        String sRating = null;
-        if (this.jRadioBtn0.isSelected()){
-            sRating = this.jRadioBtn0.getText();
-                       
-        }
-        if (this.jRadioBtn1.isSelected()){
-            sRating = this.jRadioBtn1.getText();
-        }
-        if (this.jRadioBtn2.isSelected()){
-            sRating = this.jRadioBtn2.getText();
-        }
-        if (this.jRadioBtn3.isSelected()){
-            sRating = this.jRadioBtn3.getText();
-        }
-        if (this.jRadioBtn4.isSelected()){
-            sRating = this.jRadioBtn4.getText();
-        }
-        if (this.jRadioBtn5.isSelected()){
-            sRating = this.jRadioBtn5.getText();
-        }
-        
-        return sRating;
+        javax.swing.JRadioButton[] buttons = {
+            jRadioBtn0, jRadioBtn1, jRadioBtn2, jRadioBtn3, jRadioBtn4, jRadioBtn5
+        };
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i].isSelected()) {
+                return i;
+            }
+        }        
+        return null;
     }
     
     public String getComments()

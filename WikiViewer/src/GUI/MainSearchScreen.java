@@ -366,13 +366,13 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @param rating 
      */
     
-    private void saveArticle(String category, String comments, String rating)
+    private void saveArticle(String category, String comments, Integer rating)
     {
         int index = jList1.getSelectedIndex();
         //προσθήκη μόνο αν είναι κάτι επιλεγμένο
         if (index != -1)
         {
-            this.db.saveApiArticle(this.results.get(index), category, comments, Integer.parseInt(rating));
+            this.db.saveApiArticle(this.results.get(index), category, comments, rating);
         }
     }
     
