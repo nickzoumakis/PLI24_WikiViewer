@@ -57,6 +57,36 @@ public class DBmanager {
     }
 
     /**
+     * Αναζητά άρθρα στη Βάση Δεδομένων που περιέχουν το keyword
+     * @param keyword Η λέξη προς αναζήτηση
+     * @return Λίστα με τα άρθρα που βρέθηκαν
+     */
+    public List<database.Article> searchStoredArticles(String keyword) {
+        // Έλεγχος αν το keyword είναι κενό
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return new java.util.ArrayList<>();
+        }
+
+        try {
+            // το lower τα κανει όλα μικρα για να μην ειναι case sensitive
+            String jpql = "SELECT a FROM Article a WHERE LOWER(a.title) LIKE :kw OR LOWER(a.snippet) LIKE :kw OR LOWER(a.userComments) LIKE :kw OR LOWER(a.categoryId.name) LIKE :kw";
+            
+            Query q = em.createQuery(jpql, database.Article.class);
+            
+            // το % για να βρει τη λέξη οπουδήποτε μέσα στο κείμενο
+            String searcheverywhere = "%" + keyword.toLowerCase() + "%";
+            
+            q.setParameter("kw", searcheverywhere);
+            
+            return q.getResultList();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            // Σε περίπτωση σφάλματος επιστρέφουμε άδεια λίστα
+            return new java.util.ArrayList<>(); 
+        }
+    }
+    /**
      * Καταγράφει μια αναζήτηση στο Ιστορικό.
      *
      * @param keyword Η λέξη που αναζητήθηκε
