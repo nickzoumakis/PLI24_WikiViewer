@@ -50,22 +50,22 @@ public class pdfExporter
         PdfWriter writer = new PdfWriter(filename + ".pdf");
         PdfDocument pdf = new PdfDocument(writer);
        this.document = new Document(pdf);
-
-        //Τίτλος του pdf
-        this.document.add(new Paragraph ("Στατιστικά Αναζήτησης Wikipedia")
-                .setFont(greekFont)
-                .setFontSize(18));
     }
     
     /**
      * Δημιουργεί τους πίνακες στατιστικών και τους τοποθετεί στο pdf
      * @param dbList λίστα Object[] στατιστικών όπως επιστρέφεται από τη ΒΔ
      * @param columnTitles array με τους τίτλους των στηλών
+     * @param title ο τίτλος του πίνακα
      * @throws ArrayIndexOutOfBoundsException αν το πλήθος τίτλων στηλών δεν
      * αντιστοιχεί στο ίδιο πλήθος στατιστικών στοιχείων κάθε object της dbList
      */
-    public void addTable(List <Object[]> dbList, String[] columnTitles) throws ArrayIndexOutOfBoundsException
+    public void addTable(List <Object[]> dbList, String title, String[] columnTitles) throws ArrayIndexOutOfBoundsException
     {
+        //Τίτλος του πίνακα
+        this.document.add(new Paragraph (title)
+                .setFont(greekFont)
+                .setFontSize(18));
         //το πλήθος των στηλών και των δεδομένων κάθε στοιχείου πρέπει να ταιριάζουν
         if (dbList.get(0).length != columnTitles.length)
         {
@@ -99,6 +99,11 @@ public class pdfExporter
         });
         //προσθήκη του πίνακα στο pdf document
         this.document.add(table);
+        //μικρό κενό μεταξύ των πινάκων
+        for (int i = 0; i < 5; i++)
+        {
+            this.document.add(new Paragraph(" "));
+        }
     }
     
     /**
