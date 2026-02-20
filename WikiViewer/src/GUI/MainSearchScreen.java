@@ -372,7 +372,18 @@ public class MainSearchScreen extends javax.swing.JPanel {
         //προσθήκη μόνο αν είναι κάτι επιλεγμένο
         if (index != -1)
         {
-            this.db.saveApiArticle(this.results.get(index), category, comments, rating);
+            try
+            {
+                this.db.saveApiArticle(this.results.get(index), category, comments, rating);
+            }
+            catch (ExistingArticleException e)
+            {
+                JOptionPane.showMessageDialog(
+                    mainWindow,  
+                    "Article already exists in database",
+                    e.toString(),
+                    JOptionPane.INFORMATION_MESSAGE);
+            } 
         }
     }
     

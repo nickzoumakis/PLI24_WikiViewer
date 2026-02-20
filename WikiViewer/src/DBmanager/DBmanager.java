@@ -8,6 +8,7 @@ package DBmanager;
  *
  * @author User
  */
+import Exceptions.ExistingArticleException;
 import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
@@ -99,12 +100,14 @@ public class DBmanager {
     
     /**
      * Αποθηκεύει ένα άρθρο μαζί με Κατηγορία, Σχόλια και Βαθμολογία.
-     *  @param apiArt Το άρθρο που ήρθε από το API
+     * @param apiArt Το άρθρο που ήρθε από το API
      * @param categoryName Το όνομα της κατηγορίας
      * @param comments Τα σχόλια του χρήστη
      * @param rating Η βαθμολογία του χρήστη
+     * @throws ExistingArticleException αν το άρθρο υπάρχει ήδη στη database
      */
-    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating) {
+    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating)
+    throws ExistingArticleException{
         try {
             em.getTransaction().begin();
 
@@ -118,8 +121,8 @@ public class DBmanager {
                 System.out.println("Το άρθρο '" + apiArt.getTitle() + "' υπάρχει ήδη στη βάση!");
                 // ακύρωση αφού δεν θα κάνουμε τίποτα
                 em.getTransaction().rollback(); 
-                //έξοδος απο μεθοδο
-                return;
+                //έξοδος απο μεθοδο με exception ώστε να γίνει catch από τη MainSearchScreen
+                throw new ExistingArticleException("");
             }
             
             database.Category category;           
