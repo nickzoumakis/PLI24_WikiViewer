@@ -261,9 +261,6 @@ public class MainSearchScreen extends javax.swing.JPanel {
                             extensionDialog.getRating()
                             );
                 }
-                //καθαρίζεται η επιλογή από την JList
-                //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
-                this.resetSelection();
                 // αποδέσμευση του παραθύρου από τη μνήμη
                 extensionDialog.dispose();
             }
@@ -276,7 +273,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     e.toString(),
                     JOptionPane.INFORMATION_MESSAGE);
             } 
-
+        //καθαρίζεται η επιλογή από την JList
+        //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
+        this.resetSelection();
     }//GEN-LAST:event_btnSaveActionPerformed
 
     /**
