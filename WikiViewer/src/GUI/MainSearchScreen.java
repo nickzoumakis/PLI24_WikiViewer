@@ -196,10 +196,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
 
         btnExportPdf.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         btnExportPdf.setText("Export to PDF");
-        btnExportPdf.setEnabled(false);
         btnExportPdf.setMaximumSize(new java.awt.Dimension(130, 30));
         btnExportPdf.setMinimumSize(new java.awt.Dimension(100, 25));
         btnExportPdf.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnExportPdf.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnExportPdfActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -277,6 +281,61 @@ public class MainSearchScreen extends javax.swing.JPanel {
         //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
         this.resetSelection();
     }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnExportPdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportPdfActionPerformed
+        // TODO add your handling code here:
+        List<Object[]> searchStats = db.getSearchStatistics();
+        List<Object[]> categoryStats = db.getCategoryStatistics();
+        // αν η ΒΔ είναι κενή, εμφάνιση σχετικού μηνύματος
+        //και επιστροφή στην κανονική ροή προγράμματος
+        if (searchStats.isEmpty())
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Database is empty, nothing to export",
+                    "EmptyDatabase Error",
+                    JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        //διαδικασία εξαγωγής pdf
+        try
+        {
+            //αρχικοποίηση του pdfexporter
+            pdfExporter pdf = new pdfExporter();
+            pdf.init("Statistics");
+            String[] searchColumnTitles = {"Λέξη-Κλειδί", "Πλήθος Αναζητήσεων", "Ποσοστό"};
+            //προσθήκη πίνακα στατιστικών αναζήτησης
+            pdf.addTable(searchStats, "Στατιστικά Αναζήτησης Wikipedia", searchColumnTitles);
+            //προσθήκη πίνακα στατιστικών κατηγορίας 
+            //εφόσον υπάρχουν αποθηκευμένα άρθρα
+            if (!categoryStats.isEmpty())
+            {
+                String[] catColumnTitles = {"Κατηγορία", "Πλήθος Άρθρων", "Ποσοστό"};
+                pdf.addTable(searchStats, "Στατιστικά Αποθηκευμένων Άρθρων", catColumnTitles);
+            }
+            pdf.export();
+            //εμφάνιση μηνύματος επιτυχίας
+            System.out.println("Επιτυχής εξαγωγή pdf");
+            JOptionPane.showMessageDialog(
+                    mainWindow,  
+                    "Pdf export successful, see \"Statistics.pdf\" for details",
+                    "Pdf Export",
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+        catch (IOException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Failed to create pdf file",
+                    e.toString(),
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        catch (ArrayIndexOutOfBoundsException e)
+        {
+            System.out.printf("%s%n", e.toString());
+        }
+        
+    }//GEN-LAST:event_btnExportPdfActionPerformed
 
     /**
      * Κλήση της WikiSearch και χειρισμός των exceptions
