@@ -311,7 +311,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
             if (!categoryStats.isEmpty())
             {
                 String[] catColumnTitles = {"Κατηγορία", "Πλήθος Άρθρων", "Ποσοστό"};
-                pdf.addTable(searchStats, "Στατιστικά Αποθηκευμένων Άρθρων", catColumnTitles);
+                pdf.addTable(categoryStats, "Στατιστικά Αποθηκευμένων Άρθρων", catColumnTitles);
             }
             pdf.export();
             //εμφάνιση μηνύματος επιτυχίας
