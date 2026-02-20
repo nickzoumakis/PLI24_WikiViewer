@@ -241,26 +241,42 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @param evt 
      */
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        // TODO add your handling code here:
-        //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
-        InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
-        extensionDialog.setLocationRelativeTo(this);
-        extensionDialog.setVisible(true);
-        //αν ο χρήστης πάτησε το πλήκτρο Save, αποθηκεύονται
-        //το άρθρο και οι πληροφορίες που εισήγαγε στη ΒΔ
-        if (extensionDialog.performedSave())
+
+        //έλεγχος αν το επιλεγμένο άρθρο ανήκει ήδη στη λίστα
+        try
         {
-            this.saveArticle(extensionDialog.getCategory(), 
-                    extensionDialog.getComments(),
-                    extensionDialog.getRating()
-                    );
+            int index = jList1.getSelectedIndex();
+            if (index != -1 && !(db.articleExists(this.results.get(index))))
+            {
+                //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
+                InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
+                extensionDialog.setLocationRelativeTo(this);
+                extensionDialog.setVisible(true);
+                //αν ο χρήστης πάτησε το πλήκτρο Save, αποθηκεύονται
+                //το άρθρο και οι πληροφορίες που εισήγαγε στη ΒΔ
+                if (extensionDialog.performedSave())
+                {
+                    this.saveArticle(extensionDialog.getCategory(), 
+                            extensionDialog.getComments(),
+                            extensionDialog.getRating()
+                            );
+                }
+                //καθαρίζεται η επιλογή από την JList
+                //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
+                this.resetSelection();
+                // αποδέσμευση του παραθύρου από τη μνήμη
+                extensionDialog.dispose();
+            }
         }
-        
-        //καθαρίζεται η επιλογή από την JList
-        //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
-        this.resetSelection();
-        // αποδέσμευση του παραθύρου από τη μνήμη
-        extensionDialog.dispose();
+        catch (ExistingArticleException e)
+            {
+                JOptionPane.showMessageDialog(
+                    mainWindow,  
+                    "Article already exists in database",
+                    e.toString(),
+                    JOptionPane.INFORMATION_MESSAGE);
+            } 
+
     }//GEN-LAST:event_btnSaveActionPerformed
 
     /**
@@ -369,22 +385,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
     private void saveArticle(String category, String comments, Integer rating)
     {
         int index = jList1.getSelectedIndex();
-        //προσθήκη μόνο αν είναι κάτι επιλεγμένο
-        if (index != -1)
-        {
-            try
-            {
-                this.db.saveApiArticle(this.results.get(index), category, comments, rating);
-            }
-            catch (ExistingArticleException e)
-            {
-                JOptionPane.showMessageDialog(
-                    mainWindow,  
-                    "Article already exists in database",
-                    e.toString(),
-                    JOptionPane.INFORMATION_MESSAGE);
-            } 
-        }
+        this.db.saveApiArticle(this.results.get(index), category, comments, rating);  
+        
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

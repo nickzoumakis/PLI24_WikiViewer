@@ -104,27 +104,9 @@ public class DBmanager {
      * @param categoryName Το όνομα της κατηγορίας
      * @param comments Τα σχόλια του χρήστη
      * @param rating Η βαθμολογία του χρήστη
-     * @throws ExistingArticleException αν το άρθρο υπάρχει ήδη στη database
      */
-    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating)
-    throws ExistingArticleException{
-        try {
-            em.getTransaction().begin();
-
-            // Έλεγχος αν υπάρχει ήδη το άρθρο στη βάση
-            Query checkQuery = em.createQuery("SELECT a FROM Article a WHERE a.title = :title", database.Article.class);
-            checkQuery.setParameter("title", apiArt.getTitle());
-            
-            List<database.Article> existingArticles = checkQuery.getResultList();
-            
-            if (!existingArticles.isEmpty()) {
-                System.out.println("Το άρθρο '" + apiArt.getTitle() + "' υπάρχει ήδη στη βάση!");
-                // ακύρωση αφού δεν θα κάνουμε τίποτα
-                em.getTransaction().rollback(); 
-                //έξοδος απο μεθοδο με exception ώστε να γίνει catch από τη MainSearchScreen
-                throw new ExistingArticleException("");
-            }
-            
+    public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating){
+        try { 
             database.Category category;           
             // Αναζήτηση αν υπάρχει ήδη η κατηγορία
             try {
@@ -162,6 +144,28 @@ public class DBmanager {
         }
     }
     
+    /**Ελέγχει την ύπαρξη άρθρου στη database
+     * @throws ExistingArticleException αν το άρθρο υπάρχει ήδη στη database
+     */
+    public boolean articleExists(API.Article apiArt) throws ExistingArticleException
+    {
+        em.getTransaction().begin();
+
+        // Έλεγχος αν υπάρχει ήδη το άρθρο στη βάση
+        Query checkQuery = em.createQuery("SELECT a FROM Article a WHERE a.title = :title", database.Article.class);
+        checkQuery.setParameter("title", apiArt.getTitle());
+
+        List<database.Article> existingArticles = checkQuery.getResultList();
+
+        if (!existingArticles.isEmpty()) {
+            System.out.println("Το άρθρο '" + apiArt.getTitle() + "' υπάρχει ήδη στη βάση!");
+            // ακύρωση αφού δεν θα κάνουμε τίποτα
+            em.getTransaction().rollback(); 
+            //έξοδος απο μεθοδο με exception ώστε να γίνει catch από τη MainSearchScreen
+            throw new ExistingArticleException("Existing Article");
+        }
+        return false;
+    }
     /**
      * Επιστρέφει στατιστικά αναζήτησης.
      * @return λίστα πινάκων [0]=λέξη, [1]=πλήθος, [2]=ποσοστό
