@@ -36,6 +36,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
         txtContent.setLineWrap(true);
         txtContent.setWrapStyleWord(true);
         txtContent.setEditable(false);
+        
+        // Προσθήκη για το κεντράρισμα του SplitPane
+        javax.swing.SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                jSplitPaneMain.setDividerLocation(0.5);
+                }
+        });
     
         // Listener για την επιλογή στοιχείου από τη λίστα
         jList1.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
@@ -50,10 +58,27 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         // Καθαρισμός των HTML tags (π.χ. <span class="searchmatch">)
                         String cleanText = snippet.replaceAll("<[^>]*>", "");
                         txtContent.setText(cleanText);
+                        lblDBTitle.setText(results.get(index).getTitle());
+                        lblDBDTstamp.setText(results.get(index).getTimeStamp());
+                        
+                        // υπολογισμός των λέξεων
+                        int plithos = wordsCount(cleanText);
+                        String txtStatusMessage = "Το κείμενο έχει " + plithos + " λέξεις";
+                        mainWindow.setStatusMessage(txtStatusMessage);
+                        
                     }
                 }
             }
         });
+    }
+    
+    public int wordsCount(String text){
+        if (text == null){
+            return 0;            
+        }
+        
+        String[] words = text.trim().split("\\s+");
+        return words.length;
     }
 
     /**
@@ -67,14 +92,26 @@ public class MainSearchScreen extends javax.swing.JPanel {
         java.awt.GridBagConstraints gridBagConstraints;
 
         jPanelHeader = new javax.swing.JPanel();
-        lblTitle = new javax.swing.JLabel();
+        lblSearch = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
         jSplitPaneMain = new javax.swing.JSplitPane();
         jScrollPane1 = new javax.swing.JScrollPane();
         jList1 = new javax.swing.JList<>();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
         txtContent = new javax.swing.JTextArea();
+        jPanel3 = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        lblDTstamp = new javax.swing.JLabel();
+        lblCategory = new javax.swing.JLabel();
+        lblRating = new javax.swing.JLabel();
+        lblComments = new javax.swing.JLabel();
+        lblDBTitle = new javax.swing.JTextArea();
+        lblDBDTstamp = new javax.swing.JLabel();
+        lblDBCategory = new javax.swing.JLabel();
+        lblDBRating = new javax.swing.JLabel();
+        lblDBComments = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         btnSave = new javax.swing.JButton();
         btnRestore = new javax.swing.JButton();
@@ -91,10 +128,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
         jPanelHeader.setName(""); // NOI18N
         jPanelHeader.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        lblTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        lblTitle.setText("Search Wikipedia");
-        lblTitle.setPreferredSize(new java.awt.Dimension(100, 25));
-        jPanelHeader.add(lblTitle);
+        lblSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblSearch.setText("Search Wikipedia");
+        lblSearch.setPreferredSize(new java.awt.Dimension(100, 25));
+        jPanelHeader.add(lblSearch);
 
         txtSearch.setColumns(30);
         txtSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -121,6 +158,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         add(jPanelHeader, java.awt.BorderLayout.NORTH);
 
         jSplitPaneMain.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        jSplitPaneMain.setDividerLocation(0.5);
         jSplitPaneMain.setResizeWeight(0.5);
         jSplitPaneMain.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
@@ -132,12 +170,184 @@ public class MainSearchScreen extends javax.swing.JPanel {
 
         jSplitPaneMain.setLeftComponent(jScrollPane1);
 
+        jPanel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jPanel2.setMinimumSize(new java.awt.Dimension(18, 18));
+        jPanel2.setPreferredSize(new java.awt.Dimension(260, 132));
+        jPanel2.setLayout(new java.awt.GridLayout(2, 1));
+
+        jScrollPane3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+
         txtContent.setColumns(20);
         txtContent.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtContent.setLineWrap(true);
         txtContent.setRows(5);
-        jScrollPane2.setViewportView(txtContent);
+        jScrollPane3.setViewportView(txtContent);
 
-        jSplitPaneMain.setRightComponent(jScrollPane2);
+        jPanel2.add(jScrollPane3);
+
+        jPanel3.setEnabled(false);
+        jPanel3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jPanel3.setLayout(new java.awt.GridBagLayout());
+
+        lblTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblTitle.setText("Title ");
+        lblTitle.setMinimumSize(new java.awt.Dimension(90, 20));
+        lblTitle.setPreferredSize(new java.awt.Dimension(90, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(50, 10, 10, 10);
+        jPanel3.add(lblTitle, gridBagConstraints);
+
+        lblDTstamp.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDTstamp.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblDTstamp.setText("Date-timestamp ");
+        lblDTstamp.setMinimumSize(new java.awt.Dimension(90, 20));
+        lblDTstamp.setPreferredSize(new java.awt.Dimension(90, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 10, 10);
+        jPanel3.add(lblDTstamp, gridBagConstraints);
+
+        lblCategory.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblCategory.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblCategory.setText("Category ");
+        lblCategory.setMinimumSize(new java.awt.Dimension(90, 20));
+        lblCategory.setPreferredSize(new java.awt.Dimension(90, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 10, 10);
+        jPanel3.add(lblCategory, gridBagConstraints);
+
+        lblRating.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblRating.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblRating.setText("Rating ");
+        lblRating.setMinimumSize(new java.awt.Dimension(90, 20));
+        lblRating.setPreferredSize(new java.awt.Dimension(90, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 10, 10);
+        jPanel3.add(lblRating, gridBagConstraints);
+
+        lblComments.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblComments.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblComments.setText("Comments ");
+        lblComments.setMinimumSize(new java.awt.Dimension(90, 20));
+        lblComments.setPreferredSize(new java.awt.Dimension(90, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 10, 10);
+        jPanel3.add(lblComments, gridBagConstraints);
+
+        lblDBTitle.setEditable(false);
+        lblDBTitle.setColumns(1);
+        lblDBTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDBTitle.setLineWrap(true);
+        lblDBTitle.setRows(2);
+        lblDBTitle.setTabSize(1);
+        lblDBTitle.setWrapStyleWord(true);
+        lblDBTitle.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblDBTitle.setOpaque(false);
+        lblDBTitle.setRequestFocusEnabled(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(50, 0, 10, 10);
+        jPanel3.add(lblDBTitle, gridBagConstraints);
+
+        lblDBDTstamp.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDBDTstamp.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblDBDTstamp.setMinimumSize(new java.awt.Dimension(0, 20));
+        lblDBDTstamp.setPreferredSize(new java.awt.Dimension(41, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 10);
+        jPanel3.add(lblDBDTstamp, gridBagConstraints);
+
+        lblDBCategory.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDBCategory.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDBCategory.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblDBCategory.setMinimumSize(new java.awt.Dimension(0, 20));
+        lblDBCategory.setPreferredSize(new java.awt.Dimension(41, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 10);
+        jPanel3.add(lblDBCategory, gridBagConstraints);
+
+        lblDBRating.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDBRating.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDBRating.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblDBRating.setMinimumSize(new java.awt.Dimension(0, 20));
+        lblDBRating.setPreferredSize(new java.awt.Dimension(41, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.ipady = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 10);
+        jPanel3.add(lblDBRating, gridBagConstraints);
+
+        lblDBComments.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblDBComments.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblDBComments.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblDBComments.setMinimumSize(new java.awt.Dimension(0, 20));
+        lblDBComments.setPreferredSize(new java.awt.Dimension(41, 20));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 10);
+        jPanel3.add(lblDBComments, gridBagConstraints);
+
+        jPanel2.add(jPanel3);
+
+        jSplitPaneMain.setRightComponent(jPanel2);
 
         add(jSplitPaneMain, java.awt.BorderLayout.CENTER);
 
@@ -361,6 +571,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
             {
                 model.addElement(a.getTitle());
             }
+            // Εμφάνιση του πλήθους των αποτελεσμάτων στo status bar
+            int plithos = results.size();
+            String txtStatusMessage = "Βρέθηκαν " + plithos + " αποτελέσματα";
+            mainWindow.setStatusMessage(txtStatusMessage);
         }
         catch (IOException e)
         {
@@ -455,10 +669,22 @@ public class MainSearchScreen extends javax.swing.JPanel {
     private javax.swing.JButton btnStatistics;
     private javax.swing.JList<String> jList1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanelHeader;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JSplitPane jSplitPaneMain;
+    private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblComments;
+    private javax.swing.JLabel lblDBCategory;
+    private javax.swing.JLabel lblDBComments;
+    private javax.swing.JLabel lblDBDTstamp;
+    private javax.swing.JLabel lblDBRating;
+    private javax.swing.JTextArea lblDBTitle;
+    private javax.swing.JLabel lblDTstamp;
+    private javax.swing.JLabel lblRating;
+    private javax.swing.JLabel lblSearch;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtContent;
     private javax.swing.JTextField txtSearch;

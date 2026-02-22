@@ -44,7 +44,7 @@ public class MainWindow extends javax.swing.JFrame {
         lblUser = new javax.swing.JLabel();
         StatusLblUsername = new javax.swing.JTextField();
         jSeparator1 = new javax.swing.JSeparator();
-        statusGeneralMsg = new javax.swing.JTextField();
+        statusGeneralMsg = new javax.swing.JLabel();
         menuBar = new javax.swing.JMenuBar();
         jMenuFile = new javax.swing.JMenu();
         MenuSaveDB = new javax.swing.JMenuItem();
@@ -130,15 +130,11 @@ public class MainWindow extends javax.swing.JFrame {
         statusBar.add(jSeparator1, gridBagConstraints);
 
         statusGeneralMsg.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        statusGeneralMsg.setBorder(null);
-        statusGeneralMsg.setFocusable(false);
-        statusGeneralMsg.setMargin(new java.awt.Insets(2, 2, 2, 2));
-        statusGeneralMsg.setMinimumSize(new java.awt.Dimension(64, 30));
-        statusGeneralMsg.setPreferredSize(new java.awt.Dimension(60, 30));
+        statusGeneralMsg.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(2, 1, 2, 1);
         statusBar.add(statusGeneralMsg, gridBagConstraints);
@@ -327,8 +323,8 @@ public class MainWindow extends javax.swing.JFrame {
     public void setStatusMessage(String message){
         statusGeneralMsg.setText(message);
         
-        // Δημιουργία Timer που εκτελείται μία φορά μετά από 3000ms
-        javax.swing.Timer timer = new javax.swing.Timer(3000, new java.awt.event.ActionListener() {
+        // Δημιουργία Timer που εκτελείται μία φορά μετά από 5000ms
+        javax.swing.Timer timer = new javax.swing.Timer(5000, new java.awt.event.ActionListener() {
         @Override
         public void actionPerformed(java.awt.event.ActionEvent e) {
             statusGeneralMsg.setText(""); // Καθαρισμός μηνύματος
@@ -414,6 +410,6 @@ public class MainWindow extends javax.swing.JFrame {
     private javax.swing.JLabel lblUser;
     private javax.swing.JMenuBar menuBar;
     private javax.swing.JPanel statusBar;
-    private javax.swing.JTextField statusGeneralMsg;
+    private javax.swing.JLabel statusGeneralMsg;
     // End of variables declaration//GEN-END:variables
 }
