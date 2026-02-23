@@ -635,7 +635,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
     }//GEN-LAST:event_txtSearchActionPerformed
 
     private void btnStatisticsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStatisticsActionPerformed
-        // TODO add your handling code here:
+        // Δημιουργούμε το παράθυρο και του περνάμε τον db manager της κλάσης μας
+        StatisticsScreen stats = new StatisticsScreen(this.mainWindow, true, this.db);
+        stats.setLocationRelativeTo(this); // Κεντράρισμα
+        stats.setVisible(true); // Εμφάνιση
     }//GEN-LAST:event_btnStatisticsActionPerformed
 
     /**
