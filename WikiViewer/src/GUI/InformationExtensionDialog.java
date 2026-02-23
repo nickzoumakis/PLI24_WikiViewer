@@ -225,7 +225,7 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     public String getCategory()
     {
         //έλεγχος του μήκους (varchar 255)
-        String category = this.txtFieldCategory.getText();
+        String category = this.txtFieldCategory.getText().toLowerCase();
         return category;
     }
     

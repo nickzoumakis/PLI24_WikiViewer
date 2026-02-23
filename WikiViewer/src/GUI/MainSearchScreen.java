@@ -55,14 +55,12 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         btnSave.setEnabled(true);
                         // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
                         String snippet = results.get(index).getSnippet();
-                        // Καθαρισμός των HTML tags (π.χ. <span class="searchmatch">)
-                        String cleanText = snippet.replaceAll("<[^>]*>", "");
-                        txtContent.setText(cleanText);
+                        txtContent.setText(snippet);
                         lblDBTitle.setText(results.get(index).getTitle());
                         lblDBDTstamp.setText(results.get(index).getTimeStamp());
                         
                         // υπολογισμός των λέξεων
-                        int plithos = wordsCount(cleanText);
+                        int plithos = wordsCount(snippet);
                         String txtStatusMessage = "Το κείμενο έχει " + plithos + " λέξεις";
                         mainWindow.setStatusMessage(txtStatusMessage);
                         
@@ -554,7 +552,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
     private void executeSearch()
     {
         //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
-        String searchTerm = this.txtSearch.getText();
+        String searchTerm = this.txtSearch.getText().toLowerCase();
         //ενημέρωση της database με τον όρο της αναζήτησης
         this.db.addSearchToHistory(searchTerm);
         //κλήση της μεθόδου αναζήτησης WikiSearch
