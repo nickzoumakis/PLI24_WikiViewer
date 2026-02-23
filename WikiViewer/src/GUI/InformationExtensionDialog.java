@@ -40,7 +40,7 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
 
     return true; 
 }
-
+    
     private void showError(String msg) {
         JOptionPane.showMessageDialog(this, msg, "Validation Error", JOptionPane.ERROR_MESSAGE);
     }
@@ -48,7 +48,7 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     //getter methods για τα πεδία του παραθύρου
     public String getCategory(){
         //έλεγχος του μήκους (varchar 255)
-        String category = this.txtFieldCategory.getText();
+        String category = this.txtFieldCategory.getText().toLowerCase();
         return category;
     }
     
@@ -292,7 +292,7 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         //αποδέσμευση παραθύρου από το προσκήνιο
         this.setVisible(false);
     }//GEN-LAST:event_btnCancelActionPerformed
-     
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
     private javax.swing.ButtonGroup btnRatingGroup;

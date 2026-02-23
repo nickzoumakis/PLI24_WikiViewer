@@ -62,9 +62,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         btnSave.setEnabled(true);
                         // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
                         String snippet = results.get(index).getSnippet();
-                        // Καθαρισμός των HTML tags (π.χ. <span class="searchmatch">)
-                        String cleanText = snippet.replaceAll("<[^>]*>", "");
-                        txtContent.setText(cleanText);
+                        txtContent.setText(snippet);
                         lblDBTitle.setText(results.get(index).getTitle());
                         lblDBDTstamp.setText(results.get(index).getTimeStamp());
                         }
@@ -260,6 +258,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
     public void menuExportToPDF(){
         this.btnExportPdf.doClick(); // Προσομοιώνει το κλικ
         
+    }
+    
+    public void ClearTxtSearch() {
+        txtSearch.setText("");
+        txtSearch.requestFocus();
     }
 
     /**
