@@ -10,8 +10,9 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.data.category.DefaultCategoryDataset;
 import DBmanager.DBmanager;
-import java.awt.BorderLayout;
 import java.util.List;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.axis.NumberAxis;
 
 /**
  *
@@ -30,23 +31,24 @@ public class StatisticsScreen extends javax.swing.JDialog {
         initComponents();
         this.db = db;
         setTitle("Στατιστικά Δεδομένα");
-        setSize(800, 600);
-        setLayout(new BorderLayout());
-         // Δημιουργία των δύο γραφημάτων
+        setSize(800, 800);
+        
         initCharts();
     }
     
     private void initCharts() {
-        // 1. Προετοιμασία δεδομένων για τις αναζητήσεις (Search Statistics)
-        DefaultCategoryDataset searchDataset = new DefaultCategoryDataset();
-        List<Object[]> searchStats = db.getSearchStatistics(); // Κλήση της μεθόδου σου
+        DefaultCategoryDataset searchDataset = new DefaultCategoryDataset();        
+        DefaultCategoryDataset categoryDataset = new DefaultCategoryDataset();
+        List<Object[]> searchStats = db.getSearchStatistics();
+        List<Object[]> categoryStats = db.getCategoryStatistics();
         
+        // Διάγραμμα για τις αναζητήσεις (Search Statistics)     
         for (Object[] row : searchStats) {
             // row[0] = λέξη, row[1] = πλήθος
             searchDataset.addValue((Number) row[1], "Αναζητήσεις", (String) row[0]);
         }
 
-        // 2. Δημιουργία του Bar Chart για τις αναζητήσεις
+        // Δημιουργία του Bar Chart για τις αναζητήσεις
         JFreeChart searchChart = ChartFactory.createBarChart(
                 "Δημοφιλείς Αναζητήσεις",   // Τίτλος
                 "Λέξη Κλειδί",             // Άξονας Χ
@@ -54,10 +56,39 @@ public class StatisticsScreen extends javax.swing.JDialog {
                 searchDataset,            // Δεδομένα
                 PlotOrientation.VERTICAL, 
                 true, true, false);
+        
+        CategoryPlot searchPlot = searchChart.getCategoryPlot();
+        NumberAxis searchYAxis = (NumberAxis) searchPlot.getRangeAxis();
+        searchYAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
 
-        // 3. Εμφάνιση του γραφήματος στο παράθυρο
-        ChartPanel chartPanel = new ChartPanel(searchChart);
-        add(chartPanel, BorderLayout.CENTER);
+        // Εμφάνιση του γραφήματος στο παράθυρο
+        ChartPanel searchPanel = new ChartPanel(searchChart);
+        add(searchPanel);
+        
+        // *************************************************
+        // Διάγραμμα για τις Κατηγορίες (Category Statistics)
+        
+        for (Object[] row : categoryStats) {
+            // row[0] = λέξη, row[1] = πλήθος
+            categoryDataset.addValue((Number) row[1], "Κατηγορίες", (String) row[0]);
+        }
+
+        // Δημιουργία του Bar Chart για τις Κατηγορίες
+        JFreeChart categoryChart = ChartFactory.createBarChart(
+                "Δημοφιλείς Κατηγορίες",   // Τίτλος
+                "Κατηγορία",             // Άξονας Χ
+                "Πλήθος",                 // Άξονας Υ
+                categoryDataset,            // Δεδομένα
+                PlotOrientation.VERTICAL, 
+                true, true, false);
+
+        CategoryPlot categoryPlot = categoryChart.getCategoryPlot();
+        NumberAxis categoryYAxis = (NumberAxis) categoryPlot.getRangeAxis();
+        categoryYAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+        
+        // Εμφάνιση του γραφήματος στο παράθυρο
+        ChartPanel categoryPanel = new ChartPanel(categoryChart);
+        add(categoryPanel);
     }
 
     /**
@@ -70,17 +101,7 @@ public class StatisticsScreen extends javax.swing.JDialog {
     private void initComponents() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        getContentPane().setLayout(new java.awt.GridLayout(2, 1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
