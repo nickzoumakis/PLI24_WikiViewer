@@ -13,7 +13,8 @@ import com.formdev.flatlaf.FlatLightLaf;
 public class MainWindow extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainWindow.class.getName());
-
+    private javax.swing.Timer statusTimer;
+    
     /**
      * Creates new form MainWindow
      */
@@ -26,6 +27,115 @@ public class MainWindow extends javax.swing.JFrame {
         
         initCards();
         showLogin();
+        
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                if (MainSearchScreen != null) {
+                    MainSearchScreen.closeDB();
+                }
+                System.exit(0);
+            }
+        });
+    }
+    
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+    // FlatLaf Dark
+    try {
+        com.formdev.flatlaf.FlatDarkLaf.setup();
+        } 
+    catch (Exception ex) {
+        logger.log(java.util.logging.Level.SEVERE, "Failed to initialize FlatLaf", ex);
+    }
+
+    java.awt.EventQueue.invokeLater(() -> new MainWindow().setVisible(true));
+    }
+    
+    private static final String CARD_LOGIN = "login";
+    private static final String CARD_MAIN  = "main";
+    private MainSearchScreen MainSearchScreen;
+    
+    private void initCards() {
+        // Βάζουμε την LoginScreen ως πρώτη κάρτα
+        cardsPanel.removeAll();
+        cardsPanel.add(new LoginScreen(this), CARD_LOGIN);        
+        
+        this.MainSearchScreen = new MainSearchScreen(this);
+        cardsPanel.add(this.MainSearchScreen, CARD_MAIN);
+       
+        cardsPanel.revalidate();
+        cardsPanel.repaint();
+    }
+
+    public void showLogin() {
+        // Κρύψε menu + status
+        menuBar.setVisible(false);
+        statusBar.setVisible(false);
+        
+        // Δείξε την κάρτα login
+        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
+        cl.show(cardsPanel, CARD_LOGIN);
+        
+        revalidate();
+        repaint();
+    }
+    
+    public void showMain(String username) {
+        // Εμφάνισε menu + status
+        setJMenuBar(menuBar);
+        menuBar.setVisible(true);
+        ViewThemeDark.setSelected(true);
+        ViewThemeLight.setSelected(false);
+        statusBar.setVisible(true);
+        StatusLblUsername.setText(username);
+        // Δείξε την κύρια κάρτα
+        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
+        cl.show(cardsPanel, CARD_MAIN);
+        
+        revalidate();
+        repaint();
+    }
+    
+    public void ChangeTheme(boolean isDark){
+        try {
+            if (isDark) {
+                FlatDarkLaf.setup();
+                ViewThemeDark.setSelected(true);
+                ViewThemeLight.setSelected(false);
+            }
+            else {
+                FlatLightLaf.setup();
+            }
+            com.formdev.flatlaf.FlatLaf.updateUI();
+            ViewThemeDark.setSelected(false);
+            ViewThemeLight.setSelected(true);
+        }
+        catch (Exception ex) {
+            System.err.println("Failed to look and feel: " + ex);
+        }
+    }
+    
+    public void setStatusMessage(String message){
+        statusGeneralMsg.setText(message);
+        
+        // Αν υπάρχει ήδη timer που μετράει, τον σταματάμε
+        if (statusTimer != null && statusTimer.isRunning()) {
+            statusTimer.stop();
+        }
+
+        // Ξεκινάμε νέο χρονόμετρο
+        statusTimer = new javax.swing.Timer(5000, new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+                statusGeneralMsg.setText(""); 
+            }
+        });
+    
+        statusTimer.setRepeats(false); // Θέλουμε να τρέξει μόνο μία φορά
+        statusTimer.start();
     }
 
     /**
@@ -55,14 +165,11 @@ public class MainWindow extends javax.swing.JFrame {
         jMenuEdit = new javax.swing.JMenu();
         EditCopy = new javax.swing.JMenuItem();
         EditClearSearch = new javax.swing.JMenuItem();
-        EditSelectAll = new javax.swing.JMenuItem();
         jMenuView = new javax.swing.JMenu();
         ViewTheme = new javax.swing.JMenu();
         ViewThemeDark = new javax.swing.JCheckBoxMenuItem();
         ViewThemeLight = new javax.swing.JCheckBoxMenuItem();
-        ViewRefresh = new javax.swing.JMenuItem();
         jMenuHelp = new javax.swing.JMenu();
-        HelpDocumentation = new javax.swing.JMenuItem();
         HelpAbout = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -153,19 +260,39 @@ public class MainWindow extends javax.swing.JFrame {
 
         MenuSaveDB.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuSaveDB.setText("Save to DB");
+        MenuSaveDB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MenuSaveDBActionPerformed(evt);
+            }
+        });
         jMenuFile.add(MenuSaveDB);
 
         MenuRestoreDB.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuRestoreDB.setText("Restore From DB");
+        MenuRestoreDB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MenuRestoreDBActionPerformed(evt);
+            }
+        });
         jMenuFile.add(MenuRestoreDB);
 
         MenuStatistics.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuStatistics.setText("Statistics");
         MenuStatistics.setToolTipText("");
+        MenuStatistics.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MenuStatisticsActionPerformed(evt);
+            }
+        });
         jMenuFile.add(MenuStatistics);
 
         MenuExportPdf.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         MenuExportPdf.setText("Export to PDF");
+        MenuExportPdf.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MenuExportPdfActionPerformed(evt);
+            }
+        });
         jMenuFile.add(MenuExportPdf);
 
         MenuExit.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -187,17 +314,13 @@ public class MainWindow extends javax.swing.JFrame {
         jMenuEdit.add(EditCopy);
 
         EditClearSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        EditClearSearch.setText("Clear Search");
+        EditClearSearch.setText("Clear All");
         EditClearSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 EditClearSearchActionPerformed(evt);
             }
         });
         jMenuEdit.add(EditClearSearch);
-
-        EditSelectAll.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        EditSelectAll.setText("Select All");
-        jMenuEdit.add(EditSelectAll);
 
         menuBar.add(jMenuEdit);
 
@@ -229,18 +352,10 @@ public class MainWindow extends javax.swing.JFrame {
 
         jMenuView.add(ViewTheme);
 
-        ViewRefresh.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        ViewRefresh.setText("Refresh");
-        jMenuView.add(ViewRefresh);
-
         menuBar.add(jMenuView);
 
         jMenuHelp.setText("Help");
         jMenuHelp.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-
-        HelpDocumentation.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        HelpDocumentation.setText("Documentation");
-        jMenuHelp.add(HelpDocumentation);
 
         HelpAbout.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         HelpAbout.setText("About");
@@ -258,86 +373,11 @@ public class MainWindow extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private static final String CARD_LOGIN = "login";
-    private static final String CARD_MAIN  = "main";
-    private MainSearchScreen MainSearchScreen;
-    
-    private void initCards() {
-        // Βάζουμε την LoginScreen ως πρώτη κάρτα
-        cardsPanel.removeAll();
-        cardsPanel.add(new LoginScreen(this), CARD_LOGIN);        
-        this.MainSearchScreen = new MainSearchScreen(this);
-        cardsPanel.add(new MainSearchScreen(this), CARD_MAIN);
-        cardsPanel.revalidate();
-        cardsPanel.repaint();
-    }
-
-    public void showLogin() {
-        // Κρύψε menu + status
-        menuBar.setVisible(false);
-        statusBar.setVisible(false);
-        
-        // Δείξε την κάρτα login
-        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
-        cl.show(cardsPanel, CARD_LOGIN);
-        
-        revalidate();
-        repaint();
-    }
-    
-    public void showMain(String username) {
-        // Εμφάνισε menu + status
-        setJMenuBar(menuBar);
-        menuBar.setVisible(true);
-        ViewThemeDark.setSelected(true);
-        ViewThemeLight.setSelected(false);
-        statusBar.setVisible(true);
-        StatusLblUsername.setText(username);
-        // Δείξε την κύρια κάρτα
-        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
-        cl.show(cardsPanel, CARD_MAIN);
-        
-        revalidate();
-        repaint();
-    }
-    
-    public void ChangeTheme(boolean isDark){
-        try {
-            if (isDark) {
-                FlatDarkLaf.setup();
-                ViewThemeDark.setSelected(true);
-                ViewThemeLight.setSelected(false);
-            }
-            else {
-                FlatLightLaf.setup();
-            }
-            com.formdev.flatlaf.FlatLaf.updateUI();
-            ViewThemeDark.setSelected(false);
-            ViewThemeLight.setSelected(true);
-        }
-        catch (Exception ex) {
-            System.err.println("Failed to look and feel: " + ex);
-        }
-    }
-    
-    public void setStatusMessage(String message){
-        statusGeneralMsg.setText(message);
-        
-        // Δημιουργία Timer που εκτελείται μία φορά μετά από 5000ms
-        javax.swing.Timer timer = new javax.swing.Timer(5000, new java.awt.event.ActionListener() {
-        @Override
-        public void actionPerformed(java.awt.event.ActionEvent e) {
-            statusGeneralMsg.setText(""); // Καθαρισμός μηνύματος
-            }
-        });
-    
-        timer.setRepeats(false); // Θέλουμε να τρέξει μόνο μία φορά
-        timer.start();
-    }
-    
-
     private void MenuExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExitActionPerformed
-        dispose();
+        if (this.MainSearchScreen != null) {
+            this.MainSearchScreen.closeDB();
+        }
+        System.exit(0);
     }//GEN-LAST:event_MenuExitActionPerformed
 
     private void ViewThemeDarkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewThemeDarkActionPerformed
@@ -353,7 +393,7 @@ public class MainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_ViewThemeLightActionPerformed
 
     private void EditClearSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditClearSearchActionPerformed
-        MainSearchScreen.ClearTxtSearch();
+        MainSearchScreen.ClearAllFields();
     }//GEN-LAST:event_EditClearSearchActionPerformed
 
     private void statusBarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_statusBarMouseClicked
@@ -367,36 +407,32 @@ public class MainWindow extends javax.swing.JFrame {
         about.setVisible(true);
     }//GEN-LAST:event_HelpAboutActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-    // FlatLaf Dark
-    try {
-        com.formdev.flatlaf.FlatDarkLaf.setup();
-        } 
-    catch (Exception ex) {
-        logger.log(java.util.logging.Level.SEVERE, "Failed to initialize FlatLaf", ex);
-    }
+    private void MenuSaveDBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuSaveDBActionPerformed
+        MainSearchScreen.menuSaveToDB();
+    }//GEN-LAST:event_MenuSaveDBActionPerformed
 
-    java.awt.EventQueue.invokeLater(() -> new MainWindow().setVisible(true));
-    }
+    private void MenuRestoreDBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuRestoreDBActionPerformed
+        MainSearchScreen.menuRestoreFromDB();
+    }//GEN-LAST:event_MenuRestoreDBActionPerformed
 
+    private void MenuStatisticsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuStatisticsActionPerformed
+        MainSearchScreen.menustatistics();
+    }//GEN-LAST:event_MenuStatisticsActionPerformed
 
+    private void MenuExportPdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExportPdfActionPerformed
+        MainSearchScreen.menuExportToPDF();
+    }//GEN-LAST:event_MenuExportPdfActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem EditClearSearch;
     private javax.swing.JMenuItem EditCopy;
-    private javax.swing.JMenuItem EditSelectAll;
     private javax.swing.JMenuItem HelpAbout;
-    private javax.swing.JMenuItem HelpDocumentation;
     private javax.swing.JMenuItem MenuExit;
     private javax.swing.JMenuItem MenuExportPdf;
     private javax.swing.JMenuItem MenuRestoreDB;
     private javax.swing.JMenuItem MenuSaveDB;
     private javax.swing.JMenuItem MenuStatistics;
     private javax.swing.JTextField StatusLblUsername;
-    private javax.swing.JMenuItem ViewRefresh;
     private javax.swing.JMenu ViewTheme;
     private javax.swing.JCheckBoxMenuItem ViewThemeDark;
     private javax.swing.JCheckBoxMenuItem ViewThemeLight;

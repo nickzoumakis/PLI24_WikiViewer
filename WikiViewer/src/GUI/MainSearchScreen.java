@@ -13,6 +13,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
 import DBmanager.*;
+import java.util.ArrayList;
 import javax.swing.JPanel;
 /**
  *
@@ -22,7 +23,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
     
     private final MainWindow mainWindow;
     private List <Article> results;
+    private List <Object[]> dbResults;
     private DBmanager db;
+    private Integer selectedArticleId;
+    
     /**
      * Creates new form MainSearchScreen
      */
@@ -35,7 +39,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         // Προσθήκη ρυθμίσεων για το TextArea
         txtContent.setLineWrap(true);
         txtContent.setWrapStyleWord(true);
-        txtContent.setEditable(false);
+        txtContent.setEditable(true);
         
         // Προσθήκη για το κεντράρισμα του SplitPane
         javax.swing.SwingUtilities.invokeLater(new Runnable() {
@@ -50,7 +54,10 @@ public class MainSearchScreen extends javax.swing.JPanel {
             public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
                 if (!evt.getValueIsAdjusting()) { // Εκτέλεση μόνο όταν τελειώσει η επιλογή
                     int index = jList1.getSelectedIndex();
-                    if (index != -1 && results != null) {
+                    if (index ==-1) return;
+                    
+                    // Περίπτωση από Search
+                    if (results != null) {
                         //ενεργοποίηση του πλήκτρου αποθήκευσης
                         btnSave.setEnabled(true);
                         // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
@@ -60,18 +67,38 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         txtContent.setText(cleanText);
                         lblDBTitle.setText(results.get(index).getTitle());
                         lblDBDTstamp.setText(results.get(index).getTimeStamp());
+                        }
+                    // Περίπτωση από DB
+                    else if (dbResults !=null){
+                        //ενεργοποίηση του πλήκτρου αποθήκευσης
+                        btnSave.setEnabled(true);
+                        Object[] row = dbResults.get(index);
+                        selectedArticleId = (Integer) row[0];
                         
+                        //Ενημέρωση των πεδίων
+                        txtContent.setText((String) row[3]);            // SNIPPET
+                        lblDBTitle.setText((String) row[4]);            // TITLE
+                        lblDBDTstamp.setText((String) row[1]);          // TIMESTAMP
+                        lblDBCategory.setText((String) row[5]);         // CATEGORY_NAME
+                        // RATING
+                        if (String.valueOf(row[2]) == "null") {
+                            lblDBRating.setText("");
+                        }
+                        else {
+                            lblDBRating.setText(String.valueOf(row[2]));
+                        }
+                        
+                        lblDBComments.setText((String) row[6]);         // COMMENTS
+                        }
                         // υπολογισμός των λέξεων
-                        int plithos = wordsCount(cleanText);
-                        String txtStatusMessage = "Το κείμενο έχει " + plithos + " λέξεις";
-                        mainWindow.setStatusMessage(txtStatusMessage);
-                        
-                    }
+                    int plithos = wordsCount(txtContent.getText());
+                    String txtStatusMessage = "Το κείμενο έχει " + plithos + " λέξεις";
+                    mainWindow.setStatusMessage(txtStatusMessage);
                 }
             }
         });
     }
-    
+                 
     public int wordsCount(String text){
         if (text == null){
             return 0;            
@@ -79,6 +106,160 @@ public class MainSearchScreen extends javax.swing.JPanel {
         
         String[] words = text.trim().split("\\s+");
         return words.length;
+    }
+    
+     /**
+     * Κλήση της WikiSearch και χειρισμός των exceptions
+     * με κατάλληλο error message
+     */
+    private void executeSearch() {
+        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
+        String searchTerm = this.txtSearch.getText();
+        this.ClearAllFields();
+        this.txtSearch.setText(searchTerm);
+        //ενημέρωση της database με τον όρο της αναζήτησης
+        this.db.addSearchToHistory(searchTerm);
+        //κλήση της μεθόδου αναζήτησης WikiSearch
+        try
+        {
+            //εκχώρηση των αποτελεσμάτων στην results
+            this.results = this.WikiSearch(searchTerm);
+            //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
+            DefaultListModel<String> model = new DefaultListModel<>();
+            //δυναμική ανάθεση του model στην Jlist
+            jList1.setModel(model);
+            //επαύξηση του model με τους τίτλου, η Jlist ενημερώνεται αυτόματα
+            for (Article a: results)
+            {
+                model.addElement(a.getTitle());
+            }
+            // Εμφάνιση του πλήθους των αποτελεσμάτων στo status bar
+            int plithos = results.size();
+            String txtStatusMessage = "Βρέθηκαν " + plithos + " αποτελέσματα";
+            mainWindow.setStatusMessage(txtStatusMessage);
+        }
+        catch (IOException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Invalid search term",
+                    e.toString(),
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        catch (NetworkException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow, 
+                    "Network Error",
+                    e.toString(), 
+                    JOptionPane.ERROR_MESSAGE);
+        }
+        catch (NoResultsException e)
+        {
+            JOptionPane.showMessageDialog(
+                    mainWindow,  
+                    "No results found",
+                    e.toString(),
+                    JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    
+    /**
+     * απενεργοποιεί το save button και κάνει ε
+     * κκαθάριση της επιλογής άρθρου
+     */
+    public void resetSelection() {
+        this.btnSave.setEnabled(false);
+        this.jList1.clearSelection();
+    }
+    
+    public void ClearAllFields() {
+        this.txtSearch.setText("");
+        this.jList1.clearSelection();
+        this.jList1.setModel(new javax.swing.DefaultListModel<>());
+        this.txtContent.setText("");
+        this.lblDBTitle.setText("");
+        this.lblDBDTstamp.setText("");
+        this.lblDBCategory.setText("");
+        this.lblDBRating.setText("");
+        this.lblDBComments.setText("");
+        
+        this.btnSave.setEnabled(false);
+        txtSearch.requestFocus();
+    }
+        
+    /**
+     * Εκτελεί την αναζήτηση μέσω του API
+     * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
+     * @throws IOException
+     * @throws NetworkException
+     * @throws NoResultsException
+     * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
+     */
+    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException, JsonParseException {
+        //δημιουργία του request URL
+        WikiViewerAPI api = new WikiViewerAPI(searchTerm);
+        //λήψη του json response από Wikipedia API
+        String jsonResponse = api.getWikiResponse();
+        /*deserialize των σχετικών στοιχείων του json response
+        σε αντικείμενα Article*/
+        jsonDeserializer deserializer = new jsonDeserializer();
+        try
+        {
+            deserializer.parseData(jsonResponse);
+        }
+        catch (JsonParseException e)
+        {
+            throw new NoResultsException("Malformed Json");
+        }
+        List <Article> results = deserializer.getArticles();
+        return results;
+    }
+    
+    /**
+     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList μαζί με
+     * επιπλέον παραμέτρους που έχει ορίσει ο χρήστης (προαιρετικά)
+     * στο InformationExtensionDialog
+     * @param category
+     * @param comments
+     * @param rating 
+     */
+    
+    private void saveArticle(String category, String comments, Integer rating) {
+        int index = jList1.getSelectedIndex();
+        this.db.saveApiArticle(this.results.get(index), category, comments, rating);  
+        
+    }
+    
+    public void closeDB(){
+        if (this.db != null) {
+            this.db.close();
+            System.out.println("Η σύνδεση με τη βάση έκλεισε επιτυχώς.");
+        }
+    }
+    
+    public void menuSaveToDB(){
+        if (this.btnSave.isEnabled()) {
+            this.btnSave.doClick(); // Προσομοιώνει το κλικ
+        } else {
+            // Αν δεν έχει επιλεγεί άρθρο, βγάζει ένα φιλικό μήνυμα
+            mainWindow.setStatusMessage("Παρακαλώ επιλέξτε πρώτα ένα άρθρο για αποθήκευση.");
+        }
+    }
+    
+    public void menuRestoreFromDB(){
+        this.btnRestore.doClick(); // Προσομοιώνει το κλικ
+        
+    }
+    
+    public void menustatistics(){
+        this.btnStatistics.doClick(); // Προσομοιώνει το κλικ
+        
+    }
+    
+    public void menuExportToPDF(){
+        this.btnExportPdf.doClick(); // Προσομοιώνει το κλικ
+        
     }
 
     /**
@@ -378,6 +559,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
         btnRestore.setMaximumSize(new java.awt.Dimension(130, 30));
         btnRestore.setMinimumSize(new java.awt.Dimension(100, 25));
         btnRestore.setPreferredSize(new java.awt.Dimension(125, 25));
+        btnRestore.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRestoreActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -455,38 +641,71 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @param evt 
      */
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-
+       int index = jList1.getSelectedIndex();
+       if (index == -1) return;
+       
         //έλεγχος αν το επιλεγμένο άρθρο ανήκει ήδη στη λίστα
-        try
-        {
-            int index = jList1.getSelectedIndex();
-            if (index != -1 && !(db.articleExists(this.results.get(index))))
+        if (this.results!=null){        
+            try
             {
-                //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
-                InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
-                extensionDialog.setLocationRelativeTo(this);
-                extensionDialog.setVisible(true);
-                //αν ο χρήστης πάτησε το πλήκτρο Save, αποθηκεύονται
-                //το άρθρο και οι πληροφορίες που εισήγαγε στη ΒΔ
-                if (extensionDialog.performedSave())
-                {
-                    this.saveArticle(extensionDialog.getCategory(), 
-                            extensionDialog.getComments(),
-                            extensionDialog.getRating()
-                            );
+                if (!(db.articleExists(this.results.get(index)))){
+                    //δημιουργία παραθύρου επέκτασης πληροφοριών σε modal λειτουργία
+                    InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
+                    extensionDialog.setLocationRelativeTo(this);
+                    extensionDialog.setVisible(true);
+                    //αν ο χρήστης πάτησε το πλήκτρο Save, αποθηκεύονται
+                    //το άρθρο και οι πληροφορίες που εισήγαγε στη ΒΔ
+                    if (extensionDialog.performedSave())
+                    {
+                        this.saveArticle(extensionDialog.getCategory(), 
+                                extensionDialog.getComments(),
+                                extensionDialog.getRating()
+                                );
+                        mainWindow.setStatusMessage("Το άρθρο '" + this.results.get(index).getTitle() + "' αποθηκεύτηκε!");
+                    }
+                    // αποδέσμευση του παραθύρου από τη μνήμη
+                    extensionDialog.dispose();
                 }
-                // αποδέσμευση του παραθύρου από τη μνήμη
-                extensionDialog.dispose();
             }
+            catch (ExistingArticleException e)
+                {
+                    JOptionPane.showMessageDialog(
+                        mainWindow,  
+                        "Article already exists in database",
+                        e.toString(),
+                        JOptionPane.INFORMATION_MESSAGE);
+                }
         }
-        catch (ExistingArticleException e)
-            {
-                JOptionPane.showMessageDialog(
-                    mainWindow,  
-                    "Article already exists in database",
-                    e.toString(),
-                    JOptionPane.INFORMATION_MESSAGE);
-            } 
+        else if (this.dbResults != null && this.selectedArticleId != null) {
+        // Ανοίγουμε τον ίδιο διάλογο για να εισάγει ο χρήστης τις αλλαγές
+        InformationExtensionDialog extensionDialog = new InformationExtensionDialog(this.mainWindow, true);
+        
+        // Γέμισμα του διαλόγου με τα υπάρχοντα δεδομένα
+        Object[] row = dbResults.get(index);
+        String existingCategory = (String) row[5];
+        Integer existingRating = (Integer) row[2];
+        String existingComments = (String) row[6];
+        String updContent = this.txtContent.getText();
+            
+        extensionDialog.setCategory(existingCategory);
+        extensionDialog.setRating(existingRating);
+        extensionDialog.setComments(existingComments);
+        
+        
+        // Εμφάνιση του παραθύρου του διαλόγου
+        extensionDialog.setLocationRelativeTo(this);
+        extensionDialog.setVisible(true);
+
+        if (extensionDialog.performedSave()) {
+            // Κλήση της νέας μεθόδου Update
+            db.updateArticle(this.selectedArticleId, extensionDialog.getComments(), extensionDialog.getRating(), updContent);
+            mainWindow.setStatusMessage("Οι αλλαγές αποθηκεύτηκαν στη βάση!");
+            
+            // Ανανέωση των αποτελεσμάτων με τα νέα δεδομένα
+            btnRestore.doClick();
+        }
+        extensionDialog.dispose();
+    }
         //καθαρίζεται η επιλογή από την JList
         //και απενεργοποιείται και πάλι το btnSave μέχρι να επιλεγεί νέο άρθρο
         this.resetSelection();
@@ -547,120 +766,31 @@ public class MainSearchScreen extends javax.swing.JPanel {
         
     }//GEN-LAST:event_btnExportPdfActionPerformed
 
-    /**
-     * Κλήση της WikiSearch και χειρισμός των exceptions
-     * με κατάλληλο error message
-     */
-    private void executeSearch()
-    {
-        //λήψη του String αναζήτησης που πληκτρολόγησε ο χρήστης
-        String searchTerm = this.txtSearch.getText();
-        //ενημέρωση της database με τον όρο της αναζήτησης
-        this.db.addSearchToHistory(searchTerm);
-        //κλήση της μεθόδου αναζήτησης WikiSearch
-        try
-        {
-            //εκχώρηση των αποτελεσμάτων στην results
-            this.results = this.WikiSearch(searchTerm);
-            //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
-            DefaultListModel<String> model = new DefaultListModel<>();
-            //δυναμική ανάθεση του model στην Jlist
-            jList1.setModel(model);
-            //επαύξηση του model με τους τίτλου, η Jlist ενημερώνεται αυτόματα
-            for (Article a: results)
-            {
-                model.addElement(a.getTitle());
-            }
-            // Εμφάνιση του πλήθους των αποτελεσμάτων στo status bar
-            int plithos = results.size();
-            String txtStatusMessage = "Βρέθηκαν " + plithos + " αποτελέσματα";
-            mainWindow.setStatusMessage(txtStatusMessage);
-        }
-        catch (IOException e)
-        {
-            JOptionPane.showMessageDialog(
-                    mainWindow, 
-                    "Invalid search term",
-                    e.toString(),
-                    JOptionPane.ERROR_MESSAGE);
-        }
-        catch (NetworkException e)
-        {
-            JOptionPane.showMessageDialog(
-                    mainWindow, 
-                    "Network Error",
-                    e.toString(), 
-                    JOptionPane.ERROR_MESSAGE);
-        }
-        catch (NoResultsException e)
-        {
-            JOptionPane.showMessageDialog(
-                    mainWindow,  
-                    "No results found",
-                    e.toString(),
-                    JOptionPane.INFORMATION_MESSAGE);
-        }
-    }
-    
-    /**
-     * απενεργοποιεί το save button και κάνει ε
-     * κκαθάριση της επιλογής άρθρου
-     */
-    public void resetSelection()
-    {
-        this.btnSave.setEnabled(false);
-        this.jList1.clearSelection();
-    }
-    public void ClearTxtSearch() {
-        txtSearch.setText("");
-        txtSearch.requestFocus();
-    }
+    private void btnRestoreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRestoreActionPerformed
+        // Clear the fields
+        this.ClearAllFields();
+        this.results = null;
         
-    /**
-     * Εκτελεί την αναζήτηση μέσω του API
-     * @param searchTerm ο όρος αναζήτησης που πληκτρολογήθηκε
-     * @throws IOException
-     * @throws NetworkException
-     * @throws NoResultsException
-     * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
-     */
-    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException, JsonParseException
-    {
-        //δημιουργία του request URL
-        WikiViewerAPI api = new WikiViewerAPI(searchTerm);
-        //λήψη του json response από Wikipedia API
-        String jsonResponse = api.getWikiResponse();
-        /*deserialize των σχετικών στοιχείων του json response
-        σε αντικείμενα Article*/
-        jsonDeserializer deserializer = new jsonDeserializer();
-        try
-        {
-            deserializer.parseData(jsonResponse);
-        }
-        catch (JsonParseException e)
-        {
-            throw new NoResultsException("Malformed Json");
-        }
-        List <Article> results = deserializer.getArticles();
-        return results;
-    }
-    
-    /**
-     * Αποθηκεύει στη db το επιλεγμένο άρθρο από τη jList μαζί με
-     * επιπλέον παραμέτρους που έχει ορίσει ο χρήστης (προαιρετικά)
-     * στο InformationExtensionDialog
-     * @param category
-     * @param comments
-     * @param rating 
-     */
-    
-    private void saveArticle(String category, String comments, Integer rating)
-    {
-        int index = jList1.getSelectedIndex();
-        this.db.saveApiArticle(this.results.get(index), category, comments, rating);  
+        // Ανάκτηση των δεδομένων από DB
+        this.dbResults = this.db.getArticleWithCategory();
         
-    }
-    
+        if (this.dbResults.isEmpty()){
+            mainWindow.setStatusMessage("Η βάση δεδομένων είναι κενή.");
+        }
+        
+        //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
+        DefaultListModel<String> model = new DefaultListModel<>();
+        
+        for (Object[] row : this.dbResults) {
+            String title = (String) row[4];            
+            model.addElement(title);
+        }
+        
+        //δυναμική ανάθεση του model στην Jlist
+        jList1.setModel(model);
+        mainWindow.setStatusMessage("Ανάκτηση " + dbResults.size() + " άρθρων από τη βάση.");
+    }//GEN-LAST:event_btnRestoreActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnExportPdf;
     private javax.swing.JButton btnRestore;

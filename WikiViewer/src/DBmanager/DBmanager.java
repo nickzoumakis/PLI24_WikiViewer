@@ -107,6 +107,7 @@ public class DBmanager {
      */
     public void saveApiArticle(API.Article apiArt, String categoryName, String comments, Integer rating){
         try { 
+            em.getTransaction().begin();
             database.Category category;           
             // Αναζήτηση αν υπάρχει ήδη η κατηγορία
             try {
@@ -147,10 +148,7 @@ public class DBmanager {
     /**Ελέγχει την ύπαρξη άρθρου στη database
      * @throws ExistingArticleException αν το άρθρο υπάρχει ήδη στη database
      */
-    public boolean articleExists(API.Article apiArt) throws ExistingArticleException
-    {
-        em.getTransaction().begin();
-
+    public boolean articleExists(API.Article apiArt) throws ExistingArticleException{
         // Έλεγχος αν υπάρχει ήδη το άρθρο στη βάση
         Query checkQuery = em.createQuery("SELECT a FROM Article a WHERE a.title = :title", database.Article.class);
         checkQuery.setParameter("title", apiArt.getTitle());
@@ -159,8 +157,6 @@ public class DBmanager {
 
         if (!existingArticles.isEmpty()) {
             System.out.println("Το άρθρο '" + apiArt.getTitle() + "' υπάρχει ήδη στη βάση!");
-            // ακύρωση αφού δεν θα κάνουμε τίποτα
-            em.getTransaction().rollback(); 
             //έξοδος απο μεθοδο με exception ώστε να γίνει catch από τη MainSearchScreen
             throw new ExistingArticleException("Existing Article");
         }
@@ -225,6 +221,58 @@ public class DBmanager {
         
         return finalResults;
     }
+    
+    public List<Object[]> getArticleWithCategory(){
+        try {
+            String txt = "SELECT  a.ID, " +
+                         "a.ARTICLE_TIMESTAMP, " +
+                         "a.RATING, " +
+                         "a.SNIPPET, " +
+                         "a.TITLE, " +
+                         "c.NAME AS CATEGORY_NAME, " +
+                         "a.USER_COMMENTS " +
+                         "FROM ARTICLE a " +
+                         "JOIN CATEGORY c ON a.CATEGORY_ID = c.ID";
+            Query q = em.createNativeQuery(txt);
+            
+            List<Object[]> results = q.getResultList();
+            return results;
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+            // Σε περίπτωση σφάλματος επιστρέφουμε άδεια λίστα
+            return new java.util.ArrayList<>();
+        }
+    }
+    
+    /**
+    * Ενημερώνει ένα υπάρχον άρθρο στη βάση δεδομένων.
+    * @param id Το μοναδικό ID του άρθρου
+    * @param comments Τα νέα σχόλια
+    * @param rating Η νέα βαθμολογία
+    */
+   public void updateArticle(int id, String comments, Integer rating, String txtContent) {
+       try {
+           em.getTransaction().begin();
+
+           // Εύρεση του άρθρου από τη βάση μέσω του ID
+           database.Article article = em.find(database.Article.class, id);
+
+           if (article != null) {
+               article.setUserComments(comments);
+               article.setRating(rating);
+               article.setSnippet(txtContent);
+               em.getTransaction().commit();
+               System.out.println("Επιτυχής ενημέρωση άρθρου ID: " + id);
+           } else {
+               em.getTransaction().rollback();
+           }
+       } catch (Exception e) {
+           if (em.getTransaction().isActive()) em.getTransaction().rollback();
+           e.printStackTrace();
+       }
+   }
+    
     // Κλείσιμο σύνδεσης με τον τερματισμό
     public void close() {
         em.close();

@@ -18,6 +18,84 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         this.isSave = false;
         initComponents();
     }
+    
+     public boolean performedSave()    {
+        return this.isSave;
+    }
+     
+    private boolean validateInputs() {
+        // Έλεγχος Category
+        if (txtFieldCategory.getText().length() > 255) 
+        {
+            showError("Category must be less than 255 characters long");
+            return false;
+        }
+
+    // Έλεγχος Comments 
+    if (jTxtAreaComments.getText().length() > 2000) 
+    {
+        showError("Comments must be less than 2000 characters long");
+        return false;
+    }
+
+    return true; 
+}
+
+    private void showError(String msg) {
+        JOptionPane.showMessageDialog(this, msg, "Validation Error", JOptionPane.ERROR_MESSAGE);
+    }
+    
+    //getter methods για τα πεδία του παραθύρου
+    public String getCategory(){
+        //έλεγχος του μήκους (varchar 255)
+        String category = this.txtFieldCategory.getText();
+        return category;
+    }
+    
+    public Integer getRating() {
+        javax.swing.JRadioButton[] buttons = {
+            jRadioBtn0, jRadioBtn1, jRadioBtn2, jRadioBtn3, jRadioBtn4, jRadioBtn5
+        };
+
+        for (int i = 0; i < buttons.length; i++) {
+            if (buttons[i].isSelected()) {
+                return i;
+            }
+        }        
+        return null;
+    }
+    
+    public String getComments() {
+        //έλεγχος του μήκους (varchar 2000)
+        String comments = this.jTxtAreaComments.getText();
+        return comments;
+    }
+    
+    public void setCategory(String category) {
+        if (category != null) {
+            this.txtFieldCategory.setText(category);
+        }
+    }
+
+    public void setComments(String comments) {
+        if (comments != null) {
+            this.jTxtAreaComments.setText(comments);
+        }
+    }
+
+    public void setRating(Integer rating) {
+        if (rating != null) {
+            // Επιλογή του σωστού RadioButton βάσει της βαθμολογίας
+            switch (rating) {
+                case 0: jRadioBtn0.setSelected(true); break;
+                case 1: jRadioBtn1.setSelected(true); break;
+                case 2: jRadioBtn2.setSelected(true); break;
+                case 3: jRadioBtn3.setSelected(true); break;
+                case 4: jRadioBtn4.setSelected(true); break;
+                case 5: jRadioBtn5.setSelected(true); break;
+            }
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -214,67 +292,7 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         //αποδέσμευση παραθύρου από το προσκήνιο
         this.setVisible(false);
     }//GEN-LAST:event_btnCancelActionPerformed
-    
-
-    public boolean performedSave()
-    {
-        return this.isSave;
-    }
-    
-    //getter methods για τα πεδία του παραθύρου
-    public String getCategory()
-    {
-        //έλεγχος του μήκους (varchar 255)
-        String category = this.txtFieldCategory.getText();
-        return category;
-    }
-    
-    public Integer getRating()
-    {
-        javax.swing.JRadioButton[] buttons = {
-            jRadioBtn0, jRadioBtn1, jRadioBtn2, jRadioBtn3, jRadioBtn4, jRadioBtn5
-        };
-
-        for (int i = 0; i < buttons.length; i++) {
-            if (buttons[i].isSelected()) {
-                return i;
-            }
-        }        
-        return null;
-    }
-    
-    public String getComments()
-    {
-        //έλεγχος του μήκους (varchar 2000)
-        String comments = this.jTxtAreaComments.getText();
-        return comments;
-    }
-    
-    private boolean validateInputs() 
-    {
-        // Έλεγχος Category
-        if (txtFieldCategory.getText().length() > 255) 
-        {
-            showError("Category must be less than 255 characters long");
-            return false;
-        }
-
-    // Έλεγχος Comments 
-    if (jTxtAreaComments.getText().length() > 2000) 
-    {
-        showError("Comments must be less than 2000 characters long");
-        return false;
-    }
-
-    return true; 
-}
-
-private void showError(String msg) 
-{
-    JOptionPane.showMessageDialog(this, msg, "Validation Error", JOptionPane.ERROR_MESSAGE);
-}
-    
-
+     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
     private javax.swing.ButtonGroup btnRatingGroup;
