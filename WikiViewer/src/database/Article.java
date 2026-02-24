@@ -89,7 +89,7 @@ public class Article implements Serializable {
     }
 
     public void setText(String text) {
-        this.title = text;
+        this.text = text;
     }
 
     public String getSnippet() {
