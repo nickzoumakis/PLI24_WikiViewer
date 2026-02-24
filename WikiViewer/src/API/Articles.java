@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
- * class Articles: αποτελείται από επιμέρους αντικείμενα
+ * Αποτελείται από επιμέρους αντικείμενα
  * Article (με σχέση συναρμολόγησης - aggregation) σε λίστα.
  * Υλοποιεί την αποθήκευση των περιεχομένων του πεδίου search
  */

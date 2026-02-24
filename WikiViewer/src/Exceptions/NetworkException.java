@@ -7,6 +7,10 @@ package Exceptions;
  */
 public class NetworkException extends Exception
 {
+    /**
+     * Καθορίζει το μήνυμα που εμφανίζεται στην κονσόλα
+     * @param message 
+     */
     public NetworkException(String message)
     {
         super(message);

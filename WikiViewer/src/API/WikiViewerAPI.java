@@ -7,12 +7,14 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 /**
- * Διαμορφώνει το request url για το Wikipedia API με βάση τον όρο αναζήτησης
- * και λαμβάνει απάντηση σε String
+ * Διαμορφώνει το request url για το Wikipedia API
+ * και λαμβάνει την απάντηση json σε μορφή String
  */
 public class WikiViewerAPI 
 {
     private String urlToGet;
+    //μεταβλητή που καθορίζει τη λειτουργία του class, true για αναζήτηση άρθρου,
+    //false για ανάκτηση πλήρους κειμένου συγκεκριμένου άρθρου
     private boolean search;
     /**
      * Constructor class με ορίσματα

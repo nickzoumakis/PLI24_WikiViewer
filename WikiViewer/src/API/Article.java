@@ -43,6 +43,9 @@ public class Article
         this.snippet = snip.text();
     }
     
+    /**
+     * Αφαιρεί HTML tags από το πλήρες κείμενο συγκεκριμένου άρθρου
+     */
     public void removeTextHTML()
     {
         Document htmlText = Jsoup.parse(this.text);
@@ -65,11 +68,16 @@ public class Article
         this.timestamp = formatter.print(dt);
     }
     
+    /**
+     * Setter για τη μεταβλητή text
+     * @param text το μη μορφοποιημένο κείμενο με HTML tags
+     */
     public void setText(String text)
     {
         this.text = text;
     }
-    //getter methods
+    
+    /*Getter methods για τα πεδία της κλάσης*/
     public String getTitle()
     {
         return this.title;

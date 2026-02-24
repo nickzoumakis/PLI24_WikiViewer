@@ -6,6 +6,10 @@ package Exceptions;
  */
 public class ExistingArticleException extends Exception
 {
+    /**
+     * Καθορίζει το μήνυμα που εμφανίζεται στην κονσόλα
+     * @param message 
+     */
     public ExistingArticleException(String message)
     {
         super(message);

@@ -13,7 +13,7 @@ import com.google.gson.JsonObject;
 
 /**
  * Μεταφέρει τα δεδομένα από το response json στα πεδία αντικειμένων Article
- * και τα διαμορφώνει ώστε να είναι περισσότερο φιλικά προς ανάγνωση
+ * και τα διαμορφώνει. Ανακτά το πλήρες κείμενο κάποιου άρθρου
  */
 public class jsonDeserializer
 {
@@ -21,8 +21,8 @@ public class jsonDeserializer
     private List <Article>  results;
     
     /**
-     * 
-     * @param json: η απάντηση του Wikipedia API σε string
+     * Constructor class
+     * @param json η απάντηση του Wikipedia API σε string
      * @throws NoResultsException όταν δεν υπάρχουν αποτελέσματα αναζήτησης
      * @throws JsonParseException σε περίπτωση malformed Json
      */
@@ -61,6 +61,16 @@ public class jsonDeserializer
         }
     }
     
+    /**
+     * Στέλνει αίτημα για το πλήρες κείμενο του άρθρου article από τη λίστα με τίτλο title
+     * όταν ο χρήστης επιλέξει τον τίτλο από το MainSearchScreen
+     * @param articles Λίστα με τα άρθρα που επέστρεψε η αναζήτηση
+     * @param title 
+     * @throws NoResultsException
+     * @throws JsonParseException
+     * @throws IOException
+     * @throws NetworkException 
+     */
     public void extractFullText(List<Article> articles, String title) throws NoResultsException, JsonParseException, IOException, NetworkException
     {
         WikiViewerAPI textApi = new WikiViewerAPI(title, false);
