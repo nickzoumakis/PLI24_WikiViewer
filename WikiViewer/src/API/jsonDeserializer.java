@@ -60,6 +60,28 @@ public class jsonDeserializer
             a.parseDateTime();
         }
     }
+    
+    public void extractFullText(List<Article> articles, String title) throws NoResultsException, JsonParseException, IOException, NetworkException
+    {
+        WikiViewerAPI textApi = new WikiViewerAPI(title, false);
+        //χρήση JsonParser για απομόνωση του πεδίου "text" από το json
+        JsonElement textJsonTree = JsonParser.parseString(textApi.getWikiResponse());
+        JsonObject textJsonObject = textJsonTree.getAsJsonObject();
+        JsonElement textResults = textJsonObject.get("parse");
+        GsonBuilder textBuilder = new GsonBuilder().disableHtmlEscaping();
+        Gson textGson = textBuilder.create();
+        //ανάθεση του κειμένου μόνο σε νέο Article object (textArticle)
+        // και πίσω στο αρχικό Article object
+        Article textArticle = textGson.fromJson(textResults, Article.class);
+        for (Article a: articles)
+        {
+            if (a.getTitle() == title)
+            {
+                a.setText(textArticle.getText());
+                a.removeTextHTML();
+            }
+        }
+    }
     /**
      * 
      * @return List Articles με διαμορφωμένα πεδία

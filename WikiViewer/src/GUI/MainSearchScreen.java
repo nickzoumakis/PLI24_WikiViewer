@@ -58,42 +58,32 @@ public class MainSearchScreen extends javax.swing.JPanel {
                 if (!evt.getValueIsAdjusting()) { // Εκτέλεση μόνο όταν τελειώσει η επιλογή
                     int index = jList1.getSelectedIndex();
                     if (index ==-1) return;
-                    
                     // Περίπτωση από Search
-                    if (results != null) {
-                        Article currentArticle = results.get(index);
+                    if (results != null) 
+                    {
                         //ενεργοποίηση του πλήκτρου αποθήκευσης
                         btnSave.setEnabled(true);
                         // request για το πλήρες κείμενο του άρθρου και ενημέρωση της 
-                        // λίστας results
-                        try
+                        // λίστας results, μόνο αν δεν έχει ήδη ανακτηθεί
+                        if (results.get(index).getText() == null)
                         {
-                            //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
-                            currentArticle = results.get(index);
-                            WikiViewerAPI textApi = new WikiViewerAPI(currentArticle.getTitle(), false);
-                            //χρήση JsonParser για απομόνωση του πεδίου "text" από το json
-                            JsonElement textJsonTree = JsonParser.parseString(textApi.getWikiResponse());
-                            JsonObject textJsonObject = textJsonTree.getAsJsonObject();
-                            JsonElement textResults = textJsonObject.get("parse");
-                            GsonBuilder textBuilder = new GsonBuilder().disableHtmlEscaping();
-                            Gson textGson = textBuilder.create();
-                            //ανάθεση του κειμένου μόνο σε νέο Article object (textArticle)
-                            // και πίσω στο αρχικό Article object
-                            Article textArticle = textGson.fromJson(textResults, Article.class);
-                            currentArticle.setText(textArticle.getText());
-                            //διαμόρφωση πεδίων σε φιλική προς ανάγνωση μορφή
-                            currentArticle.removeTextHTML();
+                            try
+                            {
+                                //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
+                                jsonDeserializer deserializer = new jsonDeserializer();
+                                deserializer.extractFullText(results, results.get(index).getTitle());
+                            }
+                            catch (Exception e)
+                            {
+                                System.out.println(e.toString());
+                            }
                         }
-                        catch (Exception e)
-                        {
-                            System.out.println("Error fetching full text.");
-                        }
-                        String text = currentArticle.getText();
+                        String text = results.get(index).getText();
                         txtContent.setText(text);
                         txtContent.setCaretPosition(0);
-                        lblDBTitle.setText(currentArticle.getTitle());
-                        lblDBDTstamp.setText(currentArticle.getTimeStamp());
-                        }
+                        lblDBTitle.setText(results.get(index).getTitle());
+                        lblDBDTstamp.setText(results.get(index).getTimeStamp());
+                    }
                     // Περίπτωση από DB
                     else if (dbResults !=null){
                         //ενεργοποίηση του πλήκτρου αποθήκευσης
