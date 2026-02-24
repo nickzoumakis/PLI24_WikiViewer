@@ -46,6 +46,8 @@ public class Article implements Serializable {
     private String snippet;
     @Column(name = "ARTICLE_TIMESTAMP")
     private String articleTimestamp;
+    @Column (name = "TEXT")
+    private String text;
     @Column(name = "USER_COMMENTS")
     private String userComments;
     @Column(name = "RATING")
@@ -80,6 +82,14 @@ public class Article implements Serializable {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+    
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.title = text;
     }
 
     public String getSnippet() {

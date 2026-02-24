@@ -1,6 +1,8 @@
 package API;
 
+import Exceptions.NetworkException;
 import Exceptions.NoResultsException;
+import java.io.IOException;
 import com.google.gson.JsonParseException;
 import java.util.List;
 import com.google.gson.GsonBuilder;
@@ -24,7 +26,7 @@ public class jsonDeserializer
      * @throws NoResultsException όταν δεν υπάρχουν αποτελέσματα αναζήτησης
      * @throws JsonParseException σε περίπτωση malformed Json
      */
-    public void parseData(String json) throws NoResultsException, JsonParseException
+    public void parseData(String json) throws NoResultsException, JsonParseException, IOException, NetworkException
     {
         //χρήση JsonParser για απομόνωση του πεδίου "query" από το json
         JsonElement jsonTree = JsonParser.parseString(json);
@@ -50,9 +52,22 @@ public class jsonDeserializer
         {
             throw new NoResultsException("No search results");
         }
-        //loop διαμόρφωσης των πεδίων snippet&Time stamp σε user friendly μορφή
+        //loop διαμόρφωσης των πεδίων ανα άρθρο
         for (Article a: this.results)
         {
+            //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
+            WikiViewerAPI textApi = new WikiViewerAPI(a.getTitle(), false);
+            //χρήση JsonParser για απομόνωση του πεδίου "text" από το json
+            JsonElement textJsonTree = JsonParser.parseString(textApi.getWikiResponse());
+            JsonObject textJsonObject = textJsonTree.getAsJsonObject();
+            JsonElement textResults = textJsonObject.get("parse");
+            GsonBuilder textBuilder = new GsonBuilder().disableHtmlEscaping();
+            Gson textGson = textBuilder.create();
+            //ανάθεση του κειμένου μόνο σε νέο Article object (textArticle)
+            // και πίσω στο αρχικό Article object
+            Article textArticle = textGson.fromJson(textResults, Article.class);
+            a.setText(textArticle.getText());
+            //διαμόρφωση πεδίων σε φιλική προς ανάγνωση μορφή
             a.removeHTML();
             a.parseDateTime();
         }

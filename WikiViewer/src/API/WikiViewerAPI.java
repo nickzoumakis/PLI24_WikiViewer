@@ -13,22 +13,35 @@ import okhttp3.Response;
 public class WikiViewerAPI 
 {
     private String urlToGet;
-    
+    private boolean search;
     /**
-     * Constructor class με όρισμα
-     * @param searchTerm ο όρος αναζήτησης του χρήστη
-     * @throws IOException εάν ληφθεί κενός (null) όρος αναζήτησης
+     * Constructor class με ορίσματα
+     * @param term ο όρος αναζήτησης του χρήστη ή τίτλος άρθρου για πλήρες κείμενο
+     * @param mode καθορίζει αν ζητείται json αποτελεσμάτων αναζήτησης ή πλήρους κειμένου
+     * @throws IOException εάν ληφθεί κενός (null) όρος
      */
-    public WikiViewerAPI(String searchTerm) throws IOException
+    public WikiViewerAPI(String term, boolean mode) throws IOException
     {
-        if (searchTerm.isEmpty())
+        this.search = mode;
+        if (term.isEmpty())
         {
             throw new IOException("Empty input string");
         }
-        this.urlToGet = 
+        if (this.search)
+        {
+            this.urlToGet = 
                 "https://el.wikipedia.org/w/api.php?action=query&list=search&srsearch=" 
-                + searchTerm + 
+                + term + 
                 "&format=json";
+        }
+        else
+        {
+            this.urlToGet =
+                    "https://el.wikipedia.org/w/api.php?action=parse&formatversion=2&page="
+                    + term
+                    +"&prop=text&format=json";
+        }
+        
     }
     
     /**

@@ -30,7 +30,8 @@ public class Article
       που μας ενδιαφέρουν για τον gson builder: title, snippet & timestamp*/
     private String title;
     private String snippet;
-    private String timestamp;    
+    private String timestamp; 
+    private String text;
     /**
     * Αφαιρεί τα html tags από το κείμενο του snippet
     * και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
@@ -40,6 +41,8 @@ public class Article
     {
         Document snip = Jsoup.parse(this.snippet);
         this.snippet = snip.text();
+        Document htmlText = Jsoup.parse(this.text);
+        this.text = htmlText.text();
     }
     
     /**
@@ -58,6 +61,10 @@ public class Article
         this.timestamp = formatter.print(dt);
     }
     
+    public void setText(String text)
+    {
+        this.text = text;
+    }
     //getter methods
     public String getTitle()
     {
@@ -72,5 +79,10 @@ public class Article
     public String getTimeStamp()
     {
         return this.timestamp;
+    }
+    
+    public String getText()
+    {
+        return this.text;
     }
 }

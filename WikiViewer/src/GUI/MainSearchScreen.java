@@ -61,8 +61,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         //ενεργοποίηση του πλήκτρου αποθήκευσης
                         btnSave.setEnabled(true);
                         // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
-                        String snippet = results.get(index).getSnippet();
-                        txtContent.setText(snippet);
+                        String text = results.get(index).getText();
+                        txtContent.setText(text);
+                        txtContent.setCaretPosition(0);
                         lblDBTitle.setText(results.get(index).getTitle());
                         lblDBDTstamp.setText(results.get(index).getTimeStamp());
                         }
@@ -195,8 +196,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
      */
     private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException, JsonParseException {
-        //δημιουργία του request URL
-        WikiViewerAPI api = new WikiViewerAPI(searchTerm);
+        //δημιουργία του request URL σε mode αναζήτησης
+        WikiViewerAPI api = new WikiViewerAPI(searchTerm, true);
         //λήψη του json response από Wikipedia API
         String jsonResponse = api.getWikiResponse();
         /*deserialize των σχετικών στοιχείων του json response
