@@ -37,10 +37,14 @@ public class Article
     * και ενημερώνει το πεδίο του class ώστε να επιστρέφεται
     * το καθαρό κείμενο όταν καλειται το getter
     */
-    public void removeHTML()
+    public void removeSnippetHTML()
     {
         Document snip = Jsoup.parse(this.snippet);
         this.snippet = snip.text();
+    }
+    
+    public void removeTextHTML()
+    {
         Document htmlText = Jsoup.parse(this.text);
         this.text = htmlText.text();
     }

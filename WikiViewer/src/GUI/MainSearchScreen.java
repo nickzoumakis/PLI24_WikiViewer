@@ -13,8 +13,11 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
 import DBmanager.*;
-import java.util.ArrayList;
-import javax.swing.JPanel;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 /**
  *
  * @author USER
@@ -58,14 +61,38 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     
                     // Περίπτωση από Search
                     if (results != null) {
+                        Article currentArticle = results.get(index);
                         //ενεργοποίηση του πλήκτρου αποθήκευσης
                         btnSave.setEnabled(true);
-                        // Παίρνουμε το snippet από τη λίστα αποτελεσμάτων
-                        String text = results.get(index).getText();
+                        // request για το πλήρες κείμενο του άρθρου και ενημέρωση της 
+                        // λίστας results
+                        try
+                        {
+                            //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
+                            currentArticle = results.get(index);
+                            WikiViewerAPI textApi = new WikiViewerAPI(currentArticle.getTitle(), false);
+                            //χρήση JsonParser για απομόνωση του πεδίου "text" από το json
+                            JsonElement textJsonTree = JsonParser.parseString(textApi.getWikiResponse());
+                            JsonObject textJsonObject = textJsonTree.getAsJsonObject();
+                            JsonElement textResults = textJsonObject.get("parse");
+                            GsonBuilder textBuilder = new GsonBuilder().disableHtmlEscaping();
+                            Gson textGson = textBuilder.create();
+                            //ανάθεση του κειμένου μόνο σε νέο Article object (textArticle)
+                            // και πίσω στο αρχικό Article object
+                            Article textArticle = textGson.fromJson(textResults, Article.class);
+                            currentArticle.setText(textArticle.getText());
+                            //διαμόρφωση πεδίων σε φιλική προς ανάγνωση μορφή
+                            currentArticle.removeTextHTML();
+                        }
+                        catch (Exception e)
+                        {
+                            System.out.println("Error fetching full text.");
+                        }
+                        String text = currentArticle.getText();
                         txtContent.setText(text);
                         txtContent.setCaretPosition(0);
-                        lblDBTitle.setText(results.get(index).getTitle());
-                        lblDBDTstamp.setText(results.get(index).getTimeStamp());
+                        lblDBTitle.setText(currentArticle.getTitle());
+                        lblDBDTstamp.setText(currentArticle.getTimeStamp());
                         }
                     // Περίπτωση από DB
                     else if (dbResults !=null){
@@ -122,7 +149,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         try
         {
             //εκχώρηση των αποτελεσμάτων στην results
-            this.results = this.WikiSearch(searchTerm);
+            this.results = this.WikiSearch(searchTerm, true);
             //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
             DefaultListModel<String> model = new DefaultListModel<>();
             //δυναμική ανάθεση του model στην Jlist
@@ -195,9 +222,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @throws NoResultsException
      * @return Λίστα με τα άρθρα του αποτελέσματος αναζήτησης
      */
-    private List <Article> WikiSearch(String searchTerm)throws IOException, NetworkException, NoResultsException, JsonParseException {
+    private List <Article> WikiSearch(String searchTerm, boolean mode)throws IOException, NetworkException, NoResultsException, JsonParseException {
         //δημιουργία του request URL σε mode αναζήτησης
-        WikiViewerAPI api = new WikiViewerAPI(searchTerm, true);
+        WikiViewerAPI api = new WikiViewerAPI(searchTerm, mode);
         //λήψη του json response από Wikipedia API
         String jsonResponse = api.getWikiResponse();
         /*deserialize των σχετικών στοιχείων του json response

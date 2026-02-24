@@ -55,20 +55,8 @@ public class jsonDeserializer
         //loop διαμόρφωσης των πεδίων ανα άρθρο
         for (Article a: this.results)
         {
-            //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
-            WikiViewerAPI textApi = new WikiViewerAPI(a.getTitle(), false);
-            //χρήση JsonParser για απομόνωση του πεδίου "text" από το json
-            JsonElement textJsonTree = JsonParser.parseString(textApi.getWikiResponse());
-            JsonObject textJsonObject = textJsonTree.getAsJsonObject();
-            JsonElement textResults = textJsonObject.get("parse");
-            GsonBuilder textBuilder = new GsonBuilder().disableHtmlEscaping();
-            Gson textGson = textBuilder.create();
-            //ανάθεση του κειμένου μόνο σε νέο Article object (textArticle)
-            // και πίσω στο αρχικό Article object
-            Article textArticle = textGson.fromJson(textResults, Article.class);
-            a.setText(textArticle.getText());
-            //διαμόρφωση πεδίων σε φιλική προς ανάγνωση μορφή
-            a.removeHTML();
+            //διαμόρφωση πεδίων σε φιλική προς ανάγνωση μορφή*/
+            a.removeSnippetHTML();
             a.parseDateTime();
         }
     }
