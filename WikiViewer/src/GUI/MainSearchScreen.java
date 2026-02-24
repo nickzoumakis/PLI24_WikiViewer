@@ -69,7 +69,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         {
                             try
                             {
-                                //διαμόρφωση του νέου request με το κείμενο κάθε άρθρου
+                                //διαμόρφωση του νέου request για το κείμενο του άρθρου
                                 jsonDeserializer deserializer = new jsonDeserializer();
                                 deserializer.extractFullText(results, results.get(index).getTitle());
                             }
@@ -78,8 +78,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
                                 System.out.println(e.toString());
                             }
                         }
-                        String text = results.get(index).getText();
-                        txtContent.setText(text);
+                        txtContent.setText("Snippet:\n" 
+                                            + results.get(index).getSnippet()
+                                            + "\n\n"
+                                            + "Full text:\n" 
+                                            + results.get(index).getText());
                         txtContent.setCaretPosition(0);
                         lblDBTitle.setText(results.get(index).getTitle());
                         lblDBDTstamp.setText(results.get(index).getTimeStamp());
