@@ -253,7 +253,7 @@ public class DBmanager {
     * @param comments Τα νέα σχόλια
     * @param rating Η νέα βαθμολογία
     */
-   public void updateArticle(int id, String comments, Integer rating, String txtContent) {
+   public void updateArticle(int id, String comments, Integer rating) {
        try {
            em.getTransaction().begin();
 
@@ -263,7 +263,7 @@ public class DBmanager {
            if (article != null) {
                article.setUserComments(comments);
                article.setRating(rating);
-               article.setSnippet(txtContent);
+               //article.setSnippet(txtContent);
                em.getTransaction().commit();
                System.out.println("Επιτυχής ενημέρωση άρθρου ID: " + id);
            } else {

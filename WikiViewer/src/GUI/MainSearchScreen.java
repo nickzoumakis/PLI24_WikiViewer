@@ -107,7 +107,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                             lblDBRating.setText(String.valueOf(row[2]));
                         }
                         
-                        lblDBComments.setText((String) row[6]);         // COMMENTS
+                        lblDBComments.setText((String) row[7]);         // COMMENTS
                         }
                         // υπολογισμός των λέξεων
                     int plithos = wordsCount(txtContent.getText());
@@ -712,7 +712,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         String existingCategory = (String) row[6];
         Integer existingRating = (Integer) row[2];
         String existingComments = (String) row[7];
-        String updContent = this.txtContent.getText();
+        //String updContent = this.txtContent.getText();
             
         extensionDialog.setCategory(existingCategory);
         extensionDialog.setRating(existingRating);
@@ -725,7 +725,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
 
         if (extensionDialog.performedSave()) {
             // Κλήση της νέας μεθόδου Update
-            db.updateArticle(this.selectedArticleId, extensionDialog.getComments(), extensionDialog.getRating(), updContent);
+            db.updateArticle(this.selectedArticleId, extensionDialog.getComments(), extensionDialog.getRating());
             mainWindow.setStatusMessage("Οι αλλαγές αποθηκεύτηκαν στη βάση!");
             
             // Ανανέωση των αποτελεσμάτων με τα νέα δεδομένα
