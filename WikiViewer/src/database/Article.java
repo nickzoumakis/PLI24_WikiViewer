@@ -16,6 +16,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Lob;
 
 /**
  *
@@ -44,10 +45,11 @@ public class Article implements Serializable {
     private String title;
     @Column(name = "SNIPPET")
     private String snippet;
+    @Lob
+    @Column(name = "TEXT")
+    private String text;
     @Column(name = "ARTICLE_TIMESTAMP")
     private String articleTimestamp;
-    @Column (name = "TEXT")
-    private String text;
     @Column(name = "USER_COMMENTS")
     private String userComments;
     @Column(name = "RATING")

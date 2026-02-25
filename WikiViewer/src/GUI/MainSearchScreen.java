@@ -90,10 +90,15 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         selectedArticleId = (Integer) row[0];
                         
                         //Ενημέρωση των πεδίων
-                        txtContent.setText((String) row[3]);            // SNIPPET
-                        lblDBTitle.setText((String) row[4]);            // TITLE
+                        txtContent.setText("Snippet:\n"
+                                            +(String) row[3]
+                                            + "\n\n"
+                                            + "Full text:\n"
+                                            +(String) row[4]);          // SNIPPET & TEXT
+                        txtContent.setCaretPosition(0);
+                        lblDBTitle.setText((String) row[5]);            // TITLE
                         lblDBDTstamp.setText((String) row[1]);          // TIMESTAMP
-                        lblDBCategory.setText((String) row[5]);         // CATEGORY_NAME
+                        lblDBCategory.setText((String) row[6]);         // CATEGORY_NAME
                         // RATING
                         if (String.valueOf(row[2]) == "null") {
                             lblDBRating.setText("");
@@ -704,9 +709,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         
         // Γέμισμα του διαλόγου με τα υπάρχοντα δεδομένα
         Object[] row = dbResults.get(index);
-        String existingCategory = (String) row[5];
+        String existingCategory = (String) row[6];
         Integer existingRating = (Integer) row[2];
-        String existingComments = (String) row[6];
+        String existingComments = (String) row[7];
         String updContent = this.txtContent.getText();
             
         extensionDialog.setCategory(existingCategory);
@@ -804,7 +809,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         DefaultListModel<String> model = new DefaultListModel<>();
         
         for (Object[] row : this.dbResults) {
-            String title = (String) row[4];            
+            String title = (String) row[5];            
             model.addElement(title);
         }
         

@@ -125,6 +125,7 @@ public class DBmanager {
             database.Article dbArt = new database.Article();
             dbArt.setTitle(apiArt.getTitle());
             dbArt.setSnippet(apiArt.getSnippet());
+            dbArt.setText(apiArt.getText());
             dbArt.setArticleTimestamp(apiArt.getTimeStamp());
             
             // Προσθήκη των έξτρα στοιχείων
@@ -228,6 +229,7 @@ public class DBmanager {
                          "a.ARTICLE_TIMESTAMP, " +
                          "a.RATING, " +
                          "a.SNIPPET, " +
+                         "a.TEXT, " +
                          "a.TITLE, " +
                          "c.NAME AS CATEGORY_NAME, " +
                          "a.USER_COMMENTS " +
