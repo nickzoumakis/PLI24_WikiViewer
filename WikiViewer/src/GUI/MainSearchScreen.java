@@ -136,8 +136,6 @@ public class MainSearchScreen extends javax.swing.JPanel {
         String searchTerm = this.txtSearch.getText();
         this.ClearAllFields();
         this.txtSearch.setText(searchTerm);
-        //ενημέρωση της database με τον όρο της αναζήτησης
-        this.db.addSearchToHistory(searchTerm);
         //κλήση της μεθόδου αναζήτησης WikiSearch
         try
         {
@@ -156,6 +154,11 @@ public class MainSearchScreen extends javax.swing.JPanel {
             int plithos = results.size();
             String txtStatusMessage = "Βρέθηκαν " + plithos + " αποτελέσματα";
             mainWindow.setStatusMessage(txtStatusMessage);
+            //ενημέρωση της database με τον όρο της αναζήτησης
+            if (this.results != null && !this.results.isEmpty()) 
+            {
+                this.db.addSearchToHistory(searchTerm);
+            }
         }
         catch (IOException e)
         {
