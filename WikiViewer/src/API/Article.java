@@ -44,11 +44,17 @@ public class Article
     }
     
     /**
-     * Αφαιρεί HTML tags από το πλήρες κείμενο συγκεκριμένου άρθρου
+     * Αφαιρεί HTML tags και μη αναγώσιμα τμήματα 
+     * από το πλήρες κείμενο συγκεκριμένου άρθρου
      */
     public void removeTextHTML()
     {
         Document htmlText = Jsoup.parse(this.text);
+        htmlText.select(".infobox").remove();
+        htmlText.select(".reflist").remove();
+        htmlText.select(".thumb").remove();
+        htmlText.select(".table").remove();
+        htmlText.select(".mw-editsection").remove();
         this.text = htmlText.text();
     }
     
