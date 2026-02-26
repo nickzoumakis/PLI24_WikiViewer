@@ -157,7 +157,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
             //ενημέρωση της database με τον όρο της αναζήτησης
             if (this.results != null && !this.results.isEmpty()) 
             {
-                this.db.addSearchToHistory(searchTerm);
+                this.db.addSearchToHistory(searchTerm.toLowerCase());
             }
         }
         catch (IOException e)
