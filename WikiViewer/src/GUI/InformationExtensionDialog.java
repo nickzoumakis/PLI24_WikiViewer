@@ -46,12 +46,19 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
     }
     
     //getter methods για τα πεδία του παραθύρου
+    /**
+     * Επιστρέφει την κατηγορία του άρθρου σε String
+     * @return category
+     */
     public String getCategory(){
         //έλεγχος του μήκους (varchar 255)
         String category = this.txtFieldCategory.getText().toLowerCase();
         return category;
     }
-    
+    /**
+     * Λαμβάνει τη βαθμολογία του χρήστη ώς Integer object ώστε να μπορεί να οριστεί null στην database
+     * @return rating
+     */
     public Integer getRating() {
         javax.swing.JRadioButton[] buttons = {
             jRadioBtn0, jRadioBtn1, jRadioBtn2, jRadioBtn3, jRadioBtn4, jRadioBtn5
@@ -64,25 +71,37 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         }        
         return null;
     }
-    
+    /**
+     * Επιστρέφει τα σχόλια του χρήστη ως String
+     * @return comments
+     */
     public String getComments() {
         //έλεγχος του μήκους (varchar 2000)
         String comments = this.jTxtAreaComments.getText();
         return comments;
     }
-    
+    /**
+     * Ορίζει την κατηγορία που θα μπει το άρθρο προς αποθήκευση
+     * @param category 
+     */
     public void setCategory(String category) {
         if (category != null) {
             this.txtFieldCategory.setText(category);
         }
     }
-
+    /**
+     * Ορίζει το πεδίο των σχολίων για το άρθρο προς αποθήκευση
+     * @param comments 
+     */
     public void setComments(String comments) {
         if (comments != null) {
             this.jTxtAreaComments.setText(comments);
         }
     }
-
+    /**
+     * Ορίζει τη βαθμολογία χρήστη για το άρθρο προς αποθήκευση
+     * @param rating 
+     */
     public void setRating(Integer rating) {
         if (rating != null) {
             // Επιλογή του σωστού RadioButton βάσει της βαθμολογίας
@@ -272,7 +291,10 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
     
-    // κουμπί Save
+    /**
+     * Χειρισμός event όπου πατιέται το κουμπί Save
+     * @param evt 
+     */
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
         // ενημέρωση της μεταβλητής αποθήκευσης
         this.isSave = true;
@@ -285,6 +307,10 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         this.setVisible(false);
     }//GEN-LAST:event_btnSaveActionPerformed
 
+    /**
+     * Χειρισμός event όταν πατιέται το κουμπί cancel
+     * @param evt 
+     */
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         this.isSave = false;
         //αποδέσμευση παραθύρου από το προσκήνιο

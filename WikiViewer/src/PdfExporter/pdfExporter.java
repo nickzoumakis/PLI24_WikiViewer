@@ -25,7 +25,7 @@ public class pdfExporter
     
     /**
      * Constructor που αρχικοποιεί τα fonts που θα χρησιμοποιηθούν
-     * (truetype Arial για υποστήριξη ελληνικών)
+     * (truetype Arial για υποστήριξη ελληνικών) - Απαιτεί το φάκελο Fonts
      * @throws IOException σε περίπτωση αδυναμίας πρόσβασης στα ttf αρχεία
      */
     public pdfExporter() throws IOException
