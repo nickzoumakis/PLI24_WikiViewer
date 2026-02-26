@@ -26,7 +26,7 @@ public class Articles
     private List <Article> search = new ArrayList <>();
     
     /**
-     * 
+     * Επιστρέφει τη λίστα articles με πεδία όπως υπάρχουν ακριβώς στο response json
      * @return List Articles με μη διαμορφωμένα πεδία
      */
     public List _getArticles()

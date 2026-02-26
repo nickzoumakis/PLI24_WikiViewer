@@ -84,21 +84,34 @@ public class Article
     }
     
     /*Getter methods για τα πεδία της κλάσης*/
+    /**
+     * Επιστρέφει τον τίτλο του άρθρου ως String
+     * @return Τίτλος άρθρου
+     */
     public String getTitle()
     {
         return this.title;
     }
-    
+    /**
+     * Επιστρέφει το snippet που εμφανίζεται το λήμμα αναζήτησης ως String
+     * @return snippet
+     */
     public String getSnippet()
     {
         return this.snippet;
     }
-    
+    /**
+     * Επιστρέφει το μορφοποιημένο timestamp ως String
+     * @return timestamp 
+     */
     public String getTimeStamp()
     {
         return this.timestamp;
     }
-    
+    /**
+     * Επιστρέφει το πλήρες κείμενο ως String
+     * @return text
+     */
     public String getText()
     {
         return this.text;
