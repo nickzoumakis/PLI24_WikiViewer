@@ -28,15 +28,36 @@ public class pdfExporter
      * (truetype Arial για υποστήριξη ελληνικών) - Απαιτεί το φάκελο Fonts
      * @throws IOException σε περίπτωση αδυναμίας πρόσβασης στα ttf αρχεία
      */
-    public pdfExporter() throws IOException
+    public pdfExporter() throws IOException 
     {
-        //ρύθμιση truetype font για να εμφανίζονται σωστά τα ελληνικά
-        String boldFontPath = "fonts/arialbd.ttf";
-        String fontPath = "fonts/arial.ttf";
-        this.greekFontBold = PdfFontFactory.createFont(boldFontPath);
-        this.greekFont = PdfFontFactory.createFont(fontPath);
-    }
-    
+        // λήψη του path για κάθε font ως input stream
+        java.io.InputStream boldStream = getClass().getResourceAsStream("/fonts/arialbd.ttf");
+        java.io.InputStream regStream = getClass().getResourceAsStream("/fonts/arial.ttf");
+
+        if (boldStream == null || regStream == null) {
+            throw new IOException("Fonts not found in JAR! Ensure they are in src/fonts/");
+        }
+
+        // ανάγνωση ως byte arrays
+        byte[] boldBytes = boldStream.readAllBytes();
+        byte[] regBytes = regStream.readAllBytes();
+
+        // δημιουργία των κατάλληλων fonts
+        this.greekFontBold = com.itextpdf.kernel.font.PdfFontFactory.createFont(
+            boldBytes, 
+            com.itextpdf.io.font.PdfEncodings.IDENTITY_H, 
+            com.itextpdf.kernel.font.PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED
+        );
+
+        this.greekFont = com.itextpdf.kernel.font.PdfFontFactory.createFont(
+            regBytes, 
+            com.itextpdf.io.font.PdfEncodings.IDENTITY_H, 
+            com.itextpdf.kernel.font.PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED
+        );
+
+        boldStream.close();
+        regStream.close();
+    }  
     /**
      * Αρχικοποιεί το pdf document με filename και τίτλο
      * @param filename όνομα αρχείου όπως δόθηκε από το χρήστη

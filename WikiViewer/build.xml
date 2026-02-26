@@ -69,10 +69,5 @@
     properties which you can use, check the target you are overriding in the
     nbproject/build-impl.xml file. 
 
-    --><target name="-post-jar">
-    <echo message="Copying Fonts to dist folder..."/>
-    <copy todir="${dist.dir}/Fonts">
-        <fileset dir="Fonts"/>
-    </copy>
-</target>
+    -->
 </project>
