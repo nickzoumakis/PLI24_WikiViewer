@@ -86,7 +86,7 @@ public class Article
     /*Getter methods για τα πεδία της κλάσης*/
     /**
      * Επιστρέφει τον τίτλο του άρθρου ως String
-     * @return Τίτλος άρθρου
+     * @return title
      */
     public String getTitle()
     {
