@@ -8,6 +8,7 @@ import API.*;
 import Exceptions.*;
 import PdfExporter.pdfExporter;
 import java.io.IOException;
+import java.io.File;
 import com.google.gson.JsonParseException;
 import java.util.List;
 import javax.swing.JOptionPane;
@@ -755,6 +756,22 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     "EmptyDatabase Error",
                     JOptionPane.ERROR_MESSAGE);
             return;
+        }
+        //έλεγχος αν το αρχείο statistics υπάρχει ήδη και απαίτηση επιβεβαίωσης
+        //από το χρήστη για την επανεγγραφή του
+        File currentPdf = new File("Statistics.pdf");
+        if (currentPdf.exists())
+        {
+            int reply = JOptionPane.showConfirmDialog(
+            null,
+            "Το αρχείο Statistics.pdf υπάρχει ήδη.\n"
+                    + "Σίγουρα θέλετε να γίνει επανεγγραφή του;",
+            "File already exists",
+            JOptionPane.YES_NO_OPTION);
+            if (reply != JOptionPane.YES_OPTION)
+            {
+                return;
+            }
         }
         //διαδικασία εξαγωγής pdf
         try
