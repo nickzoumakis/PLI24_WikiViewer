@@ -1,13 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package DBmanager;
 
-/**
- *
- * @author User
- */
 import Exceptions.ExistingArticleException;
 import java.util.List;
 import javax.persistence.EntityManager;
@@ -17,6 +9,11 @@ import javax.persistence.Query;
 import database.Article;
 import database.SearchHistory;
 
+/**
+ * Η κλάση DBmanager λειτουργεί ως συνοριακή(boundary class) 
+ * για την επικοινωνία της εφαρμογής με την ενσωματωμένη βάση δεδομένων.
+ * * @author Sakis
+ */
 public class DBmanager {
 
     // static για να υπάρχει μόνο ένα.
@@ -30,7 +27,6 @@ public class DBmanager {
 
     /**
      * Αποθηκεύει στη βάση (Article, Category, SearchHistory).
-     *
      * @param object είναι το αντικείμενο για αποθήκευση
      */
     public void saveObject(Object object) {
@@ -48,7 +44,6 @@ public class DBmanager {
 
     /**
      * Επιστρέφει όλα τα αποθηκευμένα άρθρα.
-     *
      * @return Λίστα άρθρων
      */
     public List<Article> getAllArticles() {
@@ -89,7 +84,6 @@ public class DBmanager {
     }
     /**
      * Καταγράφει μια αναζήτηση στο Ιστορικό.
-     *
      * @param keyword Η λέξη που αναζητήθηκε
      */
     public void addSearchToHistory(String keyword) {
