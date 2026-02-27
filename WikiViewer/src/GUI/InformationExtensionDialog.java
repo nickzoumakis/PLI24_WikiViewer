@@ -52,8 +52,13 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
      */
     public String getCategory(){
         //έλεγχος του μήκους (varchar 255)
-        String category = this.txtFieldCategory.getText().toLowerCase();
-        return category;
+        String category = this.txtFieldCategory.getText().toLowerCase().strip();
+        if (!category.isEmpty())
+        {
+            return category;
+        }
+        return "χωρίς κατηγορία";
+        
     }
     /**
      * Λαμβάνει τη βαθμολογία του χρήστη ώς Integer object ώστε να μπορεί να οριστεί null στην database
