@@ -109,6 +109,8 @@ public class pdfExporter
         }
         //για κάθε index του κάθε Object[] της λίστας δημιουργούνται κελιά
         dbList.stream()
+                 //φιλτράρει τα κενα ονόματα κατηγοριών
+                .filter(o -> o[0] != null && !o[0].toString().trim().isEmpty())
                 .limit(10)
                 .forEach(o ->
         {
