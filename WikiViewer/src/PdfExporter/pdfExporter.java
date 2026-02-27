@@ -133,6 +133,6 @@ public class pdfExporter
     public void export()
     {
         this.document.close();
-        System.out.println("Το PDF δημιουργήθηκε: " + filename + ".pdf");
+        System.out.println("Pdf succesfuly created: " + filename + ".pdf");
     }
 }

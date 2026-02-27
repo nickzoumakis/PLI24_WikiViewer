@@ -112,7 +112,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                         }
                         // υπολογισμός των λέξεων
                     int plithos = wordsCount(txtContent.getText());
-                    String txtStatusMessage = "Το κείμενο έχει " + plithos + " λέξεις";
+                    String txtStatusMessage = "Word count: " + plithos;
                     mainWindow.setStatusMessage(txtStatusMessage);
                 }
             }
@@ -153,7 +153,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
             }
             // Εμφάνιση του πλήθους των αποτελεσμάτων στo status bar
             int plithos = results.size();
-            String txtStatusMessage = "Βρέθηκαν " + plithos + " αποτελέσματα";
+            String txtStatusMessage = "Found " + plithos + " results";
             mainWindow.setStatusMessage(txtStatusMessage);
             //ενημέρωση της database με τον όρο της αναζήτησης
             if (this.results != null && !this.results.isEmpty()) 
@@ -166,7 +166,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(
                     mainWindow, 
                     "Invalid search term",
-                    e.toString(),
+                    "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
         catch (NetworkException e)
@@ -174,14 +174,14 @@ public class MainSearchScreen extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(
                     mainWindow, 
                     "Network Error",
-                    e.toString(), 
+                    "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }
         catch (NoResultsException e)
         {
             JOptionPane.showMessageDialog(
                     mainWindow,  
-                    "No results found",
+                    "Information window",
                     e.toString(),
                     JOptionPane.INFORMATION_MESSAGE);
         }
@@ -266,7 +266,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
             this.btnSave.doClick(); // Προσομοιώνει το κλικ
         } else {
             // Αν δεν έχει επιλεγεί άρθρο, βγάζει ένα φιλικό μήνυμα
-            mainWindow.setStatusMessage("Παρακαλώ επιλέξτε πρώτα ένα άρθρο για αποθήκευση.");
+            mainWindow.setStatusMessage("Please choose an article to save.");
         }
     }
     
@@ -345,7 +345,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         txtSearch.setColumns(30);
         txtSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtSearch.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        txtSearch.setToolTipText("πεδίο αναζήτησης");
+        txtSearch.setToolTipText("search field");
         txtSearch.setMargin(new java.awt.Insets(5, 5, 5, 5));
         txtSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -692,7 +692,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                                 extensionDialog.getComments(),
                                 extensionDialog.getRating()
                                 );
-                        mainWindow.setStatusMessage("Το άρθρο '" + this.results.get(index).getTitle() + "' αποθηκεύτηκε!");
+                        mainWindow.setStatusMessage("Article '" + this.results.get(index).getTitle() + "' saved!");
                     }
                     // αποδέσμευση του παραθύρου από τη μνήμη
                     extensionDialog.dispose();
@@ -703,7 +703,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
                     JOptionPane.showMessageDialog(
                         mainWindow,  
                         "Article already exists in database",
-                        e.toString(),
+                        "Information window",
                         JOptionPane.INFORMATION_MESSAGE);
                 }
         }
@@ -730,7 +730,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         if (extensionDialog.performedSave()) {
             // Κλήση της νέας μεθόδου Update
             db.updateArticle(this.selectedArticleId, extensionDialog.getComments(), extensionDialog.getRating());
-            mainWindow.setStatusMessage("Οι αλλαγές αποθηκεύτηκαν στη βάση!");
+            mainWindow.setStatusMessage("Changes saved to DB!");
             
             // Ανανέωση των αποτελεσμάτων με τα νέα δεδομένα
             btnRestore.doClick();
@@ -764,9 +764,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             int reply = JOptionPane.showConfirmDialog(
             null,
-            "Το αρχείο Statistics.pdf υπάρχει ήδη.\n"
-                    + "Σίγουρα θέλετε να γίνει επανεγγραφή του;",
-            "File already exists",
+            "Statistics.pdf already exists.\n"
+                    + "Overwrite?",
+            "Confirm overwrite",
             JOptionPane.YES_NO_OPTION);
             if (reply != JOptionPane.YES_OPTION)
             {
@@ -822,7 +822,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         this.dbResults = this.db.getArticleWithCategory();
         
         if (this.dbResults.isEmpty()){
-            mainWindow.setStatusMessage("Η βάση δεδομένων είναι κενή.");
+            mainWindow.setStatusMessage("Database is empty.");
         }
         
         //γέμισμα του JList με τους τίτλους των αποτελεσμάτων
@@ -835,7 +835,7 @@ public class MainSearchScreen extends javax.swing.JPanel {
         
         //δυναμική ανάθεση του model στην Jlist
         jList1.setModel(model);
-        mainWindow.setStatusMessage("Ανάκτηση " + dbResults.size() + " άρθρων από τη βάση.");
+        mainWindow.setStatusMessage("Retrieving " + dbResults.size() + " articles from database.");
     }//GEN-LAST:event_btnRestoreActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
