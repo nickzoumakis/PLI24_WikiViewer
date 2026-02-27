@@ -181,8 +181,8 @@ public class MainSearchScreen extends javax.swing.JPanel {
         {
             JOptionPane.showMessageDialog(
                     mainWindow,  
+                    "No results found",
                     "Information window",
-                    e.toString(),
                     JOptionPane.INFORMATION_MESSAGE);
         }
     }
