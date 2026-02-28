@@ -1,19 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
 package GUI;
 
 /**
- *
- * @author USER
+ * Παράθυρο πληροφοριών της εφαρμογής WikiViewer.
+ * Υλοποιήθηκε στα πλαίσια της 3ης εργασίας της ενότητας ΠΛΗ24 (2025-2026).
+ * 
+ * @author Ντινόπουλος Νικόλαος
  */
 public class AboutScreen extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AboutScreen.class.getName());
 
     /**
-     * Creates new form AboutScreen
+     * Αρχικοποιήση του παραθύρου About.
+     * @param parent Το κύριο frame (παράθυρο) της εφαρμογής
+     * @param modal true για modal λειτουργία ("κλείδωμα" της εφαρμογής μέχρι να κλείσει το παράθυρο) 
      */
     public AboutScreen(java.awt.Frame parent, boolean modal) {
         super(parent, modal);

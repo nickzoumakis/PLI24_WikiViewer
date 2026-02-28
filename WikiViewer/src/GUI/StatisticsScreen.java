@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
 package GUI;
 
 import org.jfree.chart.ChartFactory;
@@ -13,82 +9,111 @@ import DBmanager.DBmanager;
 import java.util.List;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.axis.NumberAxis;
+import java.awt.GridLayout;
 
 /**
- *
- * @author USER
+ * Παράθυρο για την προβολή στατιστικών στοιχείων της εφαρμογής.
+ * Χρησιμοποιεί τη βιβλιοθήκη JFreeChart για τη δημιουργία διαγραμμάτων (Bar Charts)
+ * Τα διαγράμματα είναι για τις δημοφιλείς αναζητήσεις και 
+ * για τις κατηγορίες των αποθηκευμένων άρθρων.
+ * 
+ * @author Ντινόπουλος Νικόλαος
  */
 public class StatisticsScreen extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StatisticsScreen.class.getName());
-    private DBmanager db;
+    private final DBmanager db;
 
     /**
-     * Creates new form StatisticsScreen
+     * Ο κατασκευαστής του παραθύρου για τα στατιστικά.
+     * 
+     * @param parent Το γονικό παράθυρο.
+     * @param modal true για modal λειτουργία ("κλείδωμα" της εφαρμογής μέχρι να κλείσει το παράθυρο)
+     * @param db Ο διαχειριστής της βάσης δεδομένων.
      */
     public StatisticsScreen(java.awt.Frame parent, boolean modal, DBmanager db) {
         super(parent, modal);
-        initComponents();
         this.db = db;
+        
+        initComponents();
+        
         setTitle("Στατιστικά Δεδομένα");
         setSize(800, 800);
         
         initCharts();
     }
     
+    /**
+     * Αρχικοποιεί και δημιουργεί τα γραφήματα.
+     */
     private void initCharts() {
+        // Δημιουργία των Datasets
         DefaultCategoryDataset searchDataset = new DefaultCategoryDataset();        
         DefaultCategoryDataset categoryDataset = new DefaultCategoryDataset();
+        
+        // Ανάκτηση δεδομένων από τη βάση
         List<Object[]> searchStats = db.getSearchStatistics();
         List<Object[]> categoryStats = db.getCategoryStatistics();
         
-        // Διάγραμμα για τις αναζητήσεις (Search Statistics)     
-        for (Object[] row : searchStats) {
+        //Α :Δημιουργία διαγράμματος για τις αναζητήσεις (Search Statistics)
+        if (searchStats != null){
+            for (Object[] row : searchStats) {
             // row[0] = λέξη, row[1] = πλήθος
             searchDataset.addValue((Number) row[1], "Αναζητήσεις", (String) row[0]);
+            }
         }
-
+        
         // Δημιουργία του Bar Chart για τις αναζητήσεις
         JFreeChart searchChart = ChartFactory.createBarChart(
                 "Δημοφιλείς Αναζητήσεις",   // Τίτλος
-                "Λέξη Κλειδί",             // Άξονας Χ
-                "Πλήθος",                 // Άξονας Υ
-                searchDataset,            // Δεδομένα
+                "Λέξη Κλειδί",              // Άξονας Χ
+                "Πλήθος",                   // Άξονας Υ
+                searchDataset,              // Δεδομένα
                 PlotOrientation.VERTICAL, 
-                true, true, false);
+                true,
+                true,
+                false);
         
-        CategoryPlot searchPlot = searchChart.getCategoryPlot();
-        NumberAxis searchYAxis = (NumberAxis) searchPlot.getRangeAxis();
-        searchYAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
-
-        // Εμφάνιση του γραφήματος στο παράθυρο
-        ChartPanel searchPanel = new ChartPanel(searchChart);
-        add(searchPanel);
+        formatChartPlot(searchChart);
         
-        // *************************************************
-        // Διάγραμμα για τις Κατηγορίες (Category Statistics)
-        
-        for (Object[] row : categoryStats) {
+        //B :Δημιουργία διαγράμματος για τις κατηγορίες (category Statistics)
+        if (categoryStats !=null){
+             for (Object[] row : categoryStats) {
             // row[0] = λέξη, row[1] = πλήθος
             categoryDataset.addValue((Number) row[1], "Κατηγορίες", (String) row[0]);
+            }
         }
-
+        
         // Δημιουργία του Bar Chart για τις Κατηγορίες
         JFreeChart categoryChart = ChartFactory.createBarChart(
-                "Δημοφιλείς Κατηγορίες",   // Τίτλος
-                "Κατηγορία",             // Άξονας Χ
-                "Πλήθος",                 // Άξονας Υ
+                "Δημοφιλείς Κατηγορίες",    // Τίτλος
+                "Κατηγορία",                // Άξονας Χ
+                "Πλήθος",                   // Άξονας Υ
                 categoryDataset,            // Δεδομένα
-                PlotOrientation.VERTICAL, 
-                true, true, false);
-
-        CategoryPlot categoryPlot = categoryChart.getCategoryPlot();
-        NumberAxis categoryYAxis = (NumberAxis) categoryPlot.getRangeAxis();
-        categoryYAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+                PlotOrientation.VERTICAL,       
+                true,
+                true,
+                false);
         
-        // Εμφάνιση του γραφήματος στο παράθυρο
+        formatChartPlot(categoryChart);
+        
+        // Εμφάνιση των γραφημάων στο παράθυρο
+        ChartPanel searchPanel = new ChartPanel(searchChart);
+        add(searchPanel);
         ChartPanel categoryPanel = new ChartPanel(categoryChart);
         add(categoryPanel);
+    }
+    
+    /**
+     * Μορφοποιεί το Plot του γραφήματος ώστε οι άξονες να εμφανίζουν μόνο ακέραιες τιμές.
+     * 
+     * @param chart Το γράφημα προς μορφοποίηση.
+     */
+    private void formatChartPlot(JFreeChart chart) {
+        CategoryPlot plot = chart.getCategoryPlot();
+        NumberAxis yAxis = (NumberAxis) plot.getRangeAxis();
+        // Εξασφάλιση ότι ο άξονας Υ δείχνει μόνο ακέραιους (π.χ. όχι 1.5 αναζήτηση)
+        yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
     }
 
     /**
@@ -101,7 +126,7 @@ public class StatisticsScreen extends javax.swing.JDialog {
     private void initComponents() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        getContentPane().setLayout(new java.awt.GridLayout(2, 1));
+        getContentPane().setLayout(new java.awt.GridLayout(2, 1, 0, 10));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
