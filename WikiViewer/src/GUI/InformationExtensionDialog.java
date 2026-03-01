@@ -1,17 +1,24 @@
-
 package GUI;
 
 import javax.swing.JOptionPane;
 
 /**
- * Παράθυρο επέκτασης πληροφοριών άρθρου από το χρήστη
+ * Έμα Παράθυρο διαλόγου για την επέκταση πληροφοριών ενός άρθρου από τον χρήστη.
+ * Επιτρέπει την προσθήκη κατηγορίας, της βαθμολογίας και των σχολίων του χρήστη 
+ * πριν την αποθήκευση.
+ * 
+ * @author Ζουμάνης Νικόλαος
+ * @author Ντινόπουλος Νικόλαος
  */
 public class InformationExtensionDialog extends javax.swing.JDialog {
     private boolean isSave;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InformationExtensionDialog.class.getName());
 
     /**
-     * Creates new form InformationExtensionDialog
+     * Ο κατασκευαστής του παραθύρου για την επέκταση των πληροφοριών
+     * 
+     * @param parent Το κύριο frame (παράθυρο) της εφαρμογής
+     * @param modal true για modal λειτουργία ("κλείδωμα" της εφαρμογής μέχρι να κλείσει το παράθυρο) 
      */
     public InformationExtensionDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -19,36 +26,48 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         initComponents();
     }
     
-     public boolean performedSave()    {
+    /**
+     * Ελέγχει αν πατήθηκε το κουμπί της αποθήκευσης στη βάση των δεδομένων.
+     * 
+     * @return true αν επιβεβαιώθηκε η αποθήκευση, αλλιώς false.
+     */
+    public boolean performedSave()    {
         return this.isSave;
     }
-     
+    
+    /**
+     * Ελέγχει αν δεδομένα εισόδου (κατηγορίς και σχολίων) είναι σύμφωνα 
+     * με τους περιορισμούς της βάσης δεδομένων.
+     * 
+     * @return true αν τα δεδομένα είναι έγκυρα.
+     */
     private boolean validateInputs() {
-        // Έλεγχος Category
+        // Έλεγχος για το μήκος χαρακτήρων της κατηγορίας
         if (txtFieldCategory.getText().length() > 255) 
         {
             showError("Category must be less than 255 characters long");
             return false;
         }
 
-    // Έλεγχος Comments 
-    if (jTxtAreaComments.getText().length() > 2000) 
-    {
-        showError("Comments must be less than 2000 characters long");
-        return false;
-    }
+        // Έλεγχος για το μήκος χαρακτήρων των σχολίων 
+        if (jTxtAreaComments.getText().length() > 2000) 
+        {
+            showError("Comments must be less than 2000 characters long");
+            return false;
+        }
 
-    return true; 
-}
+        return true; 
+    }
     
     private void showError(String msg) {
         JOptionPane.showMessageDialog(this, msg, "Validation Error", JOptionPane.ERROR_MESSAGE);
     }
     
-    //getter methods για τα πεδία του παραθύρου
     /**
-     * Επιστρέφει την κατηγορία του άρθρου σε String
-     * @return category
+     * Επιστρέφει την κατηγορία του άρθρου.
+     * Μετατρέπει τη κατηγορία σε πεζά γράμματα και αφαιρεί τους "κενούς" χαρακτήρες
+     * 
+     * @return String Τη κατηγορία ή "χωρίς κατηγορία"
      */
     public String getCategory(){
         //έλεγχος του μήκους (varchar 255)
@@ -61,8 +80,9 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         
     }
     /**
-     * Λαμβάνει τη βαθμολογία του χρήστη ώς Integer object ώστε να μπορεί να οριστεί null στην database
-     * @return rating
+     * Λαμβάνει τη βαθμολογία του χρήστη (0-5).
+     * 
+     * @return Integer Τη βαθμολογία του χρήστη ή null
      */
     public Integer getRating() {
         javax.swing.JRadioButton[] buttons = {
@@ -76,48 +96,58 @@ public class InformationExtensionDialog extends javax.swing.JDialog {
         }        
         return null;
     }
+    
     /**
      * Επιστρέφει τα σχόλια του χρήστη ως String
-     * @return comments
+     * 
+     * @return String Τα σχόλια του χρήστη
      */
     public String getComments() {
         //έλεγχος του μήκους (varchar 2000)
         String comments = this.jTxtAreaComments.getText();
         return comments;
     }
+    
     /**
-     * Ορίζει την κατηγορία που θα μπει το άρθρο προς αποθήκευση
-     * @param category 
+     * Ορίζει την κατηγορία που προστεθεί στο άρθρο προς αποθήκευση
+     * 
+     * @param category Η κατηγορία
      */
     public void setCategory(String category) {
         if (category != null) {
             this.txtFieldCategory.setText(category);
         }
     }
+    
     /**
      * Ορίζει το πεδίο των σχολίων για το άρθρο προς αποθήκευση
-     * @param comments 
+     * 
+     * @param comments Το κείμενο των σχολίων
      */
     public void setComments(String comments) {
         if (comments != null) {
             this.jTxtAreaComments.setText(comments);
         }
     }
+    
     /**
-     * Ορίζει τη βαθμολογία χρήστη για το άρθρο προς αποθήκευση
-     * @param rating 
+     * Ορίζει τη βαθμολογία του χρήστη για το άρθρο προς αποθήκευση
+     * 
+     * @param rating Ακέραιος αριθμός από 0 έως 5
      */
     public void setRating(Integer rating) {
-        if (rating != null) {
-            // Επιλογή του σωστού RadioButton βάσει της βαθμολογίας
-            switch (rating) {
-                case 0: jRadioBtn0.setSelected(true); break;
-                case 1: jRadioBtn1.setSelected(true); break;
-                case 2: jRadioBtn2.setSelected(true); break;
-                case 3: jRadioBtn3.setSelected(true); break;
-                case 4: jRadioBtn4.setSelected(true); break;
-                case 5: jRadioBtn5.setSelected(true); break;
-            }
+        if (rating == null) {
+            return;
+        }
+        // Επιλογή του σωστού RadioButton βάσει της βαθμολογίας
+        switch (rating) {
+            case 0: jRadioBtn0.setSelected(true); break;
+            case 1: jRadioBtn1.setSelected(true); break;
+            case 2: jRadioBtn2.setSelected(true); break;
+            case 3: jRadioBtn3.setSelected(true); break;
+            case 4: jRadioBtn4.setSelected(true); break;
+            case 5: jRadioBtn5.setSelected(true); break;
+            default: break;
         }
     }
 

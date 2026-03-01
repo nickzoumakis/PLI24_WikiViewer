@@ -1,37 +1,54 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package GUI;
 
+import java.net.URL;
+import javax.swing.ImageIcon;
+
 /**
- *
- * @author USER
+ * Η κλάση αποτελεί την αρχική οθόνη για την είσοδο στην εφαρμογή.
+ * Ο χρήστης θα πρέπει να κάνει κλικ στην κεντρική εικόνα για να συνδεθεί 
+ * στο κύριο περιβάλλον
+ * 
+ * @author Ντινόπουλος Νικόλαος
  */
 public class LoginScreen extends javax.swing.JPanel {
 
+    /** Αναφορά στο κύριο παράθυρο για τη διαχείριση των εναλλαγών οθόνης */
     private final MainWindow mainWindow;
+    
     /**
-     * Creates new form LoginScreen
+     * Ο κατασκευαστής της LoginscreenLoginScreen
+     * Αρχικοποιεί τα elements για το γραγικό περιβάλλον και φορτώνει την εικόνα.
+     * 
+     * @param main Το αντικείμενο mainWindow.
      */
     public LoginScreen(MainWindow main) {
         this.mainWindow = main;
         initComponents();
         
-        // Φόρτωση της εικόνας στο Label (Άλλαξε το "welcome.png" με το όνομα της εικόνας σου)
-        try {
-            java.net.URL imgURL = getClass().getResource("/images/Login.png");
-            if (imgURL != null) {
-                btnImage.setIcon(new javax.swing.ImageIcon(imgURL));
-            } else {
-                btnImage.setText("Η εικόνα δεν βρέθηκε. Κάντε κλικ εδώ για συνέχεια.");
-            }
-        } 
-        catch (Exception e) {
-            btnImage.setText("Σφάλμα φόρτωσης εικόνας.");
-        }
+        loadLoginImage();
         
         mainWindow.setStatusMessage("Press the Image to login");
+    }
+    
+    /**
+     * Φορτώνει την εικόνα για το Login σε ένα "κουμπί".
+     * Σε περίπτωση που δεν θα μπορεί να εμφανιστεί η εικόνα, θα υπάρχει 
+     * κατάλληλο μήνυμα κειμένου στο κουμπί.
+     */
+    private void loadLoginImage(){
+        try {
+            URL imgURL = getClass().getResource("/images/Login.png");
+            if (imgURL != null) {
+                btnImage.setIcon(new ImageIcon(imgURL));
+                btnImage.setText("");
+            }
+            else {
+                btnImage.setText("The image was not found. Please click here to continue");
+            }
+        }
+        catch (Exception e){
+            btnImage.setText("Error loading the image.");
+        }
     }
 
     /**

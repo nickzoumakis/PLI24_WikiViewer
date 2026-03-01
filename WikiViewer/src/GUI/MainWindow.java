@@ -1,105 +1,115 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package GUI;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.CardLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.Timer;
+
+
 /**
+ * Η κύρια οθόνη (Frame) της εφαρμογής WikiViewer.
+ * θα κάνει τη διαχείριση στην πλοήγηση μεταξύ των οθονών (Login, Search), 
+ * το κεντρικό μενού και την εναλλαγή θεμάτων (Dark/Light mode).
  *
- * @author USER
+ * @author Ντινόπουλος Νικόλαος
  */
 public class MainWindow extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainWindow.class.getName());
-    private javax.swing.Timer statusTimer;
+    private Timer statusTimer;  // Timer για την αυτόματη εκκαθάριση μηνυμάτων στο statusBar
+    
+    private static final String CARD_LOGIN = "login";
+    private static final String CARD_MAIN  = "main";
+    private MainSearchScreen mainSearchScreen;
     
     /**
-     * Creates new form MainWindow
+     * Ο κατασκευαστής του κεντρικού παραθύρου.
      */
     public MainWindow() {
         // Απενεργοποίηση της ενσωμάτωσης του Menu Bar στον τίτλο
         javax.swing.UIManager.put("TitlePane.menuBarEmbedded", false);
         
         initComponents();
-        this.setLocationRelativeTo(null);
+        this.setLocationRelativeTo(null);   //Κεντράρισμα στην οθόνη
         
         initCards();
         showLogin();
         
-        this.addWindowListener(new java.awt.event.WindowAdapter() {
+        // Χειρισμός του κλεισίματος του παραθύρου για ασφαλή τερματισμό της βάσης
+        this.addWindowListener(new WindowAdapter() {
             @Override
-            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
-                if (MainSearchScreen != null) {
-                    MainSearchScreen.closeDB();
-                }
-                System.exit(0);
+            public void windowClosing(WindowEvent windowEvent) {
+                handleExit();
             }
         });
     }
     
     /**
-     * @param args the command line arguments
+     * Αρχικοποιεί το CardLayout και προσθέτει τις οθόνες (Panels).
      */
-    public static void main(String args[]) {
-    // FlatLaf Dark
-    try {
-        com.formdev.flatlaf.FlatDarkLaf.setup();
-        } 
-    catch (Exception ex) {
-        logger.log(java.util.logging.Level.SEVERE, "Failed to initialize FlatLaf", ex);
-    }
-
-    java.awt.EventQueue.invokeLater(() -> new MainWindow().setVisible(true));
-    }
-    
-    private static final String CARD_LOGIN = "login";
-    private static final String CARD_MAIN  = "main";
-    private MainSearchScreen MainSearchScreen;
-    
     private void initCards() {
         // Βάζουμε την LoginScreen ως πρώτη κάρτα
         cardsPanel.removeAll();
         cardsPanel.add(new LoginScreen(this), CARD_LOGIN);        
         
-        this.MainSearchScreen = new MainSearchScreen(this);
-        cardsPanel.add(this.MainSearchScreen, CARD_MAIN);
+        // Προσθήκη κύριας οθόνης αναζήτησης
+        this.mainSearchScreen = new MainSearchScreen(this);
+        cardsPanel.add(this.mainSearchScreen, CARD_MAIN);
        
         cardsPanel.revalidate();
         cardsPanel.repaint();
     }
-
+    
+    /**
+     * Εμφανίζει την οθόνη σύνδεσης και αποκρύπτει το menubar & statusbar.
+     */
     public void showLogin() {
         // Κρύψε menu + status
         menuBar.setVisible(false);
         statusBar.setVisible(false);
         
         // Δείξε την κάρτα login
-        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
+        CardLayout cl = (CardLayout) cardsPanel.getLayout();
         cl.show(cardsPanel, CARD_LOGIN);
         
         revalidate();
         repaint();
     }
     
+    /**
+     * Εμφανίζει την κύρια οθόνη αναζήτησης μετά από επιτυχή είσοδο.
+     * 
+     * @param username Το όνομα του χρήστη που συνδέθηκε.
+     */
     public void showMain(String username) {
         // Εμφάνισε menu + status
         setJMenuBar(menuBar);
         menuBar.setVisible(true);
-        ViewThemeDark.setSelected(true);
-        ViewThemeLight.setSelected(false);
         statusBar.setVisible(true);
         StatusLblUsername.setText(username);
+        
+        // Προεπιλεγμένη ρύθμιση για το Theme
+        ViewThemeDark.setSelected(true);
+        ViewThemeLight.setSelected(false);
+        
         // Δείξε την κύρια κάρτα
-        java.awt.CardLayout cl = (java.awt.CardLayout) cardsPanel.getLayout();
+        CardLayout cl = (CardLayout) cardsPanel.getLayout();
         cl.show(cardsPanel, CARD_MAIN);
         
         revalidate();
         repaint();
     }
     
-    public void ChangeTheme(boolean isDark){
+    /**
+     * Αλλάζει το θέμα της εφαρμογής (Dark ή Light).
+     * 
+     * @param isDark true για Dark Mode, false για Light Mode.
+     */
+    public void changeTheme(boolean isDark){
         try {
             if (isDark) {
                 FlatDarkLaf.setup();
@@ -108,16 +118,22 @@ public class MainWindow extends javax.swing.JFrame {
             }
             else {
                 FlatLightLaf.setup();
+                ViewThemeDark.setSelected(false);
+                ViewThemeLight.setSelected(true);
             }
-            com.formdev.flatlaf.FlatLaf.updateUI();
-            ViewThemeDark.setSelected(false);
-            ViewThemeLight.setSelected(true);
+            
+            com.formdev.flatlaf.FlatLaf.updateUI();            
         }
         catch (Exception ex) {
-            System.err.println("Failed to look and feel: " + ex);
+            logger.log(Level.SEVERE, "Failed to change theme", ex);
         }
     }
     
+    /**
+     * Εμφανίζει ένα μήνυμα στο Status Bar το οποίο εξαφανίζεται μετά από 5 δευτερόλεπτα.
+     * 
+     * @param message Το μήνυμα προς εμφάνιση.
+     */
     public void setStatusMessage(String message){
         statusGeneralMsg.setText(message);
         
@@ -127,17 +143,37 @@ public class MainWindow extends javax.swing.JFrame {
         }
 
         // Ξεκινάμε νέο χρονόμετρο
-        statusTimer = new javax.swing.Timer(5000, new java.awt.event.ActionListener() {
-            @Override
-            public void actionPerformed(java.awt.event.ActionEvent e) {
-                statusGeneralMsg.setText(""); 
-            }
-        });
-    
+        statusTimer = new Timer(5000, e -> statusGeneralMsg.setText(""));    
         statusTimer.setRepeats(false); // Θέλουμε να τρέξει μόνο μία φορά
         statusTimer.start();
     }
+    
+    /**
+     * Διαχειρίζεται την έξοδο από την εφαρμογή, κλείνοντας τη βάση δεδομένων.
+     */
+    private void handleExit() {
+        if (mainSearchScreen != null) {
+            mainSearchScreen.closeDB();
+        }
+        System.exit(0);
+    }
+    
+    /**
+     * Κύρια μέθοδος εκκίνησης της εφαρμογής.
+     * 
+     * @param args command line arguments
+     */
+    public static void main(String args[]) {
+        try {
+            // Αρχικό Setup του Dark θέματος
+            FlatDarkLaf.setup();
+        } catch (Exception ex) {
+            Logger.getLogger(MainWindow.class.getName()).log(Level.SEVERE, "FlatLaf Init Failed", ex);
+        }
 
+        java.awt.EventQueue.invokeLater(() -> new MainWindow().setVisible(true));
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -374,26 +410,19 @@ public class MainWindow extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void MenuExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExitActionPerformed
-        if (this.MainSearchScreen != null) {
-            this.MainSearchScreen.closeDB();
-        }
-        System.exit(0);
+       handleExit();
     }//GEN-LAST:event_MenuExitActionPerformed
 
     private void ViewThemeDarkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewThemeDarkActionPerformed
-        ViewThemeDark.setSelected(true);
-        ChangeTheme(true);
-        ViewThemeLight.setSelected(false);
+       changeTheme(true);
     }//GEN-LAST:event_ViewThemeDarkActionPerformed
 
     private void ViewThemeLightActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewThemeLightActionPerformed
-        ViewThemeLight.setSelected(true);
-        ChangeTheme(false);
-        ViewThemeDark.setSelected(false);
+        changeTheme(false);
     }//GEN-LAST:event_ViewThemeLightActionPerformed
 
     private void EditClearSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditClearSearchActionPerformed
-        MainSearchScreen.ClearAllFields();
+        mainSearchScreen.clearAllFields();
     }//GEN-LAST:event_EditClearSearchActionPerformed
 
     private void statusBarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_statusBarMouseClicked
@@ -408,19 +437,19 @@ public class MainWindow extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpAboutActionPerformed
 
     private void MenuSaveDBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuSaveDBActionPerformed
-        MainSearchScreen.menuSaveToDB();
+        mainSearchScreen.menuSaveToDB();
     }//GEN-LAST:event_MenuSaveDBActionPerformed
 
     private void MenuRestoreDBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuRestoreDBActionPerformed
-        MainSearchScreen.menuRestoreFromDB();
+        mainSearchScreen.menuRestoreFromDB();
     }//GEN-LAST:event_MenuRestoreDBActionPerformed
 
     private void MenuStatisticsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuStatisticsActionPerformed
-        MainSearchScreen.menustatistics();
+        mainSearchScreen.menuStatistics();
     }//GEN-LAST:event_MenuStatisticsActionPerformed
 
     private void MenuExportPdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExportPdfActionPerformed
-        MainSearchScreen.menuExportToPDF();
+        mainSearchScreen.menuExportToPDF();
     }//GEN-LAST:event_MenuExportPdfActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
