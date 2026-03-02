@@ -16,8 +16,6 @@ import java.awt.GridLayout;
  * Χρησιμοποιεί τη βιβλιοθήκη JFreeChart για τη δημιουργία διαγραμμάτων (Bar Charts)
  * Τα διαγράμματα είναι για τις δημοφιλείς αναζητήσεις και 
  * για τις κατηγορίες των αποθηκευμένων άρθρων.
- * 
- * @author Ντινόπουλος Νικόλαος
  */
 public class StatisticsScreen extends javax.swing.JDialog {
     

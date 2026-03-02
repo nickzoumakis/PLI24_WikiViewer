@@ -6,9 +6,6 @@ import javax.swing.JOptionPane;
  * Έμα Παράθυρο διαλόγου για την επέκταση πληροφοριών ενός άρθρου από τον χρήστη.
  * Επιτρέπει την προσθήκη κατηγορίας, της βαθμολογίας και των σχολίων του χρήστη 
  * πριν την αποθήκευση.
- * 
- * @author Ζουμάνης Νικόλαος
- * @author Ντινόπουλος Νικόλαος
  */
 public class InformationExtensionDialog extends javax.swing.JDialog {
     private boolean isSave;

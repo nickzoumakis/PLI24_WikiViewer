@@ -14,8 +14,6 @@ import javax.swing.Timer;
  * Η κύρια οθόνη (Frame) της εφαρμογής WikiViewer.
  * θα κάνει τη διαχείριση στην πλοήγηση μεταξύ των οθονών (Login, Search), 
  * το κεντρικό μενού και την εναλλαγή θεμάτων (Dark/Light mode).
- *
- * @author Ντινόπουλος Νικόλαος
  */
 public class MainWindow extends javax.swing.JFrame {
     

@@ -19,9 +19,6 @@ import DBmanager.*;
  *     β) Προβολή αποτελεσμάτων
  *     γ) Αποθήκευση άρθρων στη βάση δεδομένων 
  *     δ) Εξαγωγή στατιστικών σε αρχείο PDF.
- * 
- * @author Ζουμάκης Νικόλαος
- * @author Ντινόπουλος Νικόλαος
  */
 public class MainSearchScreen extends javax.swing.JPanel {
     

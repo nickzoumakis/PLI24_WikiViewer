@@ -3,8 +3,6 @@ package GUI;
 /**
  * Παράθυρο πληροφοριών της εφαρμογής WikiViewer.
  * Υλοποιήθηκε στα πλαίσια της 3ης εργασίας της ενότητας ΠΛΗ24 (2025-2026).
- * 
- * @author Ντινόπουλος Νικόλαος
  */
 public class AboutScreen extends javax.swing.JDialog {
     

@@ -7,8 +7,6 @@ import javax.swing.ImageIcon;
  * Η κλάση αποτελεί την αρχική οθόνη για την είσοδο στην εφαρμογή.
  * Ο χρήστης θα πρέπει να κάνει κλικ στην κεντρική εικόνα για να συνδεθεί 
  * στο κύριο περιβάλλον
- * 
- * @author Ντινόπουλος Νικόλαος
  */
 public class LoginScreen extends javax.swing.JPanel {
 
