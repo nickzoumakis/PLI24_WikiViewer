@@ -12,7 +12,6 @@ import database.SearchHistory;
 /**
  * Η κλάση DBmanager λειτουργεί ως συνοριακή(boundary class) 
  * για την επικοινωνία της εφαρμογής με την ενσωματωμένη βάση δεδομένων.
- * * @author Sakis
  */
 public class DBmanager {
 

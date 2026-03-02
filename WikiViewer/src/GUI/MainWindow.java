@@ -63,7 +63,7 @@ public class MainWindow extends javax.swing.JFrame {
     }
     
     /**
-     * Εμφανίζει την οθόνη σύνδεσης και αποκρύπτει το menubar & statusbar.
+     * Εμφανίζει την οθόνη σύνδεσης και αποκρύπτει το menubar και statusbar.
      */
     public void showLogin() {
         // Κρύψε menu + status
