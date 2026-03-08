@@ -9,6 +9,9 @@ import com.google.gson.JsonParseException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.DefaultListModel;
+import java.awt.datatransfer.StringSelection;
+import java.awt.datatransfer.Clipboard;
+import java.awt.Toolkit;
 import DBmanager.*;
 
 /**
@@ -318,13 +321,37 @@ public class MainSearchScreen extends javax.swing.JPanel {
      * @param comments
      * @param rating 
      */
-    
     private void saveArticle(String category, String comments, Integer rating) {
         int index = jList1.getSelectedIndex();
         if (results != null && index >= 0){
             db.saveApiArticle(this.results.get(index), category, comments, rating);
         }
+    }
+    
+    /**
+     * Αντιγράφει το κείμενο του txtContent στο πρόχειρο (Clipboard).
+     * Αν είναι κενό, εμφανίζει σχετικό μήνυμα στο status bar.
+     */
+    public void copyContentToClipboard() {
+        String textToCopy = txtContent.getText();
         
+        // Έλεγχος αν υπάρχει κείμενο
+        if (textToCopy == null || textToCopy.trim().isEmpty()) {
+            mainWindow.setStatusMessage("Δεν υπάρχει κείμενο για αντιγραφή.");
+            return;
+        }
+        
+        // Εστίαση στο txtContent
+        txtContent.requestFocusInWindow();
+        txtContent.selectAll();
+        
+        // Διαδικασία αντιγραφής στο Clipboard της Java
+        StringSelection stringSelection = new StringSelection(textToCopy);
+        Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
+        clipboard.setContents(stringSelection, null);
+        
+        // Εμφάνιση μηνύματος επιτυχίας
+        mainWindow.setStatusMessage("Το περιεχόμενο αντιγράφηκε στο πρόχειρο!");
     }
     
     /**
@@ -337,6 +364,9 @@ public class MainSearchScreen extends javax.swing.JPanel {
         }
     }
     
+    /**
+     * Αποθηκεύει τα δεδομένα στη βάση δεδομένων.
+     */
     public void menuSaveToDB(){
         if (this.btnSave.isEnabled()) {
             this.btnSave.doClick(); // Προσομοιώνει το κλικ
@@ -348,7 +378,6 @@ public class MainSearchScreen extends javax.swing.JPanel {
     
     public void menuRestoreFromDB(){
         this.btnRestore.doClick(); // Προσομοιώνει το κλικ
-        
     }
     
     public void menuStatistics(){

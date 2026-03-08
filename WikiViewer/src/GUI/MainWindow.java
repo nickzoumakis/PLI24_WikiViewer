@@ -345,6 +345,11 @@ public class MainWindow extends javax.swing.JFrame {
 
         EditCopy.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         EditCopy.setText("Copy");
+        EditCopy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditCopyActionPerformed(evt);
+            }
+        });
         jMenuEdit.add(EditCopy);
 
         EditClearSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -449,6 +454,10 @@ public class MainWindow extends javax.swing.JFrame {
     private void MenuExportPdfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MenuExportPdfActionPerformed
         mainSearchScreen.menuExportToPDF();
     }//GEN-LAST:event_MenuExportPdfActionPerformed
+
+    private void EditCopyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditCopyActionPerformed
+        mainSearchScreen.copyContentToClipboard();
+    }//GEN-LAST:event_EditCopyActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem EditClearSearch;
