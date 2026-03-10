@@ -35,7 +35,7 @@ public class LoginScreen extends javax.swing.JPanel {
      */
     private void loadLoginImage(){
         try {
-            URL imgURL = getClass().getResource("/images/Login.png");
+            URL imgURL = getClass().getResource("/Images/Login.png");
             if (imgURL != null) {
                 btnImage.setIcon(new ImageIcon(imgURL));
                 btnImage.setText("");
